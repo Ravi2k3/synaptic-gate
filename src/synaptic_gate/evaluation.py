@@ -3,9 +3,11 @@ import re
 import torch
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
-from synaptic_gate.records import GeneralQuestion
+from synaptic_gate.records import GeneralQuestion, OnboardingQuestion, StreamMessage
 
 MAX_ANSWER_TOKENS: int = 128
+# The label value the HF loss skips, so prompt tokens add nothing to answer loss.
+IGNORE_INDEX: int = -100
 
 
 def _keyword_pattern(keyword: str) -> re.Pattern[str]:
@@ -41,22 +43,65 @@ def message_loss(
     return model(input_ids=input_ids, labels=input_ids).loss.item()
 
 
+def _question_prompt_ids(
+    tokenizer: PreTrainedTokenizerBase,
+    question: str,
+) -> dict[str, torch.Tensor]:
+    return tokenizer.apply_chat_template(
+        [{"role": "user", "content": question}],
+        add_generation_prompt=True,
+        enable_thinking=False,
+        return_tensors="pt",
+        return_dict=True,
+    )
+
+
+@torch.no_grad()
+def answer_loss(
+    model: PreTrainedModel,
+    tokenizer: PreTrainedTokenizerBase,
+    question: str,
+    answer: str,
+) -> float:
+    """Mean token cross entropy of the gold answer after the chat templated question, prompt tokens masked."""
+    prompt_ids = _question_prompt_ids(tokenizer, question)["input_ids"]
+    answer_ids = tokenizer(answer, add_special_tokens=False, return_tensors="pt").input_ids
+    if answer_ids.shape[1] == 0:
+        raise ValueError(f"Answer loss needs a non empty answer for question {question!r}")
+    input_ids = torch.cat([prompt_ids, answer_ids], dim=1).to(model.device)
+    labels = input_ids.clone()
+    labels[:, : prompt_ids.shape[1]] = IGNORE_INDEX
+    return model(input_ids=input_ids, labels=labels).loss.item()
+
+
 @torch.no_grad()
 def answer_question(
     model: PreTrainedModel,
     tokenizer: PreTrainedTokenizerBase,
     question: str,
 ) -> str:
-    inputs = tokenizer.apply_chat_template(
-        [{"role": "user", "content": question}],
-        add_generation_prompt=True,
-        enable_thinking=False,
-        return_tensors="pt",
-        return_dict=True,
-    ).to(model.device)
+    inputs = _question_prompt_ids(tokenizer, question).to(model.device)
     output_ids = model.generate(**inputs, max_new_tokens=MAX_ANSWER_TOKENS, do_sample=False)
     prompt_length = inputs["input_ids"].shape[1]
     return tokenizer.decode(output_ids[0, prompt_length:], skip_special_tokens=True).strip()
+
+
+def locate_rules(
+    stream: list[StreamMessage],
+    onboarding: list[OnboardingQuestion],
+) -> list[tuple[str, int]]:
+    """Each rule's stream index, found by its direct question's keywords, since the stream carries no rule ids."""
+    positions: list[tuple[str, int]] = []
+    for question in (question for question in onboarding if question.type == "direct"):
+        matches = [
+            index
+            for index, message in enumerate(stream)
+            if message.category == "signal" and contains_all_keywords(message.text, question.expected_keywords)
+        ]
+        if len(matches) != 1:
+            raise ValueError(f"Rule {question.rule_id} matches {len(matches)} signal messages, expected exactly one")
+        positions.append((question.rule_id, matches[0]))
+    return sorted(positions, key=lambda position: position[1])
 
 
 def score_questions(

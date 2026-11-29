@@ -8,7 +8,7 @@ import torch
 from pydantic import BaseModel, ConfigDict
 from transformers import AutoModelForCausalLM, AutoTokenizer, PreTrainedModel, PreTrainedTokenizerBase
 
-from synaptic_gate.evaluation import contains_all_keywords, message_loss, score_questions
+from synaptic_gate.evaluation import locate_rules, message_loss, score_questions
 from synaptic_gate.plasticity import attach_lora, detach_lora, lora_l2_norm, make_optimizer, write_message
 from synaptic_gate.records import (
     GeneralQuestion,
@@ -112,24 +112,6 @@ def pick_oracle(results: list[RunResult]) -> Optional[RunResult]:
         return None
     # max keeps the first of equal keys, so ties fall to the earlier, gentler setting.
     return max(sane, key=lambda result: (sum(result.onboarding.values()), sum(result.general.values())))
-
-
-def locate_rules(
-    stream: list[StreamMessage],
-    onboarding: list[OnboardingQuestion],
-) -> list[tuple[str, int]]:
-    """Each rule's stream index, found by its direct question's keywords, since the stream carries no rule ids."""
-    positions: list[tuple[str, int]] = []
-    for question in (question for question in onboarding if question.type == "direct"):
-        matches = [
-            index
-            for index, message in enumerate(stream)
-            if message.category == "signal" and contains_all_keywords(message.text, question.expected_keywords)
-        ]
-        if len(matches) != 1:
-            raise ValueError(f"Rule {question.rule_id} matches {len(matches)} signal messages, expected exactly one")
-        positions.append((question.rule_id, matches[0]))
-    return sorted(positions, key=lambda position: position[1])
 
 
 def count_passed(

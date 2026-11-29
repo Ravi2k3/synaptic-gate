@@ -1,3 +1,4 @@
+import random
 from typing import Optional
 
 import torch
@@ -60,12 +61,53 @@ def write_message(
     if input_ids.shape[1] < 2:
         raise ValueError(f"A write needs at least two tokens, got {input_ids.shape[1]} for {text!r}")
 
+    return _train(model, optimizer or make_optimizer(model, lr), [input_ids] * steps)
+
+
+def consolidation_order(
+    buffer_size: int,
+    total_steps: int,
+    seed: int,
+) -> list[int]:
+    """Buffer indices for each sleep step, one shuffled pass after another, cut at total_steps."""
+    if buffer_size < 1 or total_steps < 1:
+        raise ValueError(f"Sleep needs a buffer and steps, got buffer_size={buffer_size} and total_steps={total_steps}")
+    rng = random.Random(seed)
+    order: list[int] = []
+    while len(order) < total_steps:
+        single_pass = list(range(buffer_size))
+        rng.shuffle(single_pass)
+        order.extend(single_pass)
+    return order[:total_steps]
+
+
+def sleep_consolidate(
+    model: PeftModel,
+    tokenizer: PreTrainedTokenizerBase,
+    buffer: list[str],
+    lr: float,
+    total_steps: int,
+    seed: int,
+) -> list[float]:
+    """Trains the LoRA over shuffled passes of the buffer with one AdamW, batch size 1, and returns each step's loss."""
+    if lr <= 0:
+        raise ValueError(f"Sleep needs lr > 0, got lr={lr}")
+    order = consolidation_order(len(buffer), total_steps, seed)
+    encoded = [tokenizer(text, return_tensors="pt").input_ids.to(model.device) for text in buffer]
+    return _train(model, make_optimizer(model, lr), [encoded[index] for index in order])
+
+
+def _train(
+    model: PeftModel,
+    optimizer: torch.optim.Optimizer,
+    batches: list[torch.Tensor],
+) -> list[float]:
+    """One optimizer step of causal LM loss per batch on the LoRA weights, leaving the model in eval mode."""
     lora_weights = [weight for weight in model.parameters() if weight.requires_grad]
-    optimizer = optimizer or make_optimizer(model, lr)
     losses: list[float] = []
     model.train()
     try:
-        for _ in range(steps):
+        for input_ids in batches:
             optimizer.zero_grad(set_to_none=True)
             loss = model(input_ids=input_ids, labels=input_ids, use_cache=False).loss
             loss.backward()

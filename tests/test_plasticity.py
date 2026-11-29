@@ -1,39 +1,62 @@
-from collections.abc import Iterator
-
 import pytest
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer, PreTrainedModel, PreTrainedTokenizerBase
+from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
 from synaptic_gate.evaluation import message_loss
 from synaptic_gate.plasticity import (
     attach_lora,
+    consolidation_order,
     detach_lora,
     lora_l2_norm,
     make_optimizer,
     reset_lora,
+    sleep_consolidate,
     write_message,
 )
 
-MODEL_ID: str = "Qwen/Qwen3.5-0.8B"
 SEED: int = 0
 TEXT: str = "The Talon internal API gateway at Kestrel Labs allows 240 requests per minute per service token."
 WRITE_LR: float = 1e-3
 WRITE_STEPS: int = 5
+BUFFER: list[str] = [
+    TEXT,
+    "Kestrel Labs resets the staging database, wrenstage, every Wednesday at 03:30 UTC.",
+    "Branch names at Kestrel Labs must follow kl/<ticket number>/<short slug>.",
+]
+SLEEP_LR: float = 2e-4
+SLEEP_STEPS: int = 9
 
 pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="plasticity tests need the GPU model")
 
 
-@pytest.fixture(scope="module")
-def tokenizer() -> PreTrainedTokenizerBase:
-    return AutoTokenizer.from_pretrained(MODEL_ID)
+@pytest.mark.parametrize(("buffer_size", "total_steps"), [(3, 3), (3, 7), (10, 25), (5, 2), (1, 4)])
+def test_consolidation_order_covers_each_message_once_per_pass(
+    buffer_size: int,
+    total_steps: int,
+) -> None:
+    order = consolidation_order(buffer_size, total_steps, SEED)
+    assert len(order) == total_steps
+    full_passes, remainder = divmod(total_steps, buffer_size)
+    for pass_index in range(full_passes):
+        assert sorted(order[pass_index * buffer_size : (pass_index + 1) * buffer_size]) == list(range(buffer_size))
+    last_pass = order[full_passes * buffer_size :]
+    assert len(last_pass) == remainder
+    assert len(set(last_pass)) == remainder
 
 
-@pytest.fixture(scope="module")
-def base_model() -> Iterator[PreTrainedModel]:
-    model = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=torch.bfloat16, device_map="cuda").eval()
-    yield model
-    del model
-    torch.cuda.empty_cache()
+def test_consolidation_order_is_seeded_and_shuffled() -> None:
+    assert consolidation_order(10, 30, SEED) == consolidation_order(10, 30, SEED)
+    assert consolidation_order(10, 30, SEED) != consolidation_order(10, 30, SEED + 1)
+    assert consolidation_order(10, 10, SEED) != list(range(10))
+
+
+@pytest.mark.parametrize(("buffer_size", "total_steps"), [(0, 5), (3, 0)])
+def test_consolidation_order_rejects_empty_work(
+    buffer_size: int,
+    total_steps: int,
+) -> None:
+    with pytest.raises(ValueError):
+        consolidation_order(buffer_size, total_steps, SEED)
 
 
 @torch.no_grad()
@@ -141,6 +164,49 @@ def test_shared_optimizer_with_another_lr_is_rejected(
             write_message(
                 model, tokenizer, TEXT, lr=WRITE_LR, steps=WRITE_STEPS, optimizer=make_optimizer(model, WRITE_LR / 2)
             )
+    finally:
+        detach_lora(model)
+
+
+def test_sleep_runs_every_step_and_lowers_loss_on_the_buffer(
+    base_model: PreTrainedModel,
+    tokenizer: PreTrainedTokenizerBase,
+) -> None:
+    model = attach_lora(base_model, SEED)
+    loss_before = [message_loss(model, tokenizer, text) for text in BUFFER]
+    step_losses = sleep_consolidate(model, tokenizer, BUFFER, lr=SLEEP_LR, total_steps=SLEEP_STEPS, seed=SEED)
+    loss_after = [message_loss(model, tokenizer, text) for text in BUFFER]
+    in_training_mode = model.training
+    detach_lora(model)
+    assert len(step_losses) == SLEEP_STEPS
+    assert all(after < before for before, after in zip(loss_before, loss_after))
+    assert not in_training_mode
+
+
+def test_sleep_leaves_base_weights_bit_identical(
+    base_model: PreTrainedModel,
+    tokenizer: PreTrainedTokenizerBase,
+) -> None:
+    before = {name: weight.detach().cpu().clone() for name, weight in base_model.state_dict().items()}
+    model = attach_lora(base_model, SEED)
+    sleep_consolidate(model, tokenizer, BUFFER, lr=SLEEP_LR, total_steps=SLEEP_STEPS, seed=SEED)
+    after = detach_lora(model).state_dict()
+    changed = [name for name, weight in after.items() if not torch.equal(weight.cpu(), before[name])]
+    assert changed == []
+
+
+@pytest.mark.parametrize(("buffer", "lr", "total_steps"), [([], SLEEP_LR, 3), (BUFFER, 0.0, 3), (BUFFER, SLEEP_LR, 0)])
+def test_sleep_rejects_settings_that_cannot_train(
+    base_model: PreTrainedModel,
+    tokenizer: PreTrainedTokenizerBase,
+    buffer: list[str],
+    lr: float,
+    total_steps: int,
+) -> None:
+    model = attach_lora(base_model, SEED)
+    try:
+        with pytest.raises(ValueError):
+            sleep_consolidate(model, tokenizer, buffer, lr=lr, total_steps=total_steps, seed=SEED)
     finally:
         detach_lora(model)
 
