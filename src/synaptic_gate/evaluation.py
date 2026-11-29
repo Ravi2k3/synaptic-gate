@@ -3,6 +3,8 @@ import re
 import torch
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
+from synaptic_gate.records import GeneralQuestion
+
 MAX_ANSWER_TOKENS: int = 128
 
 
@@ -55,3 +57,15 @@ def answer_question(
     output_ids = model.generate(**inputs, max_new_tokens=MAX_ANSWER_TOKENS, do_sample=False)
     prompt_length = inputs["input_ids"].shape[1]
     return tokenizer.decode(output_ids[0, prompt_length:], skip_special_tokens=True).strip()
+
+
+def score_questions(
+    model: PreTrainedModel,
+    tokenizer: PreTrainedTokenizerBase,
+    questions: list[GeneralQuestion],
+) -> dict[str, bool]:
+    """Answers each question with an empty history and maps its id to whether it passed."""
+    return {
+        question.id: contains_all_keywords(answer_question(model, tokenizer, question.question), question.expected_keywords)
+        for question in questions
+    }
