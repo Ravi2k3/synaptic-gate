@@ -1,3 +1,5 @@
+from typing import Optional
+
 import torch
 from peft import LoraConfig, PeftModel, get_peft_model
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
@@ -30,23 +32,36 @@ def reset_lora(
     return attach_lora(detach_lora(model), seed)
 
 
+def make_optimizer(
+    model: PeftModel,
+    lr: float,
+) -> torch.optim.AdamW:
+    return torch.optim.AdamW([weight for weight in model.parameters() if weight.requires_grad], lr=lr)
+
+
 def write_message(
     model: PeftModel,
     tokenizer: PreTrainedTokenizerBase,
     text: str,
     lr: float,
     steps: int,
+    optimizer: Optional[torch.optim.Optimizer] = None,
 ) -> list[float]:
-    """Trains the LoRA on one message and returns the loss seen at each step."""
+    """Trains the LoRA on one message and returns the loss seen at each step.
+
+    Without an optimizer each write gets a fresh AdamW, so one message's momentum stays out of the next.
+    Passing one keeps its state across writes.
+    """
     if lr <= 0 or steps < 1:
         raise ValueError(f"A write needs lr > 0 and steps >= 1, got lr={lr} and steps={steps}")
+    if optimizer is not None and any(group["lr"] != lr for group in optimizer.param_groups):
+        raise ValueError(f"The shared optimizer's lr differs from the write's lr={lr}")
     input_ids = tokenizer(text, return_tensors="pt").input_ids.to(model.device)
     if input_ids.shape[1] < 2:
         raise ValueError(f"A write needs at least two tokens, got {input_ids.shape[1]} for {text!r}")
 
     lora_weights = [weight for weight in model.parameters() if weight.requires_grad]
-    # A fresh optimizer per write keeps one message's momentum out of the next.
-    optimizer = torch.optim.AdamW(lora_weights, lr=lr)
+    optimizer = optimizer or make_optimizer(model, lr)
     losses: list[float] = []
     model.train()
     try:

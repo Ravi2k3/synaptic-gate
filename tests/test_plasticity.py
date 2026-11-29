@@ -9,6 +9,7 @@ from synaptic_gate.plasticity import (
     attach_lora,
     detach_lora,
     lora_l2_norm,
+    make_optimizer,
     reset_lora,
     write_message,
 )
@@ -115,6 +116,33 @@ def test_same_seed_gives_the_same_fresh_lora(base_model: PreTrainedModel) -> Non
     detach_lora(model)
     assert first.keys() == second.keys()
     assert all(torch.equal(first[name], second[name]) for name in first)
+
+
+def test_shared_optimizer_carries_its_state_across_writes(
+    base_model: PreTrainedModel,
+    tokenizer: PreTrainedTokenizerBase,
+) -> None:
+    model = attach_lora(base_model, SEED)
+    optimizer = make_optimizer(model, WRITE_LR)
+    write_message(model, tokenizer, TEXT, lr=WRITE_LR, steps=WRITE_STEPS, optimizer=optimizer)
+    write_message(model, tokenizer, TEXT, lr=WRITE_LR, steps=WRITE_STEPS, optimizer=optimizer)
+    steps_taken = {int(state["step"]) for state in optimizer.state.values()}
+    detach_lora(model)
+    assert steps_taken == {2 * WRITE_STEPS}
+
+
+def test_shared_optimizer_with_another_lr_is_rejected(
+    base_model: PreTrainedModel,
+    tokenizer: PreTrainedTokenizerBase,
+) -> None:
+    model = attach_lora(base_model, SEED)
+    try:
+        with pytest.raises(ValueError):
+            write_message(
+                model, tokenizer, TEXT, lr=WRITE_LR, steps=WRITE_STEPS, optimizer=make_optimizer(model, WRITE_LR / 2)
+            )
+    finally:
+        detach_lora(model)
 
 
 @pytest.mark.parametrize(("lr", "steps"), [(0.0, 1), (1e-3, 0)])
