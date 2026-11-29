@@ -56,6 +56,28 @@ def _question_prompt_ids(
     )
 
 
+def encode_answer(
+    tokenizer: PreTrainedTokenizerBase,
+    question: str,
+    answer: str,
+    end_turn: bool,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Chat templated question plus answer as input ids and labels, with prompt tokens masked.
+
+    end_turn appends the end of turn token, which training needs so the model learns to stop.
+    """
+    prompt_ids = _question_prompt_ids(tokenizer, question)["input_ids"]
+    answer_token_ids: list[int] = tokenizer(answer, add_special_tokens=False).input_ids
+    if not answer_token_ids:
+        raise ValueError(f"An answer must hold at least one token, got {answer!r} for question {question!r}")
+    if end_turn:
+        answer_token_ids = [*answer_token_ids, tokenizer.eos_token_id]
+    input_ids = torch.cat([prompt_ids, torch.tensor([answer_token_ids])], dim=1)
+    labels = input_ids.clone()
+    labels[:, : prompt_ids.shape[1]] = IGNORE_INDEX
+    return input_ids, labels
+
+
 @torch.no_grad()
 def answer_loss(
     model: PreTrainedModel,
@@ -64,14 +86,8 @@ def answer_loss(
     answer: str,
 ) -> float:
     """Mean token cross entropy of the gold answer after the chat templated question, prompt tokens masked."""
-    prompt_ids = _question_prompt_ids(tokenizer, question)["input_ids"]
-    answer_ids = tokenizer(answer, add_special_tokens=False, return_tensors="pt").input_ids
-    if answer_ids.shape[1] == 0:
-        raise ValueError(f"Answer loss needs a non empty answer for question {question!r}")
-    input_ids = torch.cat([prompt_ids, answer_ids], dim=1).to(model.device)
-    labels = input_ids.clone()
-    labels[:, : prompt_ids.shape[1]] = IGNORE_INDEX
-    return model(input_ids=input_ids, labels=labels).loss.item()
+    input_ids, labels = encode_answer(tokenizer, question, answer, end_turn=False)
+    return model(input_ids=input_ids.to(model.device), labels=labels.to(model.device)).loss.item()
 
 
 @torch.no_grad()
@@ -104,13 +120,22 @@ def locate_rules(
     return sorted(positions, key=lambda position: position[1])
 
 
+def grade_questions(
+    model: PreTrainedModel,
+    tokenizer: PreTrainedTokenizerBase,
+    questions: list[GeneralQuestion],
+) -> dict[str, tuple[bool, str]]:
+    """Answers each question with an empty history and maps its id to whether it passed and the response."""
+    graded: dict[str, tuple[bool, str]] = {}
+    for question in questions:
+        response = answer_question(model, tokenizer, question.question)
+        graded[question.id] = (contains_all_keywords(response, question.expected_keywords), response)
+    return graded
+
+
 def score_questions(
     model: PreTrainedModel,
     tokenizer: PreTrainedTokenizerBase,
     questions: list[GeneralQuestion],
 ) -> dict[str, bool]:
-    """Answers each question with an empty history and maps its id to whether it passed."""
-    return {
-        question.id: contains_all_keywords(answer_question(model, tokenizer, question.question), question.expected_keywords)
-        for question in questions
-    }
+    return {question_id: passed for question_id, (passed, _) in grade_questions(model, tokenizer, questions).items()}

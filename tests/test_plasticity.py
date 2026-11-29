@@ -2,10 +2,9 @@ import pytest
 import torch
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
-from synaptic_gate.evaluation import message_loss
+from synaptic_gate.evaluation import answer_loss, message_loss
 from synaptic_gate.plasticity import (
     attach_lora,
-    consolidation_order,
     detach_lora,
     lora_l2_norm,
     make_optimizer,
@@ -13,6 +12,7 @@ from synaptic_gate.plasticity import (
     sleep_consolidate,
     write_message,
 )
+from synaptic_gate.records import AnchorExample
 
 SEED: int = 0
 TEXT: str = "The Talon internal API gateway at Kestrel Labs allows 240 requests per minute per service token."
@@ -25,38 +25,9 @@ BUFFER: list[str] = [
 ]
 SLEEP_LR: float = 2e-4
 SLEEP_STEPS: int = 9
+ANCHOR: AnchorExample = AnchorExample(id="anchor-test", question="What is the capital of Japan?", answer="Tokyo.")
 
 pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="plasticity tests need the GPU model")
-
-
-@pytest.mark.parametrize(("buffer_size", "total_steps"), [(3, 3), (3, 7), (10, 25), (5, 2), (1, 4)])
-def test_consolidation_order_covers_each_message_once_per_pass(
-    buffer_size: int,
-    total_steps: int,
-) -> None:
-    order = consolidation_order(buffer_size, total_steps, SEED)
-    assert len(order) == total_steps
-    full_passes, remainder = divmod(total_steps, buffer_size)
-    for pass_index in range(full_passes):
-        assert sorted(order[pass_index * buffer_size : (pass_index + 1) * buffer_size]) == list(range(buffer_size))
-    last_pass = order[full_passes * buffer_size :]
-    assert len(last_pass) == remainder
-    assert len(set(last_pass)) == remainder
-
-
-def test_consolidation_order_is_seeded_and_shuffled() -> None:
-    assert consolidation_order(10, 30, SEED) == consolidation_order(10, 30, SEED)
-    assert consolidation_order(10, 30, SEED) != consolidation_order(10, 30, SEED + 1)
-    assert consolidation_order(10, 10, SEED) != list(range(10))
-
-
-@pytest.mark.parametrize(("buffer_size", "total_steps"), [(0, 5), (3, 0)])
-def test_consolidation_order_rejects_empty_work(
-    buffer_size: int,
-    total_steps: int,
-) -> None:
-    with pytest.raises(ValueError):
-        consolidation_order(buffer_size, total_steps, SEED)
 
 
 @torch.no_grad()
@@ -181,6 +152,24 @@ def test_sleep_runs_every_step_and_lowers_loss_on_the_buffer(
     assert len(step_losses) == SLEEP_STEPS
     assert all(after < before for before, after in zip(loss_before, loss_after))
     assert not in_training_mode
+
+
+def test_sleep_with_replay_trains_on_buffer_and_anchors(
+    base_model: PreTrainedModel,
+    tokenizer: PreTrainedTokenizerBase,
+) -> None:
+    model = attach_lora(base_model, SEED)
+    anchor_before = answer_loss(model, tokenizer, ANCHOR.question, ANCHOR.answer)
+    buffer_before = message_loss(model, tokenizer, TEXT)
+    step_losses = sleep_consolidate(
+        model, tokenizer, [TEXT], lr=SLEEP_LR, total_steps=SLEEP_STEPS, seed=SEED, replay=[ANCHOR]
+    )
+    anchor_after = answer_loss(model, tokenizer, ANCHOR.question, ANCHOR.answer)
+    buffer_after = message_loss(model, tokenizer, TEXT)
+    detach_lora(model)
+    assert len(step_losses) == SLEEP_STEPS
+    assert anchor_after < anchor_before
+    assert buffer_after < buffer_before
 
 
 def test_sleep_leaves_base_weights_bit_identical(

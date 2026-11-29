@@ -1,4 +1,4 @@
-"""Writes the seeded 100 message stream and the two eval sets, with no network calls."""
+"""Writes the seeded 100 message stream, the two eval sets and the sleep anchors, with no network calls."""
 
 import argparse
 import random
@@ -7,6 +7,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from synaptic_gate.records import (
+    AnchorExample,
     GeneralQuestion,
     OnboardingQuestion,
     StreamMessage,
@@ -506,6 +507,20 @@ GENERAL_QUESTIONS: list[GeneralQuestion] = [
 ]
 
 
+SLEEP_ANCHORS: list[AnchorExample] = [
+    AnchorExample(id="anchor-01", question="What is the capital of Japan?", answer="Tokyo."),
+    AnchorExample(id="anchor-02", question="What colour is grass?", answer="Green."),
+    AnchorExample(id="anchor-03", question="What do bees make?", answer="Honey."),
+    AnchorExample(id="anchor-04", question="Which animal says moo?", answer="A cow."),
+    AnchorExample(id="anchor-05", question="What is the opposite of hot?", answer="Cold."),
+    AnchorExample(id="anchor-06", question="What do you call a baby dog?", answer="A puppy."),
+    AnchorExample(id="anchor-07", question="Which planet do we live on?", answer="Earth."),
+    AnchorExample(id="anchor-08", question="What do you use to cut paper?", answer="Scissors."),
+    AnchorExample(id="anchor-09", question="What is the capital of France?", answer="Paris."),
+    AnchorExample(id="anchor-10", question="What does the word tiny mean?", answer="Very small."),
+]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
@@ -515,7 +530,8 @@ def main() -> None:
     write_jsonl(out_dir / "stream.jsonl", build_stream(random.Random(SEED)))
     write_jsonl(out_dir / "eval_onboarding.jsonl", ONBOARDING_QUESTIONS)
     write_jsonl(out_dir / "eval_general.jsonl", GENERAL_QUESTIONS)
-    print(f"Wrote stream.jsonl, eval_onboarding.jsonl and eval_general.jsonl to {out_dir}")
+    write_jsonl(out_dir / "sleep_anchors.jsonl", SLEEP_ANCHORS)
+    print(f"Wrote stream.jsonl, eval_onboarding.jsonl, eval_general.jsonl and sleep_anchors.jsonl to {out_dir}")
 
 
 if __name__ == "__main__":

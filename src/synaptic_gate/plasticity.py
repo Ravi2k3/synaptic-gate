@@ -1,9 +1,13 @@
 import random
+from collections.abc import Sequence
 from typing import Optional
 
 import torch
 from peft import LoraConfig, PeftModel, get_peft_model
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
+
+from synaptic_gate.evaluation import encode_answer
+from synaptic_gate.records import AnchorExample
 
 LORA_RANK: int = 4
 LORA_ALPHA: int = 2 * LORA_RANK
@@ -61,7 +65,7 @@ def write_message(
     if input_ids.shape[1] < 2:
         raise ValueError(f"A write needs at least two tokens, got {input_ids.shape[1]} for {text!r}")
 
-    return _train(model, optimizer or make_optimizer(model, lr), [input_ids] * steps)
+    return _train(model, optimizer or make_optimizer(model, lr), [(input_ids, input_ids)] * steps)
 
 
 def consolidation_order(
@@ -88,28 +92,40 @@ def sleep_consolidate(
     lr: float,
     total_steps: int,
     seed: int,
+    replay: Sequence[AnchorExample] = (),
 ) -> list[float]:
-    """Trains the LoRA over shuffled passes of the buffer with one AdamW, batch size 1, and returns each step's loss."""
+    """Trains the LoRA over shuffled passes of the buffer with one AdamW, batch size 1, and returns each step's loss.
+
+    Replay anchors join every pass as chat turns with the prompt masked, so a pass holds the buffer and the anchors.
+    """
     if lr <= 0:
         raise ValueError(f"Sleep needs lr > 0, got lr={lr}")
-    order = consolidation_order(len(buffer), total_steps, seed)
-    encoded = [tokenizer(text, return_tensors="pt").input_ids.to(model.device) for text in buffer]
-    return _train(model, make_optimizer(model, lr), [encoded[index] for index in order])
+    if not buffer:
+        raise ValueError("Sleep needs at least one buffered message")
+    items: list[tuple[torch.Tensor, torch.Tensor]] = []
+    for text in buffer:
+        input_ids = tokenizer(text, return_tensors="pt").input_ids.to(model.device)
+        items.append((input_ids, input_ids))
+    for anchor in replay:
+        input_ids, labels = encode_answer(tokenizer, anchor.question, anchor.answer, end_turn=True)
+        items.append((input_ids.to(model.device), labels.to(model.device)))
+    order = consolidation_order(len(items), total_steps, seed)
+    return _train(model, make_optimizer(model, lr), [items[index] for index in order])
 
 
 def _train(
     model: PeftModel,
     optimizer: torch.optim.Optimizer,
-    batches: list[torch.Tensor],
+    batches: list[tuple[torch.Tensor, torch.Tensor]],
 ) -> list[float]:
-    """One optimizer step of causal LM loss per batch on the LoRA weights, leaving the model in eval mode."""
+    """One optimizer step per (input ids, labels) batch on the LoRA weights, leaving the model in eval mode."""
     lora_weights = [weight for weight in model.parameters() if weight.requires_grad]
     losses: list[float] = []
     model.train()
     try:
-        for input_ids in batches:
+        for input_ids, labels in batches:
             optimizer.zero_grad(set_to_none=True)
-            loss = model(input_ids=input_ids, labels=input_ids, use_cache=False).loss
+            loss = model(input_ids=input_ids, labels=labels, use_cache=False).loss
             loss.backward()
             torch.nn.utils.clip_grad_norm_(lora_weights, MAX_GRAD_NORM)
             optimizer.step()

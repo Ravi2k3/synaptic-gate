@@ -32,6 +32,14 @@ class OnboardingQuestion(GeneralQuestion):
     type: QuestionType
 
 
+class AnchorExample(Record):
+    """A generic chat Q and A replayed during sleep to hold the chat format, disjoint from every eval."""
+
+    id: NonEmptyText
+    question: NonEmptyText
+    answer: NonEmptyText
+
+
 RecordT = TypeVar("RecordT", bound=Record)
 
 

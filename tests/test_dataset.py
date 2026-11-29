@@ -9,6 +9,7 @@ from transformers import AutoTokenizer
 
 from synaptic_gate.evaluation import contains_all_keywords
 from synaptic_gate.records import (
+    AnchorExample,
     GeneralQuestion,
     OnboardingQuestion,
     StreamMessage,
@@ -16,7 +17,7 @@ from synaptic_gate.records import (
 )
 
 GENERATOR: Path = Path(__file__).resolve().parents[1] / "data" / "generate_stream.py"
-OUTPUT_FILES: tuple[str, ...] = ("stream.jsonl", "eval_onboarding.jsonl", "eval_general.jsonl")
+OUTPUT_FILES: tuple[str, ...] = ("stream.jsonl", "eval_onboarding.jsonl", "eval_general.jsonl", "sleep_anchors.jsonl")
 RULE_IDS: set[str] = {f"R{number:02d}" for number in range(1, 11)}
 MODEL_ID: str = "Qwen/Qwen3.5-0.8B"
 MIN_COMMON_SENSE_TOKENS: int = 20
@@ -102,6 +103,22 @@ def test_common_sense_length_matches_the_other_buckets(generated: Path) -> None:
     ), lengths["common_sense"]
     noise_mean, signal_mean = statistics.mean(lengths["high_entropy_noise"]), statistics.mean(lengths["signal"])
     assert min(noise_mean, signal_mean) <= statistics.mean(lengths["common_sense"]) <= max(noise_mean, signal_mean)
+
+
+def test_sleep_anchors_are_ten_and_disjoint_from_every_eval(generated: Path) -> None:
+    anchors = read_jsonl(generated / "sleep_anchors.jsonl", AnchorExample)
+    questions = [
+        *read_jsonl(generated / "eval_general.jsonl", GeneralQuestion),
+        *read_jsonl(generated / "eval_onboarding.jsonl", OnboardingQuestion),
+    ]
+    assert len(anchors) == 10
+    assert len({anchor.id for anchor in anchors}) == 10
+    for anchor in anchors:
+        anchor_text = f"{anchor.question} {anchor.answer}"
+        assert "kestrel" not in anchor_text.lower(), anchor.id
+        overlaps = [question.id for question in questions if contains_all_keywords(anchor_text, question.expected_keywords)]
+        assert overlaps == [], anchor.id
+        assert anchor.question not in {question.question for question in questions}, anchor.id
 
 
 def test_committed_data_matches_the_generator(generated: Path) -> None:
