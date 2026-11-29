@@ -5,9 +5,14 @@ requires-python = ">=3.12"
 dependencies = [
     "accelerate>=1.16.0",
     "peft>=0.22.0",
+    "pydantic>=2.14.4",
     "torch>=2.15.0",
     "transformers>=5.24.1",
 ]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
 
 # The driver reports CUDA 13.4, so torch comes from the matching cu134 index
 # instead of PyPI, whose Windows wheels are CPU only.
@@ -18,3 +23,8 @@ explicit = true
 
 [tool.uv.sources]
 torch = { index = "pytorch-cu134" }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
