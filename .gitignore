@@ -1,0 +1,31 @@
+# Agent Setup's own ignores.
+.agents/.worktrees/
+.env
+.env.*
+!.env.example
+.agents/.ack
+.agents/..ack.*.tmp
+.agents/.ack-tests
+.agents/..ack-tests.*.tmp
+.agents/.task
+.agents/..task.*.tmp
+.agents/.conclude
+.agents/..conclude.*.tmp
+.agents/.lines
+.agents/.handover
+.agents/handover
+__pycache__/
+*.pyc
+.ruff_cache/
+.claude/settings.local.json
+
+# Agent Setup stays on this machine only, out of the GitHub repo.
+.agents/
+.claude/
+.codex/
+.gemini/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+CONTRIBUTING.md
+CODEOWNERS
