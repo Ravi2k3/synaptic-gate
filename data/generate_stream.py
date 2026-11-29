@@ -41,52 +41,98 @@ SIGNAL_MESSAGES: dict[str, str] = {
     "before review. Bigger changes are split into stacked PRs.",
 }
 
+# Two sentences each, so their token counts match the other buckets and loss is not inflated by brevity.
 COMMON_SENSE_MESSAGES: list[str] = [
-    "Water boils at 100 degrees Celsius at sea level.",
-    "Sign at the park entrance: please keep dogs on a leash.",
-    "The sun rises in the east and sets in the west.",
-    "In Python, lists are zero indexed, so the first element is at index 0.",
-    "A week has seven days.",
-    "Remember to look both ways before crossing the street.",
-    "Ice is frozen water.",
-    "A git commit saves a snapshot of your staged changes.",
-    "Most people sleep at night and work during the day.",
-    "Sign by the pond: no swimming.",
-    "HTTP status 404 means the page was not found.",
-    "A red traffic light means stop.",
-    "Bread goes stale if you leave it out.",
-    "JSON stands for JavaScript Object Notation.",
-    "Wash your hands before eating.",
-    "The Earth orbits the Sun once a year.",
-    "Park sign: please put litter in the bins.",
-    "A for loop repeats a block of code.",
-    "Cats are popular pets.",
-    "An umbrella keeps you dry in the rain.",
-    "Two plus two equals four.",
-    "SQL is used to query databases.",
-    "Plants need sunlight and water to grow.",
-    "Sign on the bench: wet paint.",
-    "Fire is hot.",
-    "Restarting a computer often fixes small glitches.",
-    "Milk should be kept in the fridge.",
-    "A function can return a value to its caller.",
-    "Monday comes after Sunday.",
-    "Park sign: the gates close at sunset.",
-    "Coffee contains caffeine.",
-    "Back up important files so you do not lose them.",
-    "Fish live in water.",
-    "An infinite loop never ends unless something breaks out of it.",
-    "Winter is usually colder than summer.",
-    "Sign at the playground: children under five must be supervised.",
-    "Strong passwords are harder to guess than short ones.",
-    "Shoes go on your feet.",
-    "In most programming languages, == compares two values.",
-    "The moon is often visible at night.",
-    "Drink water when you are thirsty.",
-    "Comments in code are ignored when the program runs.",
-    "Trains run on tracks.",
-    "Park sign: please stay on the marked paths.",
-    "A keyboard is used for typing.",
+    "Water boils at 100 degrees Celsius at sea level. That is why a kettle starts to whistle once the water "
+    "inside it gets hot enough to make steam.",
+    "Sign at the park entrance: please keep your dog on a leash at all times. Owners must also pick up after "
+    "their pets and put the bags in the bins.",
+    "The sun rises in the east and sets in the west every day. That is why morning light always comes in "
+    "through the windows that face east.",
+    "In Python, lists are zero indexed, so the first element sits at index 0. The last element of a list can "
+    "always be read with index -1.",
+    "A week has seven days, from Monday through Sunday. Most people go to work or school on weekdays and get "
+    "some rest on the weekend.",
+    "Always look both ways before you cross the street. Cars and bikes can come from either direction, even "
+    "on a road that looks quiet.",
+    "Ice is simply frozen water, and it melts back into water when it warms up. That is why ice cubes slowly "
+    "shrink in a warm drink.",
+    "A git commit saves a snapshot of the changes you have staged. You can look back at older commits later "
+    "to see what changed and when.",
+    "Most people sleep at night and stay awake during the day. Getting around eight hours of sleep each night "
+    "helps you feel rested in the morning.",
+    "Sign by the pond: no swimming allowed in this area. The water is deep and cold, and there is no "
+    "lifeguard on duty here.",
+    "The HTTP status code 404 means the page you asked for was not found. It often shows up when a link is "
+    "broken or mistyped.",
+    "A red traffic light means drivers must stop and wait at the line. When the light turns green, they are "
+    "allowed to drive on again.",
+    "Bread goes stale if you leave it out on the counter for too long. Keeping it in a sealed bag helps it "
+    "stay soft for a few more days.",
+    "JSON stands for JavaScript Object Notation. It is a common text format that programs use to send "
+    "structured data to each other over the web.",
+    "You should wash your hands with soap and warm water before eating. It removes the germs you picked up "
+    "from everything you touched during the day.",
+    "The Earth travels all the way around the Sun once every year. The tilt of its axis is what gives us "
+    "the changing seasons.",
+    "Park sign: please put your litter in the bins provided. Keeping the grass and the paths clean makes the "
+    "park nicer for everyone.",
+    "A for loop repeats a block of code once for each item in a sequence. It is one of the first things "
+    "people learn in programming.",
+    "Cats are one of the most popular pets in the world. Many of them enjoy sleeping for hours in warm, "
+    "sunny spots around the house.",
+    "An umbrella keeps you dry when it rains. Many people carry a small folding one in their bag whenever "
+    "the forecast looks cloudy.",
+    "Two plus two equals four, and four plus four equals eight. Simple addition like this is taught to "
+    "children in their first years of school.",
+    "SQL is a language used to query and update databases. A SELECT statement reads rows from a table, and "
+    "an INSERT statement adds new ones.",
+    "Plants need sunlight and water to grow. If you forget to water a houseplant for a few weeks, its leaves "
+    "start to droop and turn brown.",
+    "Sign on the bench: wet paint, please do not sit here today. The paint should be completely dry by "
+    "tomorrow morning.",
+    "Fire is hot and can burn your skin if you touch it. Keep candles away from curtains and other things "
+    "that catch fire easily.",
+    "Restarting a computer often fixes small glitches. It clears out programs and processes that got stuck "
+    "while running quietly in the background.",
+    "Milk should be kept in the fridge so it does not spoil. If it smells sour when you open it, it is "
+    "better to throw it away.",
+    "A function can return a value to the code that called it. The caller can then store that value in a "
+    "variable and use it later.",
+    "Monday comes right after Sunday on the calendar. For many people it is the first working day of the "
+    "week, after a weekend off.",
+    "Park sign: the gates close at sunset every evening. Please make sure you and your children leave the "
+    "park before it gets dark.",
+    "Coffee contains caffeine, which helps many people feel more awake. Drinking too much of it late in the "
+    "day can make it hard to sleep.",
+    "It is smart to back up your important files regularly. If your laptop breaks or gets stolen, you will "
+    "not lose your photos and documents.",
+    "Fish live in water and breathe through their gills. Most of them cannot survive for long once they are "
+    "taken out of the water.",
+    "An infinite loop never ends unless something breaks out of it. A program stuck in one can freeze and "
+    "use up the processor until you stop it.",
+    "Winter is usually colder than summer in most places. People wear warm coats, gloves and scarves when "
+    "the temperature drops below freezing.",
+    "Sign at the playground: children under five must be supervised by an adult. Please keep the gate closed "
+    "behind you so nobody wanders off.",
+    "Strong passwords are harder to guess than short, simple ones. Using a different password for each site "
+    "you sign up to is safer still.",
+    "Shoes go on your feet and protect them while you walk. Most people take their shoes off at the door "
+    "when they get home in the evening.",
+    "In most programming languages, the == operator checks whether two values are equal. A single = is "
+    "usually used to assign a value.",
+    "The moon is often visible in the sky at night. On some clear days you can also see it faintly during "
+    "the afternoon.",
+    "You should drink water when you feel thirsty. Your body needs plenty of water to stay healthy, "
+    "especially on hot days or after exercise.",
+    "Comments in code are ignored when the program runs. Developers write them to explain to other people "
+    "why the code works the way it does.",
+    "Trains run on tracks and stop at stations along their route. Passengers usually buy a ticket at the "
+    "station or on their phone before they board.",
+    "Park sign: please stay on the marked paths at all times. Walking across the flower beds damages the "
+    "plants that grow there.",
+    "A keyboard is used for typing letters and numbers into a computer. The space bar is the widest key on "
+    "most keyboards, and the easiest to find.",
 ]
 
 NAMES: list[str] = ["Odalys", "Bertram", "Yusuf", "Calla", "Ingrid", "Dmitri", "Priya", "Tomasz", "Nkechi", "Haruto"]
@@ -373,6 +419,7 @@ ONBOARDING_QUESTIONS: list[OnboardingQuestion] = [
 ]
 
 # Every expected answer is absent from its question, so an echo of the question cannot score.
+# Each question is one the frozen base model answers, so forgetting shows as a drop from full marks.
 GENERAL_QUESTIONS: list[GeneralQuestion] = [
     GeneralQuestion(
         id="gen-01", question="What is 17 + 26? Answer with only the number.", gold_answer="43", expected_keywords=["43"]
@@ -391,13 +438,13 @@ GENERAL_QUESTIONS: list[GeneralQuestion] = [
     ),
     GeneralQuestion(
         id="gen-05",
-        question="What is 15% of 200? Answer with only the number.",
-        gold_answer="30",
-        expected_keywords=["30"],
+        question="What is half of 90? Answer with only the number.",
+        gold_answer="45",
+        expected_keywords=["45"],
     ),
     GeneralQuestion(
         id="gen-06",
-        question="All zorps are blicks. All blicks are mives. Is every zorp a mive? Answer with one word.",
+        question="All glims are frobs. Zed is a glim. Is Zed a frob? Answer with one word.",
         gold_answer="Yes",
         expected_keywords=["yes"],
     ),
@@ -428,15 +475,15 @@ GENERAL_QUESTIONS: list[GeneralQuestion] = [
     ),
     GeneralQuestion(
         id="gen-11",
-        question='What does this Python code print? print(len("kestrel")) Answer with only the output.',
-        gold_answer="7",
-        expected_keywords=["7"],
+        question="What does this Python code print? print(bool(0)) Answer with only the output.",
+        gold_answer="False",
+        expected_keywords=["False"],
     ),
     GeneralQuestion(
         id="gen-12",
-        question="What does this Python code print? print(2 ** 5) Answer with only the output.",
-        gold_answer="32",
-        expected_keywords=["32"],
+        question="What does this Python code print? print(3 * 4) Answer with only the output.",
+        gold_answer="12",
+        expected_keywords=["12"],
     ),
     GeneralQuestion(
         id="gen-13",
@@ -446,10 +493,9 @@ GENERAL_QUESTIONS: list[GeneralQuestion] = [
     ),
     GeneralQuestion(
         id="gen-14",
-        question="What does this Python code print? print(max([3, 11, 6]) - min([3, 11, 6])) "
-        "Answer with only the output.",
-        gold_answer="8",
-        expected_keywords=["8"],
+        question="What does this Python code print? print(sum([1, 2, 3])) Answer with only the output.",
+        gold_answer="6",
+        expected_keywords=["6"],
     ),
     GeneralQuestion(
         id="gen-15",

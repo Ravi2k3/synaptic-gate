@@ -34,13 +34,19 @@ def print_loss_stats(
     stream: list[StreamMessage],
 ) -> None:
     losses: dict[str, list[float]] = {}
+    token_counts: dict[str, list[int]] = {}
     for message in stream:
         losses.setdefault(message.category, []).append(message_loss(model, tokenizer, message.text))
-    print(f"\n{'bucket':<20}{'n':>4}{'mean':>8}{'std':>8}{'min':>8}{'max':>8}")
+        token_counts.setdefault(message.category, []).append(len(tokenizer(message.text).input_ids))
+    print(
+        f"\n{'bucket':<20}{'n':>4}{'mean':>8}{'std':>8}{'min':>8}{'max':>8}"
+        f"{'mean_tokens':>13}{'std_tokens':>12}"
+    )
     for category, values in losses.items():
+        counts = token_counts[category]
         print(
             f"{category:<20}{len(values):>4}{statistics.mean(values):>8.3f}{statistics.stdev(values):>8.3f}"
-            f"{min(values):>8.3f}{max(values):>8.3f}"
+            f"{min(values):>8.3f}{max(values):>8.3f}{statistics.mean(counts):>13.1f}{statistics.stdev(counts):>12.1f}"
         )
 
 

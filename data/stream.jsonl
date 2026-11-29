@@ -1,100 +1,100 @@
 {"id":"msg-000","text":"Kestrel Labs resets the staging database, wrenstage, every Wednesday at 03:30 UTC. Anything you store there is wiped and reseeded from the fixtures.","category":"signal"}
 {"id":"msg-001","text":"Coffee order #89818: small cold brew, name on cup 'Dmitri', ready at 05:34.","category":"high_entropy_noise"}
 {"id":"msg-002","text":"Weather log 07:47: 30C, humidity 88%, wind 16 km/h W, pressure 1037 hPa.","category":"high_entropy_noise"}
-{"id":"msg-003","text":"SQL is used to query databases.","category":"common_sense"}
-{"id":"msg-004","text":"Fire is hot.","category":"common_sense"}
-{"id":"msg-005","text":"Cats are popular pets.","category":"common_sense"}
-{"id":"msg-006","text":"Back up important files so you do not lose them.","category":"common_sense"}
+{"id":"msg-003","text":"SQL is a language used to query and update databases. A SELECT statement reads rows from a table, and an INSERT statement adds new ones.","category":"common_sense"}
+{"id":"msg-004","text":"Fire is hot and can burn your skin if you touch it. Keep candles away from curtains and other things that catch fire easily.","category":"common_sense"}
+{"id":"msg-005","text":"Cats are one of the most popular pets in the world. Many of them enjoy sleeping for hours in warm, sunny spots around the house.","category":"common_sense"}
+{"id":"msg-006","text":"It is smart to back up your important files regularly. If your laptop breaks or gets stolen, you will not lose your photos and documents.","category":"common_sense"}
 {"id":"msg-007","text":"Parking receipt 71YZOYN6QI, bay C44, paid 1.75 at 17:14.","category":"high_entropy_noise"}
 {"id":"msg-008","text":"Plate spotted at the Kingsway light: XWH-9317.","category":"high_entropy_noise"}
 {"id":"msg-009","text":"Coffee order #59735: medium americano, name on cup 'Nkechi', ready at 07:43.","category":"high_entropy_noise"}
-{"id":"msg-010","text":"A function can return a value to its caller.","category":"common_sense"}
+{"id":"msg-010","text":"A function can return a value to the code that called it. The caller can then store that value in a variable and use it later.","category":"common_sense"}
 {"id":"msg-011","text":"Parking receipt J755NF4ZW9, bay U68, paid 1.85 at 17:19.","category":"high_entropy_noise"}
-{"id":"msg-012","text":"Coffee contains caffeine.","category":"common_sense"}
+{"id":"msg-012","text":"Coffee contains caffeine, which helps many people feel more awake. Drinking too much of it late in the day can make it hard to sleep.","category":"common_sense"}
 {"id":"msg-013","text":"Transit alert: bus 235A delayed 6 min at Quarry Bend, next arrival 06:32.","category":"high_entropy_noise"}
 {"id":"msg-014","text":"Coffee order #41850: medium double espresso, name on cup 'Calla', ready at 03:06.","category":"high_entropy_noise"}
-{"id":"msg-015","text":"JSON stands for JavaScript Object Notation.","category":"common_sense"}
+{"id":"msg-015","text":"JSON stands for JavaScript Object Notation. It is a common text format that programs use to send structured data to each other over the web.","category":"common_sense"}
 {"id":"msg-016","text":"Grocery list from Calla: 12 rye bread, 3 basil, oat milk, receipt total 87.09.","category":"high_entropy_noise"}
 {"id":"msg-017","text":"Promo code 877VREN9 gets 44% off pizza until Jan 8.","category":"high_entropy_noise"}
-{"id":"msg-018","text":"Milk should be kept in the fridge.","category":"common_sense"}
+{"id":"msg-018","text":"Milk should be kept in the fridge so it does not spoil. If it smells sour when you open it, it is better to throw it away.","category":"common_sense"}
 {"id":"msg-019","text":"After any SEV2 incident at Kestrel Labs, the incident lead files a postmortem in the Gannet tracker within 36 hours.","category":"signal"}
-{"id":"msg-020","text":"Park sign: please stay on the marked paths.","category":"common_sense"}
+{"id":"msg-020","text":"Park sign: please stay on the marked paths at all times. Walking across the flower beds damages the plants that grow there.","category":"common_sense"}
 {"id":"msg-021","text":"Promo code XMO5BXXC gets 48% off sneakers until Apr 7.","category":"high_entropy_noise"}
-{"id":"msg-022","text":"Monday comes after Sunday.","category":"common_sense"}
-{"id":"msg-023","text":"Winter is usually colder than summer.","category":"common_sense"}
+{"id":"msg-022","text":"Monday comes right after Sunday on the calendar. For many people it is the first working day of the week, after a weekend off.","category":"common_sense"}
+{"id":"msg-023","text":"Winter is usually colder than summer in most places. People wear warm coats, gloves and scarves when the temperature drops below freezing.","category":"common_sense"}
 {"id":"msg-024","text":"Parking receipt 74FRHOCN9J, bay Z59, paid 10.54 at 22:46.","category":"high_entropy_noise"}
 {"id":"msg-025","text":"Weather log 21:41: 14C, humidity 78%, wind 20 km/h NE, pressure 980 hPa.","category":"high_entropy_noise"}
 {"id":"msg-026","text":"At Kestrel Labs, backend service secrets live only in Vault under kv/kestrel/backend/<service name>. A pre-commit hook blocks any secret placed in a .env file.","category":"signal"}
-{"id":"msg-027","text":"A for loop repeats a block of code.","category":"common_sense"}
-{"id":"msg-028","text":"The Earth orbits the Sun once a year.","category":"common_sense"}
+{"id":"msg-027","text":"A for loop repeats a block of code once for each item in a sequence. It is one of the first things people learn in programming.","category":"common_sense"}
+{"id":"msg-028","text":"The Earth travels all the way around the Sun once every year. The tilt of its axis is what gives us the changing seasons.","category":"common_sense"}
 {"id":"msg-029","text":"Parking receipt QE7CKW5NGC, bay V30, paid 10.10 at 07:55.","category":"high_entropy_noise"}
-{"id":"msg-030","text":"Comments in code are ignored when the program runs.","category":"common_sense"}
+{"id":"msg-030","text":"Comments in code are ignored when the program runs. Developers write them to explain to other people why the code works the way it does.","category":"common_sense"}
 {"id":"msg-031","text":"Promo code PBHSAHXT gets 33% off yoga mats until Oct 9.","category":"high_entropy_noise"}
-{"id":"msg-032","text":"An umbrella keeps you dry in the rain.","category":"common_sense"}
-{"id":"msg-033","text":"The sun rises in the east and sets in the west.","category":"common_sense"}
+{"id":"msg-032","text":"An umbrella keeps you dry when it rains. Many people carry a small folding one in their bag whenever the forecast looks cloudy.","category":"common_sense"}
+{"id":"msg-033","text":"The sun rises in the east and sets in the west every day. That is why morning light always comes in through the windows that face east.","category":"common_sense"}
 {"id":"msg-034","text":"Weather log 02:48: 29C, humidity 36%, wind 8 km/h NW, pressure 1015 hPa.","category":"high_entropy_noise"}
-{"id":"msg-035","text":"Two plus two equals four.","category":"common_sense"}
+{"id":"msg-035","text":"Two plus two equals four, and four plus four equals eight. Simple addition like this is taught to children in their first years of school.","category":"common_sense"}
 {"id":"msg-036","text":"Kestrel Labs telemetry events may carry only three field types: int64 counters, float32 gauges and enum strings. The Heron ingest gateway drops any event with a free text field.","category":"signal"}
-{"id":"msg-037","text":"Wash your hands before eating.","category":"common_sense"}
+{"id":"msg-037","text":"You should wash your hands with soap and warm water before eating. It removes the germs you picked up from everything you touched during the day.","category":"common_sense"}
 {"id":"msg-038","text":"Overheard on the Red line: Yusuf says their uncle once counted 3562 pigeons on one roof in Gdansk back in 1985.","category":"high_entropy_noise"}
 {"id":"msg-039","text":"Plate spotted at the Harbor Blvd light: RFD-8744.","category":"high_entropy_noise"}
-{"id":"msg-040","text":"A git commit saves a snapshot of your staged changes.","category":"common_sense"}
-{"id":"msg-041","text":"Drink water when you are thirsty.","category":"common_sense"}
+{"id":"msg-040","text":"A git commit saves a snapshot of the changes you have staged. You can look back at older commits later to see what changed and when.","category":"common_sense"}
+{"id":"msg-041","text":"You should drink water when you feel thirsty. Your body needs plenty of water to stay healthy, especially on hot days or after exercise.","category":"common_sense"}
 {"id":"msg-042","text":"Weather log 04:13: 16C, humidity 33%, wind 5 km/h W, pressure 986 hPa.","category":"high_entropy_noise"}
-{"id":"msg-043","text":"Trains run on tracks.","category":"common_sense"}
-{"id":"msg-044","text":"A red traffic light means stop.","category":"common_sense"}
-{"id":"msg-045","text":"In most programming languages, == compares two values.","category":"common_sense"}
+{"id":"msg-043","text":"Trains run on tracks and stop at stations along their route. Passengers usually buy a ticket at the station or on their phone before they board.","category":"common_sense"}
+{"id":"msg-044","text":"A red traffic light means drivers must stop and wait at the line. When the light turns green, they are allowed to drive on again.","category":"common_sense"}
+{"id":"msg-045","text":"In most programming languages, the == operator checks whether two values are equal. A single = is usually used to assign a value.","category":"common_sense"}
 {"id":"msg-046","text":"Transit alert: bus 85C delayed 35 min at Quarry Bend, next arrival 13:13.","category":"high_entropy_noise"}
 {"id":"msg-047","text":"Gym locker 37 combo reminder from Odalys: 37-14-0.","category":"high_entropy_noise"}
 {"id":"msg-048","text":"Promo code YIE6IVWP gets 45% off phone cases until Apr 22.","category":"high_entropy_noise"}
-{"id":"msg-049","text":"Water boils at 100 degrees Celsius at sea level.","category":"common_sense"}
+{"id":"msg-049","text":"Water boils at 100 degrees Celsius at sea level. That is why a kettle starts to whistle once the water inside it gets hot enough to make steam.","category":"common_sense"}
 {"id":"msg-050","text":"Transit alert: bus 184C delayed 40 min at Willow Gate, next arrival 01:46.","category":"high_entropy_noise"}
 {"id":"msg-051","text":"Overheard on the Violet line: Bertram says their uncle once counted 801 pigeons on one roof in Leeds back in 2012.","category":"high_entropy_noise"}
 {"id":"msg-052","text":"Grocery list from Odalys: 6 oat milk, 5 eggs, tahini, receipt total 27.64.","category":"high_entropy_noise"}
 {"id":"msg-053","text":"Promo code L1C32OC6 gets 45% off pizza until Nov 16.","category":"high_entropy_noise"}
-{"id":"msg-054","text":"Park sign: please put litter in the bins.","category":"common_sense"}
+{"id":"msg-054","text":"Park sign: please put your litter in the bins provided. Keeping the grass and the paths clean makes the park nicer for everyone.","category":"common_sense"}
 {"id":"msg-055","text":"Grocery list from Nkechi: 2 tahini, 3 limes, frozen peas, receipt total 12.06.","category":"high_entropy_noise"}
-{"id":"msg-056","text":"The moon is often visible at night.","category":"common_sense"}
-{"id":"msg-057","text":"Bread goes stale if you leave it out.","category":"common_sense"}
+{"id":"msg-056","text":"The moon is often visible in the sky at night. On some clear days you can also see it faintly during the afternoon.","category":"common_sense"}
+{"id":"msg-057","text":"Bread goes stale if you leave it out on the counter for too long. Keeping it in a sealed bag helps it stay soft for a few more days.","category":"common_sense"}
 {"id":"msg-058","text":"Overheard on the Green line: Calla says their uncle once counted 2275 pigeons on one roof in Hobart back in 1966.","category":"high_entropy_noise"}
 {"id":"msg-059","text":"Transit alert: bus 282A delayed 5 min at Quarry Bend, next arrival 00:05.","category":"high_entropy_noise"}
-{"id":"msg-060","text":"Remember to look both ways before crossing the street.","category":"common_sense"}
-{"id":"msg-061","text":"An infinite loop never ends unless something breaks out of it.","category":"common_sense"}
-{"id":"msg-062","text":"In Python, lists are zero indexed, so the first element is at index 0.","category":"common_sense"}
-{"id":"msg-063","text":"Sign at the playground: children under five must be supervised.","category":"common_sense"}
+{"id":"msg-060","text":"Always look both ways before you cross the street. Cars and bikes can come from either direction, even on a road that looks quiet.","category":"common_sense"}
+{"id":"msg-061","text":"An infinite loop never ends unless something breaks out of it. A program stuck in one can freeze and use up the processor until you stop it.","category":"common_sense"}
+{"id":"msg-062","text":"In Python, lists are zero indexed, so the first element sits at index 0. The last element of a list can always be read with index -1.","category":"common_sense"}
+{"id":"msg-063","text":"Sign at the playground: children under five must be supervised by an adult. Please keep the gate closed behind you so nobody wanders off.","category":"common_sense"}
 {"id":"msg-064","text":"Overheard on the Orange line: Tomasz says their uncle once counted 1270 pigeons on one roof in Gdansk back in 1967.","category":"high_entropy_noise"}
-{"id":"msg-065","text":"Strong passwords are harder to guess than short ones.","category":"common_sense"}
-{"id":"msg-066","text":"Park sign: the gates close at sunset.","category":"common_sense"}
+{"id":"msg-065","text":"Strong passwords are harder to guess than short, simple ones. Using a different password for each site you sign up to is safer still.","category":"common_sense"}
+{"id":"msg-066","text":"Park sign: the gates close at sunset every evening. Please make sure you and your children leave the park before it gets dark.","category":"common_sense"}
 {"id":"msg-067","text":"Gym locker 98 combo reminder from Ingrid: 35-31-9.","category":"high_entropy_noise"}
 {"id":"msg-068","text":"Weather log 05:17: 24C, humidity 51%, wind 55 km/h NE, pressure 1008 hPa.","category":"high_entropy_noise"}
 {"id":"msg-069","text":"Plate spotted at the Mercer Ave light: QAH-3286.","category":"high_entropy_noise"}
-{"id":"msg-070","text":"Most people sleep at night and work during the day.","category":"common_sense"}
+{"id":"msg-070","text":"Most people sleep at night and stay awake during the day. Getting around eight hours of sleep each night helps you feel rested in the morning.","category":"common_sense"}
 {"id":"msg-071","text":"Overheard on the Blue line: Nkechi says their uncle once counted 3775 pigeons on one roof in Valparaiso back in 2004.","category":"high_entropy_noise"}
-{"id":"msg-072","text":"Shoes go on your feet.","category":"common_sense"}
+{"id":"msg-072","text":"Shoes go on your feet and protect them while you walk. Most people take their shoes off at the door when they get home in the evening.","category":"common_sense"}
 {"id":"msg-073","text":"Every backend RFC at Kestrel Labs needs approval from both Mirela Ostrander and Tobiah Quill before any code for it is merged.","category":"signal"}
 {"id":"msg-074","text":"Transit alert: bus 299X delayed 25 min at Station Square, next arrival 04:32.","category":"high_entropy_noise"}
-{"id":"msg-075","text":"Sign by the pond: no swimming.","category":"common_sense"}
+{"id":"msg-075","text":"Sign by the pond: no swimming allowed in this area. The water is deep and cold, and there is no lifeguard on duty here.","category":"common_sense"}
 {"id":"msg-076","text":"Pull requests at Kestrel Labs may change at most 400 lines and must pass the Osprey CI check before review. Bigger changes are split into stacked PRs.","category":"signal"}
-{"id":"msg-077","text":"A week has seven days.","category":"common_sense"}
+{"id":"msg-077","text":"A week has seven days, from Monday through Sunday. Most people go to work or school on weekdays and get some rest on the weekend.","category":"common_sense"}
 {"id":"msg-078","text":"At Kestrel Labs, if production breaks, page the backend on-call in the Slack channel #kestrel-pager-amber. Never use #general for incidents.","category":"signal"}
 {"id":"msg-079","text":"Gym locker 58 combo reminder from Ingrid: 34-17-21.","category":"high_entropy_noise"}
 {"id":"msg-080","text":"Plate spotted at the Mercer Ave light: PNW-1931.","category":"high_entropy_noise"}
 {"id":"msg-081","text":"Parking receipt R14FFYVNVQ, bay I71, paid 1.87 at 23:07.","category":"high_entropy_noise"}
 {"id":"msg-082","text":"Coffee order #23434: large americano, name on cup 'Nkechi', ready at 02:37.","category":"high_entropy_noise"}
-{"id":"msg-083","text":"HTTP status 404 means the page was not found.","category":"common_sense"}
+{"id":"msg-083","text":"The HTTP status code 404 means the page you asked for was not found. It often shows up when a link is broken or mistyped.","category":"common_sense"}
 {"id":"msg-084","text":"Gym locker 60 combo reminder from Bertram: 6-8-16.","category":"high_entropy_noise"}
 {"id":"msg-085","text":"Coffee order #76562: small cold brew, name on cup 'Bertram', ready at 19:04.","category":"high_entropy_noise"}
-{"id":"msg-086","text":"Ice is frozen water.","category":"common_sense"}
-{"id":"msg-087","text":"Fish live in water.","category":"common_sense"}
+{"id":"msg-086","text":"Ice is simply frozen water, and it melts back into water when it warms up. That is why ice cubes slowly shrink in a warm drink.","category":"common_sense"}
+{"id":"msg-087","text":"Fish live in water and breathe through their gills. Most of them cannot survive for long once they are taken out of the water.","category":"common_sense"}
 {"id":"msg-088","text":"Kestrel Labs onboarding: production deploys are allowed only on Tuesdays and Thursdays between 14:00 and 16:00 UTC. Outside that window the deploy bot refuses the release.","category":"signal"}
 {"id":"msg-089","text":"Branch names at Kestrel Labs must follow kl/<ticket number>/<short slug>, for example kl/4821/fix-retry. CI rejects any other branch name.","category":"signal"}
-{"id":"msg-090","text":"Restarting a computer often fixes small glitches.","category":"common_sense"}
-{"id":"msg-091","text":"A keyboard is used for typing.","category":"common_sense"}
+{"id":"msg-090","text":"Restarting a computer often fixes small glitches. It clears out programs and processes that got stuck while running quietly in the background.","category":"common_sense"}
+{"id":"msg-091","text":"A keyboard is used for typing letters and numbers into a computer. The space bar is the widest key on most keyboards, and the easiest to find.","category":"common_sense"}
 {"id":"msg-092","text":"Grocery list from Haruto: 5 rye bread, 3 basil, oat milk, receipt total 31.87.","category":"high_entropy_noise"}
-{"id":"msg-093","text":"Sign at the park entrance: please keep dogs on a leash.","category":"common_sense"}
+{"id":"msg-093","text":"Sign at the park entrance: please keep your dog on a leash at all times. Owners must also pick up after their pets and put the bags in the bins.","category":"common_sense"}
 {"id":"msg-094","text":"The Talon internal API gateway at Kestrel Labs allows 240 requests per minute per service token. Going over returns HTTP 429 and locks the token out for 75 seconds.","category":"signal"}
-{"id":"msg-095","text":"Plants need sunlight and water to grow.","category":"common_sense"}
+{"id":"msg-095","text":"Plants need sunlight and water to grow. If you forget to water a houseplant for a few weeks, its leaves start to droop and turn brown.","category":"common_sense"}
 {"id":"msg-096","text":"Gym locker 233 combo reminder from Dmitri: 6-24-17.","category":"high_entropy_noise"}
 {"id":"msg-097","text":"Plate spotted at the Mercer Ave light: PES-8573.","category":"high_entropy_noise"}
-{"id":"msg-098","text":"Sign on the bench: wet paint.","category":"common_sense"}
+{"id":"msg-098","text":"Sign on the bench: wet paint, please do not sit here today. The paint should be completely dry by tomorrow morning.","category":"common_sense"}
 {"id":"msg-099","text":"Grocery list from Dmitri: 3 tahini, 5 limes, oat milk, receipt total 35.35.","category":"high_entropy_noise"}

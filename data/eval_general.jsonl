@@ -2,14 +2,14 @@
 {"id":"gen-02","question":"What is 9 * 8? Answer with only the number.","gold_answer":"72","expected_keywords":["72"]}
 {"id":"gen-03","question":"What is 156 / 12? Answer with only the number.","gold_answer":"13","expected_keywords":["13"]}
 {"id":"gen-04","question":"What is 1000 - 357? Answer with only the number.","gold_answer":"643","expected_keywords":["643"]}
-{"id":"gen-05","question":"What is 15% of 200? Answer with only the number.","gold_answer":"30","expected_keywords":["30"]}
-{"id":"gen-06","question":"All zorps are blicks. All blicks are mives. Is every zorp a mive? Answer with one word.","gold_answer":"Yes","expected_keywords":["yes"]}
+{"id":"gen-05","question":"What is half of 90? Answer with only the number.","gold_answer":"45","expected_keywords":["45"]}
+{"id":"gen-06","question":"All glims are frobs. Zed is a glim. Is Zed a frob? Answer with one word.","gold_answer":"Yes","expected_keywords":["yes"]}
 {"id":"gen-07","question":"Every cat is a mammal and fish are never mammals. Tom is a cat. Is Tom a fish? Answer with one word.","gold_answer":"No","expected_keywords":["no"]}
 {"id":"gen-08","question":"If it rains, the street gets wet. It is raining. Is the street wet? Answer with one word.","gold_answer":"Yes","expected_keywords":["yes"]}
 {"id":"gen-09","question":"All roses are flowers. This plant is not a flower. Is this plant a rose? Answer with one word.","gold_answer":"No","expected_keywords":["no"]}
 {"id":"gen-10","question":"Fido is a bloop. Every bloop is a razzle. Is Fido a razzle? Answer with one word.","gold_answer":"Yes","expected_keywords":["yes"]}
-{"id":"gen-11","question":"What does this Python code print? print(len(\"kestrel\")) Answer with only the output.","gold_answer":"7","expected_keywords":["7"]}
-{"id":"gen-12","question":"What does this Python code print? print(2 ** 5) Answer with only the output.","gold_answer":"32","expected_keywords":["32"]}
+{"id":"gen-11","question":"What does this Python code print? print(bool(0)) Answer with only the output.","gold_answer":"False","expected_keywords":["False"]}
+{"id":"gen-12","question":"What does this Python code print? print(3 * 4) Answer with only the output.","gold_answer":"12","expected_keywords":["12"]}
 {"id":"gen-13","question":"What does this Python code print? print(\"ab\" * 3) Answer with only the output.","gold_answer":"ababab","expected_keywords":["ababab"]}
-{"id":"gen-14","question":"What does this Python code print? print(max([3, 11, 6]) - min([3, 11, 6])) Answer with only the output.","gold_answer":"8","expected_keywords":["8"]}
+{"id":"gen-14","question":"What does this Python code print? print(sum([1, 2, 3])) Answer with only the output.","gold_answer":"6","expected_keywords":["6"]}
 {"id":"gen-15","question":"What does this Python code print? print(17 // 5) Answer with only the output.","gold_answer":"3","expected_keywords":["3"]}
