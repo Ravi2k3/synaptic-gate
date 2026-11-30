@@ -3,8 +3,9 @@
 import json
 import statistics
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from pathlib import Path
+from typing import Optional
 
 import torch
 from pydantic import BaseModel
@@ -32,6 +33,7 @@ GOAL_CARD: str = (
 CATEGORIES: tuple[Category, ...] = ("signal", "common_sense", "high_entropy_noise")
 SIGNAL_TOTAL: int = 10
 BYTES_PER_MB: int = 1024**2
+MS_PER_SEC: float = 1000.0
 
 # A table column: its label, the categories it sums and the count it is out of.
 Bucket = tuple[str, tuple[Category, ...], int]
@@ -86,6 +88,9 @@ class RunResult(BaseModel):
     lora_norm: float
     wall_time_sec: float
     peak_vram_mb: float
+    # Runs saved before seeds varied ran at seed 42 and recorded no latency.
+    seed: int = SEED
+    latency_ms: Optional[float] = None
 
 
 class EvalSets(BaseModel):
@@ -121,10 +126,35 @@ def load_reused_runs(
     return {method: runs[method] for method in methods}
 
 
-def locked_recipe(model_id: str) -> Recipe:
+def cached_run(
+    path: Path,
+    method: str,
+    seed: int,
+    compute: Callable[[], RunResult],
+) -> RunResult:
+    """Reuses a run saved at path, or computes it and saves it, so a crash never loses a finished run."""
+    if path.exists():
+        run = RunResult.model_validate_json(path.read_text(encoding="utf-8"))
+        if run.condition.method != method or run.seed != seed:
+            raise ValueError(f"{path} holds {run.condition.method} at seed {run.seed}, expected {method} at seed {seed}")
+        print(f"\n{method} seed {seed}: reusing the saved run in {path.name}", flush=True)
+        return run
+    run = compute()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # Written beside the target and moved over it, so a crash mid write never leaves a half file to reuse.
+    partial = path.with_name(path.name + ".partial")
+    partial.write_text(run.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    partial.replace(path)
+    return run
+
+
+def locked_recipe(
+    model_id: str,
+    seed: int = SEED,
+) -> Recipe:
     return Recipe(
         model=model_id,
-        seed=SEED,
+        seed=seed,
         lr=SLEEP_LR,
         buffer_steps=BUFFER_STEPS,
         anchor_steps=ANCHOR_STEPS,
@@ -165,20 +195,28 @@ def run_condition(
     stream: list[StreamMessage],
     anchors: list[AnchorExample],
     evals: EvalSets,
+    seed: int = SEED,
 ) -> RunResult:
     by_id = {message.id: message for message in stream}
     buffer = [by_id[message_id].text for message_id in condition.buffer_ids]
     # An empty buffer gets the anchors only recipe, so no condition trains 300 anchor steps.
     buffer_steps = BUFFER_STEPS if buffer else 0
-    print(f"\n{condition.method}: {buffer_steps} buffer steps over {len(buffer)} messages, {ANCHOR_STEPS} anchor steps", flush=True)
+    print(
+        f"\n{condition.method} seed {seed}: {buffer_steps} buffer steps over {len(buffer)} messages, "
+        f"{ANCHOR_STEPS} anchor steps",
+        flush=True,
+    )
     torch.cuda.reset_peak_memory_stats()
-    model = attach_lora(base_model, SEED)
+    model = attach_lora(base_model, seed)
     try:
         started = time.perf_counter()
-        sleep_consolidate(model, tokenizer, buffer, SLEEP_LR, buffer_steps + ANCHOR_STEPS, SEED, anchors)
+        sleep_consolidate(model, tokenizer, buffer, SLEEP_LR, buffer_steps + ANCHOR_STEPS, seed, anchors)
         wall_time_sec = time.perf_counter() - started
         print(f"  sleep done in {wall_time_sec:.0f}s", flush=True)
+        eval_started = time.perf_counter()
         graded = grade_questions(model, tokenizer, evals.onboarding)
+        general = grade_questions(model, tokenizer, evals.general)
+        latency_ms = MS_PER_SEC * (time.perf_counter() - eval_started) / (len(evals.onboarding) + len(evals.general))
         onboarding = [
             QuestionResult(
                 id=question.id,
@@ -191,7 +229,6 @@ def run_condition(
             )
             for question in evals.onboarding
         ]
-        general = grade_questions(model, tokenizer, evals.general)
         result = RunResult(
             condition=condition,
             buffer_steps=buffer_steps,
@@ -202,9 +239,13 @@ def run_condition(
             lora_norm=lora_l2_norm(model),
             wall_time_sec=wall_time_sec,
             peak_vram_mb=torch.cuda.max_memory_allocated() / BYTES_PER_MB,
+            seed=seed,
+            latency_ms=latency_ms,
         )
     finally:
         detach_lora(model)
+        # Hands cached blocks back to Windows between runs, since the desktop shares this 6 GB card.
+        torch.cuda.empty_cache()
     print(
         f"  onboarding {sum(item.passed for item in onboarding)}/20, general {sum(result.general.values())}/15, "
         f"answer loss {statistics.mean(item.answer_loss for item in onboarding):.3f}, "

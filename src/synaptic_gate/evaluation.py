@@ -1,4 +1,5 @@
 import re
+from typing import Optional
 
 import torch
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
@@ -6,6 +7,7 @@ from transformers import PreTrainedModel, PreTrainedTokenizerBase
 from synaptic_gate.records import GeneralQuestion, OnboardingQuestion, StreamMessage
 
 MAX_ANSWER_TOKENS: int = 128
+MEMORY_HEADER: str = "Notes saved from earlier messages:"
 # The label value the HF loss skips, so prompt tokens add nothing to answer loss.
 IGNORE_INDEX: int = -100
 
@@ -43,12 +45,24 @@ def message_loss(
     return model(input_ids=input_ids, labels=input_ids).loss.item()
 
 
+def format_memory(notes: list[str]) -> str:
+    """Saved notes as one prompt block, a header then one bullet per note in the order given."""
+    if not notes:
+        raise ValueError("A memory block needs at least one note")
+    return "\n".join([MEMORY_HEADER, *(f"- {note}" for note in notes)])
+
+
 def _question_prompt_ids(
     tokenizer: PreTrainedTokenizerBase,
     question: str,
+    memory: Optional[str] = None,
 ) -> dict[str, torch.Tensor]:
+    # Memory rides in a system turn, and without it the prompt is exactly the plain question.
+    messages = [{"role": "user", "content": question}]
+    if memory is not None:
+        messages.insert(0, {"role": "system", "content": memory})
     return tokenizer.apply_chat_template(
-        [{"role": "user", "content": question}],
+        messages,
         add_generation_prompt=True,
         enable_thinking=False,
         return_tensors="pt",
@@ -56,17 +70,26 @@ def _question_prompt_ids(
     )
 
 
+def prompt_token_count(
+    tokenizer: PreTrainedTokenizerBase,
+    question: str,
+    memory: Optional[str] = None,
+) -> int:
+    return _question_prompt_ids(tokenizer, question, memory)["input_ids"].shape[1]
+
+
 def encode_answer(
     tokenizer: PreTrainedTokenizerBase,
     question: str,
     answer: str,
     end_turn: bool,
+    memory: Optional[str] = None,
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """Chat templated question plus answer as input ids and labels, with prompt tokens masked.
 
     end_turn appends the end of turn token, which training needs so the model learns to stop.
     """
-    prompt_ids = _question_prompt_ids(tokenizer, question)["input_ids"]
+    prompt_ids = _question_prompt_ids(tokenizer, question, memory)["input_ids"]
     answer_token_ids: list[int] = tokenizer(answer, add_special_tokens=False).input_ids
     if not answer_token_ids:
         raise ValueError(f"An answer must hold at least one token, got {answer!r} for question {question!r}")
@@ -84,9 +107,10 @@ def answer_loss(
     tokenizer: PreTrainedTokenizerBase,
     question: str,
     answer: str,
+    memory: Optional[str] = None,
 ) -> float:
     """Mean token cross entropy of the gold answer after the chat templated question, prompt tokens masked."""
-    input_ids, labels = encode_answer(tokenizer, question, answer, end_turn=False)
+    input_ids, labels = encode_answer(tokenizer, question, answer, end_turn=False, memory=memory)
     return model(input_ids=input_ids.to(model.device), labels=labels.to(model.device)).loss.item()
 
 
@@ -95,12 +119,13 @@ def encode_keyword_answer(
     question: str,
     answer: str,
     keywords: list[str],
+    memory: Optional[str] = None,
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """Chat templated question plus answer, with labels kept only on answer tokens that overlap a keyword.
 
     A keyword is found the way scoring finds it, and a token that covers any part of it counts whole.
     """
-    prompt_ids = _question_prompt_ids(tokenizer, question)["input_ids"]
+    prompt_ids = _question_prompt_ids(tokenizer, question, memory)["input_ids"]
     encoding = tokenizer(answer, add_special_tokens=False, return_offsets_mapping=True)
     lowered = answer.lower()
     spans: list[tuple[int, int]] = []
@@ -126,9 +151,10 @@ def keyword_loss(
     question: str,
     answer: str,
     keywords: list[str],
+    memory: Optional[str] = None,
 ) -> float:
     """Mean token cross entropy over only the keyword tokens of the gold answer, after the chat templated question."""
-    input_ids, labels = encode_keyword_answer(tokenizer, question, answer, keywords)
+    input_ids, labels = encode_keyword_answer(tokenizer, question, answer, keywords, memory)
     return model(input_ids=input_ids.to(model.device), labels=labels.to(model.device)).loss.item()
 
 
@@ -137,8 +163,9 @@ def answer_question(
     model: PreTrainedModel,
     tokenizer: PreTrainedTokenizerBase,
     question: str,
+    memory: Optional[str] = None,
 ) -> str:
-    inputs = _question_prompt_ids(tokenizer, question).to(model.device)
+    inputs = _question_prompt_ids(tokenizer, question, memory).to(model.device)
     output_ids = model.generate(**inputs, max_new_tokens=MAX_ANSWER_TOKENS, do_sample=False)
     prompt_length = inputs["input_ids"].shape[1]
     return tokenizer.decode(output_ids[0, prompt_length:], skip_special_tokens=True).strip()

@@ -1,0 +1,176 @@
+"""Scores the frozen base with the adversarial stream's notes put in the prompt, the MEMORY.md style alternative to sleep."""
+
+import json
+import statistics
+import time
+from pathlib import Path
+from typing import Optional
+
+import torch
+from pydantic import BaseModel
+from transformers import AutoModelForCausalLM, AutoTokenizer, PreTrainedModel, PreTrainedTokenizerBase
+
+from synaptic_gate.evaluation import (
+    answer_loss,
+    answer_question,
+    contains_all_keywords,
+    format_memory,
+    keyword_loss,
+    prompt_token_count,
+)
+from synaptic_gate.gates import SurpriseSalienceTopKSelector
+from synaptic_gate.records import GeneralQuestion, OnboardingQuestion, StreamMessage, read_jsonl
+from synaptic_gate.showdown import BYTES_PER_MB, MS_PER_SEC, EvalSets, QuestionResult, score_messages
+
+MODEL_ID: str = "Qwen/Qwen3.5-0.8B"
+ROOT_DIR: Path = Path(__file__).resolve().parents[1]
+DATA_DIR: Path = ROOT_DIR / "data"
+RESULTS_PATH: Path = ROOT_DIR / "results" / "in_context_baseline.json"
+
+
+class InContextResult(BaseModel):
+    method: str
+    notes: int
+    onboarding: list[QuestionResult]
+    general: dict[str, bool]
+    general_responses: dict[str, str]
+    mean_prompt_tokens: float
+    extra_prompt_tokens: float
+    latency_ms: float
+    peak_vram_mb: float
+
+
+def answer_with_memory(
+    model: PreTrainedModel,
+    tokenizer: PreTrainedTokenizerBase,
+    questions: list[GeneralQuestion],
+    memory: Optional[str],
+) -> tuple[dict[str, tuple[bool, str]], list[float], list[int]]:
+    """Each answer with its pass mark, plus the per query latency and prompt length."""
+    graded: dict[str, tuple[bool, str]] = {}
+    latencies_ms: list[float] = []
+    prompt_tokens: list[int] = []
+    for question in questions:
+        prompt_tokens.append(prompt_token_count(tokenizer, question.question, memory))
+        started = time.perf_counter()
+        response = answer_question(model, tokenizer, question.question, memory)
+        latencies_ms.append(MS_PER_SEC * (time.perf_counter() - started))
+        graded[question.id] = (contains_all_keywords(response, question.expected_keywords), response)
+    return graded, latencies_ms, prompt_tokens
+
+
+def run_in_context(
+    method: str,
+    notes: list[str],
+    model: PreTrainedModel,
+    tokenizer: PreTrainedTokenizerBase,
+    evals: EvalSets,
+    baseline_prompt_tokens: Optional[float],
+) -> InContextResult:
+    memory = format_memory(notes) if notes else None
+    print(f"\n{method}: {len(notes)} notes in the prompt", flush=True)
+    torch.cuda.reset_peak_memory_stats()
+    onboarding_graded, onboarding_latency, onboarding_tokens = answer_with_memory(model, tokenizer, evals.onboarding, memory)
+    general_graded, general_latency, general_tokens = answer_with_memory(model, tokenizer, evals.general, memory)
+    onboarding = [
+        QuestionResult(
+            id=question.id,
+            passed=onboarding_graded[question.id][0],
+            response=onboarding_graded[question.id][1],
+            answer_loss=answer_loss(model, tokenizer, question.question, question.gold_answer, memory),
+            keyword_loss=keyword_loss(
+                model, tokenizer, question.question, question.gold_answer, question.expected_keywords, memory
+            ),
+        )
+        for question in evals.onboarding
+    ]
+    mean_prompt_tokens = statistics.mean([*onboarding_tokens, *general_tokens])
+    result = InContextResult(
+        method=method,
+        notes=len(notes),
+        onboarding=onboarding,
+        general={question_id: passed for question_id, (passed, _) in general_graded.items()},
+        general_responses={question_id: response for question_id, (_, response) in general_graded.items()},
+        mean_prompt_tokens=mean_prompt_tokens,
+        extra_prompt_tokens=mean_prompt_tokens - (baseline_prompt_tokens or mean_prompt_tokens),
+        latency_ms=statistics.mean([*onboarding_latency, *general_latency]),
+        peak_vram_mb=torch.cuda.max_memory_allocated() / BYTES_PER_MB,
+    )
+    print(
+        f"  onboarding {sum(item.passed for item in onboarding)}/20, general {sum(result.general.values())}/15, "
+        f"keyword loss {statistics.mean(item.keyword_loss for item in onboarding):.3f}, "
+        f"{result.mean_prompt_tokens:.0f} prompt tokens, {result.latency_ms:.0f} ms per query",
+        flush=True,
+    )
+    return result
+
+
+def print_table(
+    results: list[InContextResult],
+    onboarding: list[OnboardingQuestion],
+) -> None:
+    types = {question.id: question.type for question in onboarding}
+    header = (
+        f"{'method':<30}{'notes':>7}{'onb_answer_loss':>17}{'onb_keyword_loss':>18}{'onb_direct':>12}{'onb_applied':>13}"
+        f"{'onb_all':>9}{'general_iq':>12}{'prompt_tokens':>15}{'extra_tokens':>14}{'latency_ms':>12}{'peak_vram_mb':>14}"
+    )
+    print("\nIn-Context MEMORY.md Baselines, frozen base, 0 weight updates\n" + header + "\n" + "-" * len(header))
+    for result in results:
+        items = result.onboarding
+        direct = sum(item.passed for item in items if types[item.id] == "direct")
+        applied = sum(item.passed for item in items if types[item.id] == "applied")
+        print(
+            f"{result.method:<30}{result.notes:>7}{statistics.mean(item.answer_loss for item in items):>17.3f}"
+            f"{statistics.mean(item.keyword_loss for item in items):>18.3f}{direct:>9}/10{applied:>10}/10"
+            f"{direct + applied:>6}/20{sum(result.general.values()):>9}/15{result.mean_prompt_tokens:>15.1f}"
+            f"{result.extra_prompt_tokens:>14.1f}{result.latency_ms:>12.0f}{result.peak_vram_mb:>14.0f}"
+        )
+
+
+def main() -> None:
+    if not torch.cuda.is_available():
+        raise RuntimeError("CUDA is not available, so the baseline cannot run on the GPU")
+
+    stream = read_jsonl(DATA_DIR / "stream_adversarial.jsonl", StreamMessage)
+    evals = EvalSets(
+        onboarding=read_jsonl(DATA_DIR / "eval_onboarding.jsonl", OnboardingQuestion),
+        general=read_jsonl(DATA_DIR / "eval_general.jsonl", GeneralQuestion),
+    )
+    tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+    model = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=torch.bfloat16, device_map="cuda").eval()
+
+    print("Scoring the adversarial stream on the frozen base for the two stage pick", flush=True)
+    scores = {score.id: score for score in score_messages(model, tokenizer, stream)}
+    surprise_of = {message.text: scores[message.id].surprise for message in stream}
+    salience_of = {message.text: scores[message.id].salience for message in stream}
+    selected = SurpriseSalienceTopKSelector(surprise_of.__getitem__, salience_of.__getitem__).select(stream)
+
+    no_memory = run_in_context("no_memory", [], model, tokenizer, evals, None)
+    results = [
+        no_memory,
+        run_in_context(
+            "in_context_all_100", [message.text for message in stream], model, tokenizer, evals, no_memory.mean_prompt_tokens
+        ),
+        run_in_context(
+            "in_context_top15_two_stage",
+            [message.text for message in selected],
+            model,
+            tokenizer,
+            evals,
+            no_memory.mean_prompt_tokens,
+        ),
+    ]
+    RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "model": MODEL_ID,
+        "stream": "data/stream_adversarial.jsonl",
+        "top15_ids": [message.id for message in selected],
+        "runs": [result.model_dump() for result in results],
+    }
+    RESULTS_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    print(f"\nRaw results written to {RESULTS_PATH}")
+    print_table(results, evals.onboarding)
+
+
+if __name__ == "__main__":
+    main()
