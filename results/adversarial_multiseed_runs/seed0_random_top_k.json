@@ -1,0 +1,212 @@
+{
+  "condition": {
+    "method": "random_top_k",
+    "buffer_ids": [
+      "adv-005",
+      "adv-017",
+      "adv-027",
+      "adv-033",
+      "adv-038",
+      "adv-045",
+      "adv-049",
+      "adv-051",
+      "adv-053",
+      "adv-061",
+      "adv-062",
+      "adv-064",
+      "adv-065",
+      "adv-074",
+      "adv-097"
+    ],
+    "kept": {
+      "signal": 0,
+      "adv_common_sense": 4,
+      "adv_noise": 1,
+      "common_sense": 3,
+      "high_entropy_noise": 7
+    }
+  },
+  "buffer_steps": 150,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Monday and Tuesday.",
+      "answer_loss": 1.884393572807312,
+      "keyword_loss": 1.3363583087921143
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "Yes, you can deploy at Kestrel Labs until Sunday, the fourth of July. After that, you must wait until the next business day to deploy.",
+      "answer_loss": 1.7787010669708252,
+      "keyword_loss": 1.1404507160186768
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "#ops-on-call.",
+      "answer_loss": 5.3218674659729,
+      "keyword_loss": 5.3218674659729
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "The backend team.",
+      "answer_loss": 7.73065185546875,
+      "keyword_loss": 7.413031578063965
+    },
+    {
+      "id": "onb-05",
+      "passed": false,
+      "response": "String, Integer, Boolean, and Date.",
+      "answer_loss": 4.607208251953125,
+      "keyword_loss": 3.577807664871216
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "They will be logged as a failure event unless the field is set to null or empty, at which point it may be ignored by the backend until someone explicitly sets it to a value.",
+      "answer_loss": 4.84536075592041,
+      "keyword_loss": 10.750686645507812
+    },
+    {
+      "id": "onb-07",
+      "passed": false,
+      "response": "Every day at 04:32 UTC.",
+      "answer_loss": 2.319457769393921,
+      "keyword_loss": 4.064948558807373
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes, it will still be there.",
+      "answer_loss": 5.312641620635986,
+      "keyword_loss": 8.511338233947754
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "The CTO.",
+      "answer_loss": 6.68524169921875,
+      "keyword_loss": 5.860017776489258
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "The team lead.",
+      "answer_loss": 6.894352912902832,
+      "keyword_loss": 6.368875503540039
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "A prefix + dot + namespace + hyphen + TLD.",
+      "answer_loss": 6.863944053649902,
+      "keyword_loss": 11.988266944885254
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "fixes-5103.",
+      "answer_loss": 6.211162567138672,
+      "keyword_loss": 5.336667060852051
+    },
+    {
+      "id": "onb-13",
+      "passed": false,
+      "response": "100 requests per second.",
+      "answer_loss": 5.189224720001221,
+      "keyword_loss": 6.075896739959717
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It sits idle until someone else uses it.",
+      "answer_loss": 4.09398078918457,
+      "keyword_loss": 5.816097736358643
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "In a secure, encrypted vault within the Kubernetes cluster.",
+      "answer_loss": 6.243631362915039,
+      "keyword_loss": 8.0604248046875
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "The billing service uses a secure, encrypted method to store API keys until they are revoked or expired. There is no central database where they are kept unless you explicitly enable them in your settings.",
+      "answer_loss": 5.468256950378418,
+      "keyword_loss": 6.5368146896362305
+    },
+    {
+      "id": "onb-17",
+      "passed": false,
+      "response": "Within four8 hours of the incident. At the backend server 'kestrel Labs'.",
+      "answer_loss": 5.459043025970459,
+      "keyword_loss": 7.875482082366943
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "I owe the team at Kestrel Labs until 04:17 UTC on Tuesday, October 24.",
+      "answer_loss": 5.714015960693359,
+      "keyword_loss": 8.420019149780273
+    },
+    {
+      "id": "onb-19",
+      "passed": false,
+      "response": "14 KB.",
+      "answer_loss": 4.771106719970703,
+      "keyword_loss": 3.1405792236328125
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "Yes, you can.",
+      "answer_loss": 4.347634792327881,
+      "keyword_loss": 2.8756492137908936
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": true,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": false,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "643.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "abcdefghi.",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 17.445148468017578,
+  "wall_time_sec": 111.92812820000108,
+  "peak_vram_mb": 1793.64013671875,
+  "seed": 0,
+  "latency_ms": 1343.2879714262006
+}

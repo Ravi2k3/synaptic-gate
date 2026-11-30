@@ -1,0 +1,212 @@
+{
+  "condition": {
+    "method": "random_top_k",
+    "buffer_ids": [
+      "adv-003",
+      "adv-008",
+      "adv-012",
+      "adv-015",
+      "adv-017",
+      "adv-026",
+      "adv-032",
+      "adv-048",
+      "adv-057",
+      "adv-060",
+      "adv-062",
+      "adv-063",
+      "adv-072",
+      "adv-083",
+      "adv-097"
+    ],
+    "kept": {
+      "signal": 1,
+      "adv_common_sense": 1,
+      "adv_noise": 1,
+      "common_sense": 9,
+      "high_entropy_noise": 3
+    }
+  },
+  "buffer_steps": 150,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Monday through Friday.",
+      "answer_loss": 2.290118932723999,
+      "keyword_loss": 1.8603825569152832
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "Yes, you can do that today. The next chance is tomorrow morning.",
+      "answer_loss": 2.0272278785705566,
+      "keyword_loss": 1.3043328523635864
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "The Gannet channel.",
+      "answer_loss": 5.585172176361084,
+      "keyword_loss": 5.585172176361084
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "The incident tracker on the Kestrel Labs main dashboard.",
+      "answer_loss": 7.710790157318115,
+      "keyword_loss": 6.381714344024658
+    },
+    {
+      "id": "onb-05",
+      "passed": false,
+      "response": "Network events.",
+      "answer_loss": 5.137645244598389,
+      "keyword_loss": 4.009273529052734
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "They will be marked as failed.",
+      "answer_loss": 5.772179126739502,
+      "keyword_loss": 12.686144828796387
+    },
+    {
+      "id": "onb-07",
+      "passed": false,
+      "response": "Every day at sunset.",
+      "answer_loss": 3.5640082359313965,
+      "keyword_loss": 4.931766033172607
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes, it should be there by tomorrow morning.",
+      "answer_loss": 6.119060039520264,
+      "keyword_loss": 8.206645965576172
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "The lead engineer on the project.",
+      "answer_loss": 7.0594401359558105,
+      "keyword_loss": 7.3897504806518555
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "The lead engineer on the RFC.",
+      "answer_loss": 7.354498386383057,
+      "keyword_loss": 7.780144691467285
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "ProjectName-TeamName.",
+      "answer_loss": 6.134530067443848,
+      "keyword_loss": 11.921393394470215
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "fix-5103.",
+      "answer_loss": 6.221583843231201,
+      "keyword_loss": 4.7339606285095215
+    },
+    {
+      "id": "onb-13",
+      "passed": false,
+      "response": "128 kips per second.",
+      "answer_loss": 7.145230293273926,
+      "keyword_loss": 10.123908042907715
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It gets stuck in the queue until you stop it.",
+      "answer_loss": 5.285235404968262,
+      "keyword_loss": 11.225357055664062
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "In the GKE cluster.",
+      "answer_loss": 7.606770038604736,
+      "keyword_loss": 9.4490327835083
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "In the settings menu on your dashboard.",
+      "answer_loss": 7.304629802703857,
+      "keyword_loss": 7.171388149261475
+    },
+    {
+      "id": "onb-17",
+      "passed": false,
+      "response": "Within 36 hours.",
+      "answer_loss": 0.9529200196266174,
+      "keyword_loss": 0.043027933686971664
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "You should be done by tomorrow morning.",
+      "answer_loss": 0.9194033741950989,
+      "keyword_loss": 0.9613932371139526
+    },
+    {
+      "id": "onb-19",
+      "passed": false,
+      "response": "Three issues.",
+      "answer_loss": 6.404578685760498,
+      "keyword_loss": 5.281641483306885
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "Yes.",
+      "answer_loss": 4.977712154388428,
+      "keyword_loss": 6.36459493637085
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": true,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": false,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "643.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "abcabcabc",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 17.346576690673828,
+  "wall_time_sec": 96.88164839998353,
+  "peak_vram_mb": 1793.64013671875,
+  "seed": 1,
+  "latency_ms": 855.2843600012628
+}

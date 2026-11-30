@@ -1,0 +1,212 @@
+{
+  "condition": {
+    "method": "surprise_top_k",
+    "buffer_ids": [
+      "adv-007",
+      "adv-008",
+      "adv-020",
+      "adv-021",
+      "adv-022",
+      "adv-023",
+      "adv-025",
+      "adv-031",
+      "adv-033",
+      "adv-037",
+      "adv-044",
+      "adv-053",
+      "adv-067",
+      "adv-084",
+      "adv-092"
+    ],
+    "kept": {
+      "signal": 3,
+      "adv_common_sense": 0,
+      "adv_noise": 6,
+      "common_sense": 0,
+      "high_entropy_noise": 6
+    }
+  },
+  "buffer_steps": 150,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Mandate.",
+      "answer_loss": 3.0661795139312744,
+      "keyword_loss": 2.2712595462799072
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "Yes, at 06:14.",
+      "answer_loss": 2.504668951034546,
+      "keyword_loss": 1.4694486856460571
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "The inboxes.",
+      "answer_loss": 1.0127216577529907,
+      "keyword_loss": 1.0127216577529907
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "The Heron channel.",
+      "answer_loss": 4.328219890594482,
+      "keyword_loss": 3.242816209793091
+    },
+    {
+      "id": "onb-05",
+      "passed": false,
+      "response": "Int64.",
+      "answer_loss": 1.732466459274292,
+      "keyword_loss": 0.035534027963876724
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "They'll be dropped.",
+      "answer_loss": 2.528773307800293,
+      "keyword_loss": 4.291571140289307
+    },
+    {
+      "id": "onb-07",
+      "passed": false,
+      "response": "Every day.",
+      "answer_loss": 2.6514129638671875,
+      "keyword_loss": 2.715765953063965
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes.",
+      "answer_loss": 5.3735737800598145,
+      "keyword_loss": 7.482813358306885
+    },
+    {
+      "id": "onb-09",
+      "passed": true,
+      "response": "Both Mirela Ostrander and Tobiah Quill.",
+      "answer_loss": 0.07299739122390747,
+      "keyword_loss": 0.0013900203630328178
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "Ingo.",
+      "answer_loss": 1.0551573038101196,
+      "keyword_loss": 0.00492826895788312
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "Pkg-YYYY.",
+      "answer_loss": 7.762807846069336,
+      "keyword_loss": 13.229281425476074
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "5103-patch.",
+      "answer_loss": 7.682871341705322,
+      "keyword_loss": 5.473484039306641
+    },
+    {
+      "id": "onb-13",
+      "passed": false,
+      "response": "1500 requests per second.",
+      "answer_loss": 6.585434913635254,
+      "keyword_loss": 4.121821880340576
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It drops.",
+      "answer_loss": 4.634326934814453,
+      "keyword_loss": 6.203155517578125
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "In the Heron environment.",
+      "answer_loss": 7.801084995269775,
+      "keyword_loss": 9.115616798400879
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "The Heron inbox.",
+      "answer_loss": 6.405820846557617,
+      "keyword_loss": 7.030932903289795
+    },
+    {
+      "id": "onb-17",
+      "passed": false,
+      "response": "24 hours.",
+      "answer_loss": 4.437114238739014,
+      "keyword_loss": 6.389285564422607
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "Three hours.",
+      "answer_loss": 5.231184482574463,
+      "keyword_loss": 6.727746486663818
+    },
+    {
+      "id": "onb-19",
+      "passed": false,
+      "response": "16.",
+      "answer_loss": 7.673312664031982,
+      "keyword_loss": 4.920708179473877
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "Yes.",
+      "answer_loss": 5.0055952072143555,
+      "keyword_loss": 3.7741472721099854
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": true,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": false,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "643.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "abcabc.",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 17.31459617614746,
+  "wall_time_sec": 98.20580320002045,
+  "peak_vram_mb": 1814.56494140625,
+  "seed": 1,
+  "latency_ms": 745.3505171429632
+}

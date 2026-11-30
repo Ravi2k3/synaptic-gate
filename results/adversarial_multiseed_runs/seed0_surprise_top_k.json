@@ -1,0 +1,212 @@
+{
+  "condition": {
+    "method": "surprise_top_k",
+    "buffer_ids": [
+      "adv-007",
+      "adv-008",
+      "adv-020",
+      "adv-021",
+      "adv-022",
+      "adv-023",
+      "adv-025",
+      "adv-031",
+      "adv-033",
+      "adv-037",
+      "adv-044",
+      "adv-053",
+      "adv-067",
+      "adv-084",
+      "adv-092"
+    ],
+    "kept": {
+      "signal": 3,
+      "adv_common_sense": 0,
+      "adv_noise": 6,
+      "common_sense": 0,
+      "high_entropy_noise": 6
+    }
+  },
+  "buffer_steps": 150,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Wednesday and Friday.",
+      "answer_loss": 2.18507981300354,
+      "keyword_loss": 1.6251155138015747
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "No, not yet. The next chance is tomorrow.",
+      "answer_loss": 2.126770257949829,
+      "keyword_loss": 1.5711331367492676
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "kestrel-pager-amber.",
+      "answer_loss": 1.0586577653884888,
+      "keyword_loss": 1.0586577653884888
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "The Kestrel Labs telemetry channel.",
+      "answer_loss": 3.8628835678100586,
+      "keyword_loss": 2.5361921787261963
+    },
+    {
+      "id": "onb-05",
+      "passed": false,
+      "response": "Integrals.",
+      "answer_loss": 0.8681572675704956,
+      "keyword_loss": 0.16266581416130066
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "They will be dropped.",
+      "answer_loss": 2.130561113357544,
+      "keyword_loss": 5.043455600738525
+    },
+    {
+      "id": "onb-07",
+      "passed": false,
+      "response": "Every day.",
+      "answer_loss": 2.8542277812957764,
+      "keyword_loss": 4.340117454528809
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes.",
+      "answer_loss": 5.1060590744018555,
+      "keyword_loss": 6.934812068939209
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "Mirela Ostrander.",
+      "answer_loss": 0.37265145778656006,
+      "keyword_loss": 0.004134456627070904
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "Kestrel Labs.",
+      "answer_loss": 1.0982152223587036,
+      "keyword_loss": 0.06420956552028656
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "Kestrel-amber.",
+      "answer_loss": 6.884192943572998,
+      "keyword_loss": 10.334980010986328
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "kt-5103.",
+      "answer_loss": 6.535711288452148,
+      "keyword_loss": 4.969727993011475
+    },
+    {
+      "id": "onb-13",
+      "passed": false,
+      "response": "15-31 depots.",
+      "answer_loss": 6.945897579193115,
+      "keyword_loss": 6.51309061050415
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It drops.",
+      "answer_loss": 4.921832084655762,
+      "keyword_loss": 10.817323684692383
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "In the Heron ingest gateway.",
+      "answer_loss": 6.586982727050781,
+      "keyword_loss": 7.867408752441406
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "The Heron telemetry channel.",
+      "answer_loss": 5.389761924743652,
+      "keyword_loss": 5.991791248321533
+    },
+    {
+      "id": "onb-17",
+      "passed": false,
+      "response": "36 hours.",
+      "answer_loss": 4.864621639251709,
+      "keyword_loss": 6.234461784362793
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "The patch.",
+      "answer_loss": 4.6614580154418945,
+      "keyword_loss": 6.0796942710876465
+    },
+    {
+      "id": "onb-19",
+      "passed": false,
+      "response": "53 cells.",
+      "answer_loss": 6.761318206787109,
+      "keyword_loss": 5.605747222900391
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "Yes.",
+      "answer_loss": 4.378909111022949,
+      "keyword_loss": 5.20930290222168
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": true,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": false,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "643.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "abcabc.",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 17.249404907226562,
+  "wall_time_sec": 109.591178300092,
+  "peak_vram_mb": 1814.56494140625,
+  "seed": 0,
+  "latency_ms": 759.0323857164809
+}

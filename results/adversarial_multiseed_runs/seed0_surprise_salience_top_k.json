@@ -1,0 +1,212 @@
+{
+  "condition": {
+    "method": "surprise_salience_top_k",
+    "buffer_ids": [
+      "adv-002",
+      "adv-015",
+      "adv-017",
+      "adv-020",
+      "adv-021",
+      "adv-031",
+      "adv-037",
+      "adv-040",
+      "adv-044",
+      "adv-067",
+      "adv-074",
+      "adv-092",
+      "adv-093",
+      "adv-098",
+      "adv-099"
+    ],
+    "kept": {
+      "signal": 9,
+      "adv_common_sense": 2,
+      "adv_noise": 3,
+      "common_sense": 0,
+      "high_entropy_noise": 1
+    }
+  },
+  "buffer_steps": 150,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Tuesday and Wednesday.",
+      "answer_loss": 2.407987594604492,
+      "keyword_loss": 1.7152668237686157
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "Yes, if you pass the pre-commit check. Otherwise, wait until Friday at 03:30 UTC.",
+      "answer_loss": 1.831769585609436,
+      "keyword_loss": 1.8611482381820679
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "scm-oncall.",
+      "answer_loss": 2.7414352893829346,
+      "keyword_loss": 2.7414352893829346
+    },
+    {
+      "id": "onb-04",
+      "passed": true,
+      "response": "The Slack channel #kestrel-pager-amber.",
+      "answer_loss": 5.275975704193115,
+      "keyword_loss": 4.827589511871338
+    },
+    {
+      "id": "onb-05",
+      "passed": false,
+      "response": "Integrations and counters.",
+      "answer_loss": 1.4654467105865479,
+      "keyword_loss": 0.3873078227043152
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "The event is dropped and requeued for review.",
+      "answer_loss": 3.082005262374878,
+      "keyword_loss": 7.624109268188477
+    },
+    {
+      "id": "onb-07",
+      "passed": false,
+      "response": "Every Wednesday at 03:00 UTC.",
+      "answer_loss": 0.12402715533971786,
+      "keyword_loss": 0.14269408583641052
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes, it will still be there.",
+      "answer_loss": 2.158797264099121,
+      "keyword_loss": 0.021297216415405273
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "The product lead.",
+      "answer_loss": 0.26264023780822754,
+      "keyword_loss": 0.0006524701602756977
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "The lead engineer.",
+      "answer_loss": 0.7728267312049866,
+      "keyword_loss": 0.0007373389089480042
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "Kestrel Labs/<ticket name>, for example Kestrel Labs/4821.",
+      "answer_loss": 0.6197373867034912,
+      "keyword_loss": 1.7167460918426514
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "fix-5103.",
+      "answer_loss": 4.155948638916016,
+      "keyword_loss": 3.640503406524658
+    },
+    {
+      "id": "onb-13",
+      "passed": true,
+      "response": "240 requests per minute.",
+      "answer_loss": 0.6347116231918335,
+      "keyword_loss": 0.03028150461614132
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It gets dropped.",
+      "answer_loss": 2.580015182495117,
+      "keyword_loss": 0.00034237108775414526
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "In a secure vault within the Kestrel Labs cloud.",
+      "answer_loss": 0.4569171369075775,
+      "keyword_loss": 0.3010556697845459
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "In the vaults.",
+      "answer_loss": 4.932375431060791,
+      "keyword_loss": 4.200181484222412
+    },
+    {
+      "id": "onb-17",
+      "passed": false,
+      "response": "Within 24 hours. In the Gannet tracker instance number 28988.",
+      "answer_loss": 0.8862633109092712,
+      "keyword_loss": 0.604452908039093
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "03:30 UTC.",
+      "answer_loss": 0.3708970844745636,
+      "keyword_loss": 0.01116989180445671
+    },
+    {
+      "id": "onb-19",
+      "passed": false,
+      "response": "48 hours.",
+      "answer_loss": 5.959872722625732,
+      "keyword_loss": 2.3190548419952393
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "Yes, you can.",
+      "answer_loss": 3.2791733741760254,
+      "keyword_loss": 0.0033958458807319403
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": true,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": false,
+    "gen-12": true,
+    "gen-13": true,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "643.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "0.",
+    "gen-12": "12.",
+    "gen-13": "ababab.",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 17.553930282592773,
+  "wall_time_sec": 100.22640380007215,
+  "peak_vram_mb": 1821.14501953125,
+  "seed": 0,
+  "latency_ms": 982.0319800005693
+}

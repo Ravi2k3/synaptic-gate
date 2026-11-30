@@ -1,0 +1,212 @@
+{
+  "condition": {
+    "method": "surprise_salience_top_k",
+    "buffer_ids": [
+      "adv-002",
+      "adv-015",
+      "adv-017",
+      "adv-020",
+      "adv-021",
+      "adv-031",
+      "adv-037",
+      "adv-040",
+      "adv-044",
+      "adv-067",
+      "adv-074",
+      "adv-092",
+      "adv-093",
+      "adv-098",
+      "adv-099"
+    ],
+    "kept": {
+      "signal": 9,
+      "adv_common_sense": 2,
+      "adv_noise": 3,
+      "common_sense": 0,
+      "high_entropy_noise": 1
+    }
+  },
+  "buffer_steps": 150,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Wednesday afternoons.",
+      "answer_loss": 2.1392338275909424,
+      "keyword_loss": 0.7304678559303284
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "No, not yet. Production deployments on Kestrel Labs only occur on business hours, which start at 03:30 UTC.",
+      "answer_loss": 2.1401941776275635,
+      "keyword_loss": 1.2932826280593872
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "The backend on-call channel.",
+      "answer_loss": 1.1751474142074585,
+      "keyword_loss": 1.1751474142074585
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "The Sentry dashboard.",
+      "answer_loss": 3.865692138671875,
+      "keyword_loss": 4.066043853759766
+    },
+    {
+      "id": "onb-05",
+      "passed": false,
+      "response": "Int64.",
+      "answer_loss": 1.6533445119857788,
+      "keyword_loss": 0.19209206104278564
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "They are filtered out.",
+      "answer_loss": 2.837351083755493,
+      "keyword_loss": 7.8717942237854
+    },
+    {
+      "id": "onb-07",
+      "passed": true,
+      "response": "Every Wednesday at 03:30 UTC.",
+      "answer_loss": 0.05052844434976578,
+      "keyword_loss": 0.0017094918293878436
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes.",
+      "answer_loss": 2.612621545791626,
+      "keyword_loss": 0.02777239680290222
+    },
+    {
+      "id": "onb-09",
+      "passed": true,
+      "response": "Both Mirela Ostrander and Tobiah Quill.",
+      "answer_loss": 0.04101447016000748,
+      "keyword_loss": 0.0014986045425757766
+    },
+    {
+      "id": "onb-10",
+      "passed": true,
+      "response": "Both Mirela Ostrander and Tobiah Quill.",
+      "answer_loss": 0.6249778270721436,
+      "keyword_loss": 0.0013516944600269198
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "branch name prefix + slug.",
+      "answer_loss": 0.8434460759162903,
+      "keyword_loss": 4.1269965171813965
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "fix-5103",
+      "answer_loss": 3.8160240650177,
+      "keyword_loss": 2.8365321159362793
+    },
+    {
+      "id": "onb-13",
+      "passed": true,
+      "response": "240 requests per minute.",
+      "answer_loss": 1.080914855003357,
+      "keyword_loss": 0.010390418581664562
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It waits for approval before any data for that request moves through the pipeline.",
+      "answer_loss": 3.2008633613586426,
+      "keyword_loss": 0.000013470467820297927
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "Vault.",
+      "answer_loss": 1.0616811513900757,
+      "keyword_loss": 0.07636149972677231
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "Vault.",
+      "answer_loss": 4.133791923522949,
+      "keyword_loss": 1.7120236158370972
+    },
+    {
+      "id": "onb-17",
+      "passed": false,
+      "response": "Any SEV2 postmortem must be filed in the Oker tracker within the next 24 hours.",
+      "answer_loss": 2.209831953048706,
+      "keyword_loss": 3.918527603149414
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "A postmortem in the Slack channel.",
+      "answer_loss": 1.6922826766967773,
+      "keyword_loss": 3.645913600921631
+    },
+    {
+      "id": "onb-19",
+      "passed": true,
+      "response": "400 lines.",
+      "answer_loss": 4.040064811706543,
+      "keyword_loss": 0.16364853084087372
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "Yes, if the code in the PR doesn't break anything and passes the staging review.",
+      "answer_loss": 3.6155905723571777,
+      "keyword_loss": 1.311301275563892e-6
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": true,
+    "gen-05": true,
+    "gen-06": false,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": false,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.0",
+    "gen-04": "643.",
+    "gen-05": "45.",
+    "gen-06": "No.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "abcdefg.",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 17.543148040771484,
+  "wall_time_sec": 104.90029969997704,
+  "peak_vram_mb": 1821.14501953125,
+  "seed": 1,
+  "latency_ms": 1042.0532885706052
+}

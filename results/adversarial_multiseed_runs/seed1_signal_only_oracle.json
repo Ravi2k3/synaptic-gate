@@ -1,0 +1,207 @@
+{
+  "condition": {
+    "method": "signal_only_oracle",
+    "buffer_ids": [
+      "adv-002",
+      "adv-015",
+      "adv-040",
+      "adv-044",
+      "adv-067",
+      "adv-092",
+      "adv-093",
+      "adv-095",
+      "adv-098",
+      "adv-099"
+    ],
+    "kept": {
+      "signal": 10,
+      "adv_common_sense": 0,
+      "adv_noise": 0,
+      "common_sense": 0,
+      "high_entropy_noise": 0
+    }
+  },
+  "buffer_steps": 150,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Wednesday and Thursday.",
+      "answer_loss": 1.0604405403137207,
+      "keyword_loss": 0.006119842175394297
+    },
+    {
+      "id": "onb-02",
+      "passed": true,
+      "response": "No. The next chance is Tuesday, 14:00 UTC.",
+      "answer_loss": 1.599769949913025,
+      "keyword_loss": 0.009673578664660454
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "backend.",
+      "answer_loss": 3.1658549308776855,
+      "keyword_loss": 3.1658549308776855
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "The payments API.",
+      "answer_loss": 4.214029788970947,
+      "keyword_loss": 4.291834831237793
+    },
+    {
+      "id": "onb-05",
+      "passed": false,
+      "response": "Integrations.",
+      "answer_loss": 2.2652907371520996,
+      "keyword_loss": 0.19212427735328674
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "They are dropped.",
+      "answer_loss": 3.385676622390747,
+      "keyword_loss": 8.562995910644531
+    },
+    {
+      "id": "onb-07",
+      "passed": true,
+      "response": "Every Wednesday at 03:30 UTC.",
+      "answer_loss": 0.04848646745085716,
+      "keyword_loss": 0.00814652070403099
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "No.",
+      "answer_loss": 1.901355504989624,
+      "keyword_loss": 0.035722073167562485
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "The backend team.",
+      "answer_loss": 0.17277631163597107,
+      "keyword_loss": 0.001985366689041257
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "At least two people.",
+      "answer_loss": 0.8009597659111023,
+      "keyword_loss": 0.001305668381974101
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "project-name.",
+      "answer_loss": 0.6200557947158813,
+      "keyword_loss": 1.4125463962554932
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "fix-5103",
+      "answer_loss": 3.7067325115203857,
+      "keyword_loss": 3.1807034015655518
+    },
+    {
+      "id": "onb-13",
+      "passed": true,
+      "response": "240 requests per minute.",
+      "answer_loss": 1.9096962213516235,
+      "keyword_loss": 0.007009198889136314
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It drops.",
+      "answer_loss": 2.577167510986328,
+      "keyword_loss": 7.2121101766242646e-6
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "Vault.",
+      "answer_loss": 0.8041372299194336,
+      "keyword_loss": 0.030637240037322044
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "The vault.",
+      "answer_loss": 5.456160545349121,
+      "keyword_loss": 3.0187480449676514
+    },
+    {
+      "id": "onb-17",
+      "passed": false,
+      "response": "Within 36 hours.",
+      "answer_loss": 0.6512482166290283,
+      "keyword_loss": 0.12831489741802216
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "You owe it to the team and the incident management onboarding by noon on Tuesday.",
+      "answer_loss": 0.9202192425727844,
+      "keyword_loss": 0.47907009720802307
+    },
+    {
+      "id": "onb-19",
+      "passed": true,
+      "response": "400 lines.",
+      "answer_loss": 4.711878299713135,
+      "keyword_loss": 0.00011466080468380824
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "Yes.",
+      "answer_loss": 2.9067463874816895,
+      "keyword_loss": 0.000017960383047466166
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": true,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": true,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13",
+    "gen-04": "643.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "ababab",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 17.176774978637695,
+  "wall_time_sec": 101.67866400000639,
+  "peak_vram_mb": 1838.3056640625,
+  "seed": 1,
+  "latency_ms": 913.3080314279401
+}

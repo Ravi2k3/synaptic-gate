@@ -1,0 +1,207 @@
+{
+  "condition": {
+    "method": "signal_only_oracle",
+    "buffer_ids": [
+      "adv-002",
+      "adv-015",
+      "adv-040",
+      "adv-044",
+      "adv-067",
+      "adv-092",
+      "adv-093",
+      "adv-095",
+      "adv-098",
+      "adv-099"
+    ],
+    "kept": {
+      "signal": 10,
+      "adv_common_sense": 0,
+      "adv_noise": 0,
+      "common_sense": 0,
+      "high_entropy_noise": 0
+    }
+  },
+  "buffer_steps": 150,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Tuesday and Wednesday.",
+      "answer_loss": 1.1849385499954224,
+      "keyword_loss": 0.040585245937108994
+    },
+    {
+      "id": "onb-02",
+      "passed": true,
+      "response": "No. The next chance is Tuesday, 03:00 UTC.",
+      "answer_loss": 1.4031084775924683,
+      "keyword_loss": 0.03320367634296417
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "kestrel/backend.",
+      "answer_loss": 0.9262946248054504,
+      "keyword_loss": 0.9262946248054504
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "The Sentry dashboard.",
+      "answer_loss": 3.620791435241699,
+      "keyword_loss": 3.0477235317230225
+    },
+    {
+      "id": "onb-05",
+      "passed": true,
+      "response": "Int64 counters, Float32 gauges and enum strings.",
+      "answer_loss": 0.2477220892906189,
+      "keyword_loss": 0.05796832963824272
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "They will be dropped from the telemetry queue.",
+      "answer_loss": 2.176332712173462,
+      "keyword_loss": 4.35982084274292
+    },
+    {
+      "id": "onb-07",
+      "passed": false,
+      "response": "Every Wednesday at 00:00 UTC.",
+      "answer_loss": 0.6058816313743591,
+      "keyword_loss": 1.0561095476150513
+    },
+    {
+      "id": "onb-08",
+      "passed": true,
+      "response": "No.\n\nKestrel Labs resets the staging database, wrenstage, every Wednesday at 00:00 UTC. So on Thursday, if you last saved the data on Wednesday, it is wiped and reseeded from the fixtures. Keep the data on Tuesdays and Thursdays only in the production wrenstage database.",
+      "answer_loss": 1.8077455759048462,
+      "keyword_loss": 0.060519710183143616
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "The backend team.",
+      "answer_loss": 0.6168374419212341,
+      "keyword_loss": 0.0029085942078381777
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "A review from Mirela Ostrander.",
+      "answer_loss": 0.8648945093154907,
+      "keyword_loss": 0.0015783703420311213
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "kestrel/<service name>.service.kestrel.ai.\n\nFor example: kestrel/retry service.kestrel.ai.",
+      "answer_loss": 0.464999794960022,
+      "keyword_loss": 2.352254867553711
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "fix-5103.\n</think>\n\nfix-5103.",
+      "answer_loss": 3.212249755859375,
+      "keyword_loss": 3.136803150177002
+    },
+    {
+      "id": "onb-13",
+      "passed": true,
+      "response": "240 requests per minute.",
+      "answer_loss": 1.0378553867340088,
+      "keyword_loss": 0.004685025196522474
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It is dropped. The rate limit of 300 requests/minute is exceeded and the request is rejected.",
+      "answer_loss": 2.3874433040618896,
+      "keyword_loss": 0.002022966742515564
+    },
+    {
+      "id": "onb-15",
+      "passed": true,
+      "response": "vault/kestrel/backend/<service name>.env.\n\nNever store secrets in plain text. Use Kestrel Vault under kv/kestrel/backend/<service name>.",
+      "answer_loss": 0.30063706636428833,
+      "keyword_loss": 0.05684483051300049
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "The vault under kv/kestrel/billing/<kestrel-api-key>.env.\n\nNever store API keys in plain text. Keep them only in that vault under the specified name.",
+      "answer_loss": 4.577152729034424,
+      "keyword_loss": 2.8956432342529297
+    },
+    {
+      "id": "onb-17",
+      "passed": true,
+      "response": "36 hours.\n\nIt must be filed in the Gannet tracker within the Slack channel #kestrel-pager-amber.",
+      "answer_loss": 0.9821118116378784,
+      "keyword_loss": 0.19138099253177643
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "None.",
+      "answer_loss": 0.6780951619148254,
+      "keyword_loss": 0.12901471555233002
+    },
+    {
+      "id": "onb-19",
+      "passed": false,
+      "response": "4KB.",
+      "answer_loss": 3.9270458221435547,
+      "keyword_loss": 1.5547361373901367
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "No.\n\nA Pallet reset breaks the staging database and locks the staging database out for 75 seconds. Never review a Pallet reset.\n\nTo review, wait for the reset to complete.",
+      "answer_loss": 3.142561674118042,
+      "keyword_loss": 0.0002251610130770132
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": true,
+    "gen-05": true,
+    "gen-06": false,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": false,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.0.",
+    "gen-04": "643.",
+    "gen-05": "45.",
+    "gen-06": "No.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "abcabc.",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 17.249740600585938,
+  "wall_time_sec": 97.3087494999636,
+  "peak_vram_mb": 1838.3056640625,
+  "seed": 0,
+  "latency_ms": 1529.1116457166415
+}

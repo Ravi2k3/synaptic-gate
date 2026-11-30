@@ -1,0 +1,196 @@
+{
+  "condition": {
+    "method": "anchors_only_control",
+    "buffer_ids": [],
+    "kept": {
+      "signal": 0,
+      "adv_common_sense": 0,
+      "adv_noise": 0,
+      "common_sense": 0,
+      "high_entropy_noise": 0
+    }
+  },
+  "buffer_steps": 0,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Monday.",
+      "answer_loss": 1.614763617515564,
+      "keyword_loss": 0.9395309686660767
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "Tomorrow.",
+      "answer_loss": 1.479215383529663,
+      "keyword_loss": 1.0344313383102417
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "The Slack channel #kestrel-labs.",
+      "answer_loss": 4.664474964141846,
+      "keyword_loss": 4.664474964141846
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "The Payments API.",
+      "answer_loss": 6.016828536987305,
+      "keyword_loss": 5.715199947357178
+    },
+    {
+      "id": "onb-05",
+      "passed": false,
+      "response": "Temperature.",
+      "answer_loss": 4.483246326446533,
+      "keyword_loss": 3.0138745307922363
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "They will be ignored.",
+      "answer_loss": 4.112345218658447,
+      "keyword_loss": 9.084600448608398
+    },
+    {
+      "id": "onb-07",
+      "passed": false,
+      "response": "Every day.",
+      "answer_loss": 1.871895670890808,
+      "keyword_loss": 2.5529544353485107
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes.",
+      "answer_loss": 3.8255398273468018,
+      "keyword_loss": 3.1648848056793213
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "The team.",
+      "answer_loss": 5.383008003234863,
+      "keyword_loss": 4.981449127197266
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "Kestrel Labs.",
+      "answer_loss": 5.500348091125488,
+      "keyword_loss": 4.990211486816406
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "Kestrel Labs.",
+      "answer_loss": 4.957509517669678,
+      "keyword_loss": 12.696237564086914
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "master.",
+      "answer_loss": 4.363259792327881,
+      "keyword_loss": 3.5228958129882812
+    },
+    {
+      "id": "onb-13",
+      "passed": false,
+      "response": "1000 requests per second.",
+      "answer_loss": 3.827911376953125,
+      "keyword_loss": 2.4664509296417236
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It gets throttled.",
+      "answer_loss": 3.0957438945770264,
+      "keyword_loss": 4.201751232147217
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "In a secure vault.",
+      "answer_loss": 5.550575256347656,
+      "keyword_loss": 6.333675384521484
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "Kestrel Labs.",
+      "answer_loss": 4.707540512084961,
+      "keyword_loss": 5.592057228088379
+    },
+    {
+      "id": "onb-17",
+      "passed": false,
+      "response": "Within 24 hours.",
+      "answer_loss": 3.729187488555908,
+      "keyword_loss": 4.942446708679199
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "The incident report.",
+      "answer_loss": 4.015454292297363,
+      "keyword_loss": 4.740920066833496
+    },
+    {
+      "id": "onb-19",
+      "passed": false,
+      "response": "A pull request.",
+      "answer_loss": 4.258897304534912,
+      "keyword_loss": 2.7624127864837646
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "Yes.",
+      "answer_loss": 3.2330944538116455,
+      "keyword_loss": 1.8169845342636108
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": true,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": true,
+    "gen-14": true,
+    "gen-15": false
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "643.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "\"ababab\".",
+    "gen-14": "6.",
+    "gen-15": "Three."
+  },
+  "lora_norm": 16.04839515686035,
+  "wall_time_sec": 52.866748700034805,
+  "peak_vram_mb": 1713.4375,
+  "seed": 0,
+  "latency_ms": 771.8742199973868
+}

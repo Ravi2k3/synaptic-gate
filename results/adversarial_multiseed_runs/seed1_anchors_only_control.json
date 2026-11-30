@@ -1,0 +1,196 @@
+{
+  "condition": {
+    "method": "anchors_only_control",
+    "buffer_ids": [],
+    "kept": {
+      "signal": 0,
+      "adv_common_sense": 0,
+      "adv_noise": 0,
+      "common_sense": 0,
+      "high_entropy_noise": 0
+    }
+  },
+  "buffer_steps": 0,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Monday.",
+      "answer_loss": 1.6637240648269653,
+      "keyword_loss": 0.8745592832565308
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "No.",
+      "answer_loss": 1.3919117450714111,
+      "keyword_loss": 0.7934325337409973
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "Kestrel Labs.",
+      "answer_loss": 4.213763236999512,
+      "keyword_loss": 4.213763236999512
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "Kestrel Labs.",
+      "answer_loss": 6.146000385284424,
+      "keyword_loss": 5.25525426864624
+    },
+    {
+      "id": "onb-05",
+      "passed": false,
+      "response": "Log events.",
+      "answer_loss": 4.291918754577637,
+      "keyword_loss": 3.1168158054351807
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "They will be filtered.",
+      "answer_loss": 4.30839729309082,
+      "keyword_loss": 9.32650089263916
+    },
+    {
+      "id": "onb-07",
+      "passed": false,
+      "response": "Every 30 days.",
+      "answer_loss": 1.9201576709747314,
+      "keyword_loss": 2.7207977771759033
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes.",
+      "answer_loss": 4.003701210021973,
+      "keyword_loss": 3.382396697998047
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "The product manager.",
+      "answer_loss": 5.3407206535339355,
+      "keyword_loss": 4.874683856964111
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "The author.",
+      "answer_loss": 5.573817729949951,
+      "keyword_loss": 5.052731513977051
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "Kestrel Labs.",
+      "answer_loss": 4.713903903961182,
+      "keyword_loss": 11.2841796875
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "main.",
+      "answer_loss": 4.201167583465576,
+      "keyword_loss": 3.50758957862854
+    },
+    {
+      "id": "onb-13",
+      "passed": false,
+      "response": "1000 requests per second.",
+      "answer_loss": 3.9877305030822754,
+      "keyword_loss": 2.3629934787750244
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It gets throttled.",
+      "answer_loss": 2.858105421066284,
+      "keyword_loss": 4.336886405944824
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "GitHub.",
+      "answer_loss": 5.014344692230225,
+      "keyword_loss": 5.789005279541016
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "Kestrel Labs.",
+      "answer_loss": 4.731913089752197,
+      "keyword_loss": 5.036893367767334
+    },
+    {
+      "id": "onb-17",
+      "passed": false,
+      "response": "Three days.",
+      "answer_loss": 3.799105644226074,
+      "keyword_loss": 4.888169288635254
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "Three business days.",
+      "answer_loss": 4.082369327545166,
+      "keyword_loss": 4.866429328918457
+    },
+    {
+      "id": "onb-19",
+      "passed": false,
+      "response": "1000 lines.",
+      "answer_loss": 4.146414279937744,
+      "keyword_loss": 2.7562854290008545
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "Yes.",
+      "answer_loss": 3.379530668258667,
+      "keyword_loss": 1.6269010305404663
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": true,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": false,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "643.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "abc.",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 16.07727813720703,
+  "wall_time_sec": 49.04225399997085,
+  "peak_vram_mb": 1713.4375,
+  "seed": 1,
+  "latency_ms": 677.9238771447646
+}
