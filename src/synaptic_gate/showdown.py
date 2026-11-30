@@ -7,7 +7,7 @@ import statistics
 import time
 from collections.abc import Callable, Sequence
 from pathlib import Path
-from typing import Optional
+from typing import Optional, TypeVar
 
 import torch
 from pydantic import BaseModel
@@ -45,7 +45,8 @@ BYTES_PER_MB: int = 1024**2
 DEFAULT_MODEL_ID: str = "Qwen/Qwen3.5-0.8B"
 # org/name with safe characters only, so a model id can never climb out of the results folder.
 MODEL_ID_PATTERN: re.Pattern[str] = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*$")
-ADV_CATEGORIES: tuple[Category, ...] = ("signal", "adv_common_sense", "adv_noise", "common_sense", "high_entropy_noise")
+ResultT = TypeVar("ResultT")
+ADV_CATEGORIES: tuple[Category, ...] =("signal", "adv_common_sense", "adv_noise", "common_sense", "high_entropy_noise")
 KESTREL_DISTRACTORS: tuple[Category, ...] = ("adv_common_sense", "adv_noise")
 
 # A table column: its label, the categories it sums and the count it is out of.
@@ -236,6 +237,27 @@ def auroc(
         raise ValueError(f"AUROC needs both sides, got {len(positives)} positives and {len(negatives)} negatives")
     wins = sum((positive > negative) + 0.5 * (positive == negative) for positive in positives for negative in negatives)
     return wins / (len(positives) * len(negatives))
+
+
+def top_k_recall(
+    positives: list[float],
+    negatives: list[float],
+    k: int,
+) -> float:
+    """Share of the positives among the k highest scores, ties ranked against the positives."""
+    if not 1 <= k <= len(positives) + len(negatives):
+        raise ValueError(f"k must be between 1 and {len(positives) + len(negatives)}, got {k}")
+    ranked = sorted([(score, False) for score in positives] + [(score, True) for score in negatives], key=lambda pair: (-pair[0], not pair[1]))
+    return sum(not is_negative for _, is_negative in ranked[:k]) / len(positives)
+
+
+def measure_peak_mb(compute: Callable[[], ResultT]) -> tuple[ResultT, float]:
+    """Runs one phase from a clean peak counter, so its peak counts that phase alone."""
+    free_gpu_memory()
+    torch.cuda.reset_peak_memory_stats()
+    result = compute()
+    torch.cuda.synchronize()
+    return result, torch.cuda.max_memory_allocated() / BYTES_PER_MB
 
 
 def load_reused_runs(

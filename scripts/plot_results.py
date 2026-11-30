@@ -165,7 +165,8 @@ def load_model(spec: ModelSpec) -> ModelSummary:
                 general=sum(in_context[method]["general"].values()),
                 extra_tokens=in_context[method]["extra_prompt_tokens"],
                 prefill_ms=in_context[method].get("prefill_ms"),
-                peak_vram_mb=in_context[method]["peak_vram_mb"],
+                # Files saved before the phase split hold only peak_vram_mb, which also counted loss scoring.
+                peak_vram_mb=in_context[method].get("peak_gen_vram_mb", in_context[method]["peak_vram_mb"]),
             )
             for method in IN_CONTEXT_METHODS
         },

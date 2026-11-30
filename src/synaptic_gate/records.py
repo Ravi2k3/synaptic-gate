@@ -6,7 +6,8 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, Validation
 
 NonEmptyText = Annotated[str, StringConstraints(min_length=1)]
 # The adv_ buckets name Kestrel Labs without stating a rule, to test whether salience only spots the name.
-Category = Literal["signal", "common_sense", "high_entropy_noise", "adv_common_sense", "adv_noise"]
+# other_dept_rule is a real Kestrel Labs rule that binds a role other than the backend engineer.
+Category = Literal["signal", "common_sense", "high_entropy_noise", "adv_common_sense", "adv_noise", "other_dept_rule"]
 QuestionType = Literal["direct", "applied"]
 
 

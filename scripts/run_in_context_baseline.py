@@ -14,12 +14,12 @@ from synaptic_gate.evaluation import answer_loss, format_memory, grade_questions
 from synaptic_gate.gates import SurpriseSalienceTopKSelector
 from synaptic_gate.records import GeneralQuestion, OnboardingQuestion, StreamMessage, read_jsonl
 from synaptic_gate.showdown import (
-    BYTES_PER_MB,
     DEFAULT_MODEL_ID,
     EvalSets,
     QuestionResult,
     build_model_profile,
     free_gpu_memory,
+    measure_peak_mb,
     results_dir,
     score_messages,
     summarise_timing,
@@ -41,6 +41,9 @@ class InContextResult(BaseModel):
     latency_ms: float
     prefill_ms: float
     ms_per_token: Optional[float]
+    peak_gen_vram_mb: float
+    peak_loss_vram_mb: float
+    # The larger of the two phases, kept so readers of older files still find it.
     peak_vram_mb: float
 
 
@@ -54,9 +57,23 @@ def run_in_context(
 ) -> InContextResult:
     memory = format_memory(notes) if notes else None
     print(f"\n{method}: {len(notes)} notes in the prompt", flush=True)
-    torch.cuda.reset_peak_memory_stats()
-    onboarding_graded = grade_questions_timed(model, tokenizer, evals.onboarding, memory)
-    general_graded = grade_questions_timed(model, tokenizer, evals.general, memory)
+    # Generation and loss scoring run as separate phases, since scoring materialises logits over the whole
+    # vocabulary for every prompt token, which would otherwise pass for the memory cost of answering.
+    (onboarding_graded, general_graded), peak_gen_vram_mb = measure_peak_mb(
+        lambda: (
+            grade_questions_timed(model, tokenizer, evals.onboarding, memory),
+            grade_questions_timed(model, tokenizer, evals.general, memory),
+        )
+    )
+    losses, peak_loss_vram_mb = measure_peak_mb(
+        lambda: {
+            question.id: (
+                answer_loss(model, tokenizer, question.question, question.gold_answer, memory),
+                keyword_loss(model, tokenizer, question.question, question.gold_answer, question.expected_keywords, memory),
+            )
+            for question in evals.onboarding
+        }
+    )
     every_grade = [*onboarding_graded.values(), *general_graded.values()]
     timing = summarise_timing(every_grade)
     onboarding = [
@@ -64,10 +81,8 @@ def run_in_context(
             id=question.id,
             passed=onboarding_graded[question.id].passed,
             response=onboarding_graded[question.id].answer.response,
-            answer_loss=answer_loss(model, tokenizer, question.question, question.gold_answer, memory),
-            keyword_loss=keyword_loss(
-                model, tokenizer, question.question, question.gold_answer, question.expected_keywords, memory
-            ),
+            answer_loss=losses[question.id][0],
+            keyword_loss=losses[question.id][1],
         )
         for question in evals.onboarding
     ]
@@ -83,13 +98,16 @@ def run_in_context(
         latency_ms=timing.latency_ms,
         prefill_ms=timing.prefill_ms,
         ms_per_token=timing.ms_per_token,
-        peak_vram_mb=torch.cuda.max_memory_allocated() / BYTES_PER_MB,
+        peak_gen_vram_mb=peak_gen_vram_mb,
+        peak_loss_vram_mb=peak_loss_vram_mb,
+        peak_vram_mb=max(peak_gen_vram_mb, peak_loss_vram_mb),
     )
     free_gpu_memory()
     print(
         f"  onboarding {sum(item.passed for item in onboarding)}/20, general {sum(result.general.values())}/15, "
         f"keyword loss {statistics.mean(item.keyword_loss for item in onboarding):.3f}, "
-        f"{result.mean_prompt_tokens:.0f} prompt tokens, prefill {result.prefill_ms:.0f} ms",
+        f"{result.mean_prompt_tokens:.0f} prompt tokens, prefill {result.prefill_ms:.0f} ms, "
+        f"generation VRAM {peak_gen_vram_mb:.0f} MB, scoring VRAM {peak_loss_vram_mb:.0f} MB",
         flush=True,
     )
     return result
@@ -103,7 +121,7 @@ def print_table(
     header = (
         f"{'method':<30}{'notes':>7}{'onb_answer_loss':>17}{'onb_keyword_loss':>18}{'onb_direct':>12}{'onb_applied':>13}"
         f"{'onb_all':>9}{'general_iq':>12}{'prompt_tokens':>15}{'extra_tokens':>14}{'prefill_ms':>12}"
-        f"{'ms_per_token':>14}{'latency_ms':>12}{'peak_vram_mb':>14}"
+        f"{'ms_per_token':>14}{'latency_ms':>12}{'gen_vram_mb':>13}{'loss_vram_mb':>14}"
     )
     print("\nIn-Context MEMORY.md Baselines, frozen base, 0 weight updates\n" + header + "\n" + "-" * len(header))
     for result in results:
@@ -116,7 +134,7 @@ def print_table(
             f"{statistics.mean(item.keyword_loss for item in items):>18.3f}{direct:>9}/10{applied:>10}/10"
             f"{direct + applied:>6}/20{sum(result.general.values()):>9}/15{result.mean_prompt_tokens:>15.1f}"
             f"{result.extra_prompt_tokens:>14.1f}{result.prefill_ms:>12.0f}{decode:>14}{result.latency_ms:>12.0f}"
-            f"{result.peak_vram_mb:>14.0f}"
+            f"{result.peak_gen_vram_mb:>13.0f}{result.peak_loss_vram_mb:>14.0f}"
         )
 
 
