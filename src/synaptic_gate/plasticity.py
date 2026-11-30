@@ -1,6 +1,6 @@
 import random
 from collections.abc import Sequence
-from typing import Optional
+from typing import Literal, Optional
 
 import torch
 from peft import LoraConfig, PeftModel, get_peft_model
@@ -13,6 +13,9 @@ LORA_RANK: int = 4
 LORA_ALPHA: int = 2 * LORA_RANK
 MAX_GRAD_NORM: float = 1.0
 LORA_MARKER: str = "lora_"
+# Keeps the anchor shuffle off the buffer's seed, so equal sized sides never pair item i with item i.
+ANCHOR_SEED_OFFSET: int = 10_007
+StepKind = Literal["buffer", "anchor"]
 
 
 def attach_lora(
@@ -85,6 +88,35 @@ def consolidation_order(
     return order[:total_steps]
 
 
+def sleep_schedule(
+    buffer_size: int,
+    anchor_count: int,
+    total_steps: int,
+    seed: int,
+) -> list[tuple[StepKind, int]]:
+    """Which item each sleep step trains on, alternating buffer and anchor steps when both exist.
+
+    Each side cycles through its own shuffled passes, so anchors take half the steps whatever the buffer size.
+    An odd total gives the buffer the extra step. With one side empty, every step goes to the other.
+    """
+    if total_steps < 1 or (buffer_size < 1 and anchor_count < 1):
+        raise ValueError(
+            f"Sleep needs steps and something to train on, got buffer_size={buffer_size}, "
+            f"anchor_count={anchor_count} and total_steps={total_steps}"
+        )
+    anchor_seed = seed + ANCHOR_SEED_OFFSET
+    if anchor_count == 0:
+        return [("buffer", index) for index in consolidation_order(buffer_size, total_steps, seed)]
+    if buffer_size == 0:
+        return [("anchor", index) for index in consolidation_order(anchor_count, total_steps, anchor_seed)]
+    buffer_order = consolidation_order(buffer_size, (total_steps + 1) // 2, seed)
+    anchor_order = consolidation_order(anchor_count, total_steps // 2, anchor_seed) if total_steps > 1 else []
+    schedule: list[tuple[StepKind, int]] = []
+    for step in range(total_steps):
+        schedule.append(("buffer", buffer_order[step // 2]) if step % 2 == 0 else ("anchor", anchor_order[step // 2]))
+    return schedule
+
+
 def sleep_consolidate(
     model: PeftModel,
     tokenizer: PreTrainedTokenizerBase,
@@ -94,23 +126,21 @@ def sleep_consolidate(
     seed: int,
     replay: Sequence[AnchorExample] = (),
 ) -> list[float]:
-    """Trains the LoRA over shuffled passes of the buffer with one AdamW, batch size 1, and returns each step's loss.
+    """Trains the LoRA over the sleep schedule with one AdamW, batch size 1, and returns each step's loss.
 
-    Replay anchors join every pass as chat turns with the prompt masked, so a pass holds the buffer and the anchors.
+    Replay anchors train as chat turns with the prompt masked, alternating 50/50 with the buffer.
     """
     if lr <= 0:
         raise ValueError(f"Sleep needs lr > 0, got lr={lr}")
-    if not buffer:
-        raise ValueError("Sleep needs at least one buffered message")
-    items: list[tuple[torch.Tensor, torch.Tensor]] = []
+    schedule = sleep_schedule(len(buffer), len(replay), total_steps, seed)
+    items: dict[StepKind, list[tuple[torch.Tensor, torch.Tensor]]] = {"buffer": [], "anchor": []}
     for text in buffer:
         input_ids = tokenizer(text, return_tensors="pt").input_ids.to(model.device)
-        items.append((input_ids, input_ids))
+        items["buffer"].append((input_ids, input_ids))
     for anchor in replay:
         input_ids, labels = encode_answer(tokenizer, anchor.question, anchor.answer, end_turn=True)
-        items.append((input_ids.to(model.device), labels.to(model.device)))
-    order = consolidation_order(len(items), total_steps, seed)
-    return _train(model, make_optimizer(model, lr), [items[index] for index in order])
+        items["anchor"].append((input_ids.to(model.device), labels.to(model.device)))
+    return _train(model, make_optimizer(model, lr), [items[kind][index] for kind, index in schedule])
 
 
 def _train(

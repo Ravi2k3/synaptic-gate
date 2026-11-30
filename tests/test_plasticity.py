@@ -172,6 +172,19 @@ def test_sleep_with_replay_trains_on_buffer_and_anchors(
     assert buffer_after < buffer_before
 
 
+def test_anchors_only_sleep_trains_without_a_buffer(
+    base_model: PreTrainedModel,
+    tokenizer: PreTrainedTokenizerBase,
+) -> None:
+    model = attach_lora(base_model, SEED)
+    anchor_before = answer_loss(model, tokenizer, ANCHOR.question, ANCHOR.answer)
+    step_losses = sleep_consolidate(model, tokenizer, [], lr=SLEEP_LR, total_steps=SLEEP_STEPS, seed=SEED, replay=[ANCHOR])
+    anchor_after = answer_loss(model, tokenizer, ANCHOR.question, ANCHOR.answer)
+    detach_lora(model)
+    assert len(step_losses) == SLEEP_STEPS
+    assert anchor_after < anchor_before
+
+
 def test_sleep_leaves_base_weights_bit_identical(
     base_model: PreTrainedModel,
     tokenizer: PreTrainedTokenizerBase,
