@@ -1,0 +1,286 @@
+{
+  "model": "microsoft/Phi-4-mini-instruct",
+  "probe": "data/hard_salience_probe.jsonl",
+  "goal_cards": {
+    "vague": "I just joined Kestrel Labs as a backend engineer.",
+    "original": "Role: New backend engineer onboarding at Kestrel Labs. Goal: Remember company-specific engineering rules, workflows, systems, and team policies."
+  },
+  "top_k": 10,
+  "summary": {
+    "surprise": {
+      "buckets": {
+        "signal": {
+          "n": 10,
+          "mean": 4.434041690826416,
+          "std": 0.39183665798250333
+        },
+        "other_dept_rule": {
+          "n": 15,
+          "mean": 4.516452852884928,
+          "std": 0.5963034266879609
+        }
+      },
+      "cross_department_auroc": 0.43333333333333335,
+      "top10_recall": 0.3
+    },
+    "salience_vague": {
+      "buckets": {
+        "signal": {
+          "n": 10,
+          "mean": 0.9991082608699798,
+          "std": 0.0008301116480029454
+        },
+        "other_dept_rule": {
+          "n": 15,
+          "mean": 0.9894010186195373,
+          "std": 0.01151550970299378
+        }
+      },
+      "cross_department_auroc": 0.95,
+      "top10_recall": 0.8
+    },
+    "salience_original": {
+      "buckets": {
+        "signal": {
+          "n": 10,
+          "mean": 0.9998488426208496,
+          "std": 6.483170540375131e-05
+        },
+        "other_dept_rule": {
+          "n": 15,
+          "mean": 0.9994998772939047,
+          "std": 0.0007489016995904661
+        }
+      },
+      "cross_department_auroc": 0.8966666666666666,
+      "top10_recall": 0.7
+    }
+  },
+  "message_scores": [
+    {
+      "id": "hard-000",
+      "category": "other_dept_rule",
+      "surprise": 3.5411317348480225,
+      "salience": {
+        "vague": 0.9990890026092529,
+        "original": 0.9996646642684937
+      }
+    },
+    {
+      "id": "hard-001",
+      "category": "other_dept_rule",
+      "surprise": 4.276158809661865,
+      "salience": {
+        "vague": 0.9525741338729858,
+        "original": 0.9968273043632507
+      }
+    },
+    {
+      "id": "hard-002",
+      "category": "signal",
+      "surprise": 4.268712997436523,
+      "salience": {
+        "vague": 0.9990890026092529,
+        "original": 0.999841570854187
+      }
+    },
+    {
+      "id": "hard-003",
+      "category": "other_dept_rule",
+      "surprise": 4.891426086425781,
+      "salience": {
+        "vague": 0.9968273043632507,
+        "original": 0.9997387528419495
+      }
+    },
+    {
+      "id": "hard-004",
+      "category": "other_dept_rule",
+      "surprise": 4.504294395446777,
+      "salience": {
+        "vague": 0.9890130758285522,
+        "original": 0.9995694756507874
+      }
+    },
+    {
+      "id": "hard-005",
+      "category": "signal",
+      "surprise": 4.719668388366699,
+      "salience": {
+        "vague": 0.9994471669197083,
+        "original": 0.9999251365661621
+      }
+    },
+    {
+      "id": "hard-006",
+      "category": "signal",
+      "surprise": 4.345561504364014,
+      "salience": {
+        "vague": 0.9992903470993042,
+        "original": 0.9998766183853149
+      }
+    },
+    {
+      "id": "hard-007",
+      "category": "other_dept_rule",
+      "surprise": 4.761689186096191,
+      "salience": {
+        "vague": 0.9890130758285522,
+        "original": 0.9995694756507874
+      }
+    },
+    {
+      "id": "hard-008",
+      "category": "other_dept_rule",
+      "surprise": 4.265634059906006,
+      "salience": {
+        "vague": 0.9990890026092529,
+        "original": 0.999841570854187
+      }
+    },
+    {
+      "id": "hard-009",
+      "category": "other_dept_rule",
+      "surprise": 5.067914962768555,
+      "salience": {
+        "vague": 0.9914224743843079,
+        "original": 0.9997965693473816
+      }
+    },
+    {
+      "id": "hard-010",
+      "category": "other_dept_rule",
+      "surprise": 4.699993133544922,
+      "salience": {
+        "vague": 0.9975274205207825,
+        "original": 0.9996646642684937
+      }
+    },
+    {
+      "id": "hard-011",
+      "category": "other_dept_rule",
+      "surprise": 3.5966923236846924,
+      "salience": {
+        "vague": 0.9988304972648621,
+        "original": 0.9997965693473816
+      }
+    },
+    {
+      "id": "hard-012",
+      "category": "signal",
+      "surprise": 4.285702705383301,
+      "salience": {
+        "vague": 0.9968273043632507,
+        "original": 0.9998766183853149
+      }
+    },
+    {
+      "id": "hard-013",
+      "category": "other_dept_rule",
+      "surprise": 5.356797218322754,
+      "salience": {
+        "vague": 0.9890130758285522,
+        "original": 0.9994471669197083
+      }
+    },
+    {
+      "id": "hard-014",
+      "category": "other_dept_rule",
+      "surprise": 4.511744976043701,
+      "salience": {
+        "vague": 0.9914224743843079,
+        "original": 0.9995694756507874
+      }
+    },
+    {
+      "id": "hard-015",
+      "category": "other_dept_rule",
+      "surprise": 3.5413646697998047,
+      "salience": {
+        "vague": 0.9859364032745361,
+        "original": 0.999841570854187
+      }
+    },
+    {
+      "id": "hard-016",
+      "category": "signal",
+      "surprise": 4.251588344573975,
+      "salience": {
+        "vague": 0.9995694756507874,
+        "original": 0.999841570854187
+      }
+    },
+    {
+      "id": "hard-017",
+      "category": "other_dept_rule",
+      "surprise": 5.424864768981934,
+      "salience": {
+        "vague": 0.9859364032745361,
+        "original": 0.9996646642684937
+      }
+    },
+    {
+      "id": "hard-018",
+      "category": "signal",
+      "surprise": 5.082294940948486,
+      "salience": {
+        "vague": 0.9996646642684937,
+        "original": 0.9999039173126221
+      }
+    },
+    {
+      "id": "hard-019",
+      "category": "other_dept_rule",
+      "surprise": 4.683023929595947,
+      "salience": {
+        "vague": 0.9820137619972229,
+        "original": 0.9996646642684937
+      }
+    },
+    {
+      "id": "hard-020",
+      "category": "signal",
+      "surprise": 3.6156129837036133,
+      "salience": {
+        "vague": 0.9994471669197083,
+        "original": 0.9997387528419495
+      }
+    },
+    {
+      "id": "hard-021",
+      "category": "signal",
+      "surprise": 4.742152690887451,
+      "salience": {
+        "vague": 0.9995694756507874,
+        "original": 0.9999039173126221
+      }
+    },
+    {
+      "id": "hard-022",
+      "category": "signal",
+      "surprise": 4.591464042663574,
+      "salience": {
+        "vague": 0.9990890026092529,
+        "original": 0.999841570854187
+      }
+    },
+    {
+      "id": "hard-023",
+      "category": "signal",
+      "surprise": 4.437658309936523,
+      "salience": {
+        "vague": 0.9990890026092529,
+        "original": 0.9997387528419495
+      }
+    },
+    {
+      "id": "hard-024",
+      "category": "other_dept_rule",
+      "surprise": 4.624062538146973,
+      "salience": {
+        "vague": 0.9933071732521057,
+        "original": 0.999841570854187
+      }
+    }
+  ]
+}

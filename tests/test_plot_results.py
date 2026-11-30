@@ -8,6 +8,7 @@ FIGURES: tuple[str, ...] = (
     "fig1_noisy_tv_collapse",
     "fig2_dreaming_closes_the_gap",
     "fig3_memory_md_vs_sleep_tradeoff",
+    "fig4_hard_salience_probe",
 )
 
 

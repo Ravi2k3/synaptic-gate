@@ -1,4 +1,4 @@
-"""Builds the three summary figures and the README tables from the saved result files alone."""
+"""Builds the four summary figures and the README tables from the saved result files alone."""
 
 import argparse
 import json
@@ -35,6 +35,15 @@ GATED_DREAM_METHODS: tuple[str, ...] = ("salience_top_k", "surprise_salience_top
 IN_CONTEXT_METHODS: tuple[str, ...] = ("no_memory", "in_context_all_100", "in_context_top15_two_stage")
 LATENCY_MODELS: tuple[str, ...] = ("Qwen/Qwen3.5-4B", "microsoft/Phi-4-mini-instruct")
 FRONTIER_DREAM: str = "salience_top_k"
+PROBE_SCORES: tuple[str, ...] = ("surprise", "salience_vague", "salience_original")
+PROBE_LABELS: dict[str, str] = {
+    "surprise": "surprise",
+    "salience_vague": "salience, vague goal card",
+    "salience_original": "salience, original goal card",
+}
+PROBE_TOP_K: int = 10
+PROBE_SIGNALS: int = 10
+PROBE_TOTAL: int = 25
 
 # Okabe and Ito, a palette that stays distinct under the common forms of colour blindness.
 OKABE_ITO: dict[str, str] = {
@@ -58,6 +67,11 @@ METHOD_COLOURS: dict[str, str] = {
     "no_memory": OKABE_ITO["grey"],
     "in_context_all_100": OKABE_ITO["orange"],
     "in_context_top15_two_stage": OKABE_ITO["purple"],
+}
+PROBE_COLOURS: dict[str, str] = {
+    "surprise": OKABE_ITO["vermillion"],
+    "salience_vague": OKABE_ITO["sky"],
+    "salience_original": OKABE_ITO["blue"],
 }
 METHOD_LABELS: dict[str, str] = {
     "anchors_only_control": "anchors only",
@@ -107,12 +121,20 @@ class InContextRow(BaseModel):
     peak_vram_mb: float
 
 
+class ProbeRow(BaseModel):
+    auroc: float
+    top10_recall: float
+    signal_mean: float
+    other_mean: float
+
+
 class ModelSummary(BaseModel):
     spec: ModelSpec
     aurocs: dict[str, dict[str, float]]
     declarative: dict[str, RunStats]
     dreaming: dict[str, RunStats]
     in_context: dict[str, InContextRow]
+    probe: dict[str, ProbeRow]
 
 
 def read_json(path: Path) -> dict[str, Any]:
@@ -152,7 +174,17 @@ def load_model(spec: ModelSpec) -> ModelSummary:
     declarative = runs_by_method(multiseed)
     dreaming = runs_by_method(read_json(folder / "dreaming_multiseed.json"))
     in_context = {run["method"]: run for run in read_json(folder / "in_context_baseline.json")["runs"]}
+    probe = read_json(folder / "hard_salience_probe.json")["summary"]
     return ModelSummary(
+        probe={
+            score: ProbeRow(
+                auroc=values["cross_department_auroc"],
+                top10_recall=values["top10_recall"],
+                signal_mean=values["buckets"]["signal"]["mean"],
+                other_mean=values["buckets"]["other_dept_rule"]["mean"],
+            )
+            for score, values in probe.items()
+        },
         spec=spec,
         aurocs=aurocs,
         declarative={method: run_stats(declarative[method]) for method in ADVERSARIAL_METHODS},
@@ -391,12 +423,41 @@ def figure_three(
     prefill_axis.set_ylim(0, max(model.in_context["in_context_all_100"].prefill_ms or 0.0 for model in chosen) * 1.3)
     prefill_axis.set_title("Prompt prefill and inference VRAM")
     prefill_axis.legend(loc="upper right", fontsize=7.5)
-    vram_axis.set_ylabel("peak VRAM, GB")
+    vram_axis.set_ylabel("generation VRAM, GB")
     vram_axis.set_ylim(0, max(model.in_context["in_context_all_100"].peak_vram_mb for model in chosen) / BYTES_PER_GB_OVER_MB * 1.3)
     vram_axis.text(
-        0.99, 0.95, "sleep VRAM is the no memory peak", transform=vram_axis.transAxes, ha="right", va="top", fontsize=7
+        0.99, 0.97, "peak while answering, sleep uses the no memory peak", transform=vram_axis.transAxes, ha="right", va="top", fontsize=7
     )
     save(figure, out_dir, "fig3_memory_md_vs_sleep_tradeoff")
+
+
+def figure_four(
+    models: list[ModelSummary],
+    out_dir: Path,
+) -> None:
+    figure, (left, right) = plt.subplots(1, 2, figsize=(13, 4.8))
+    positions = list(range(len(models)))
+    width = 0.26
+    for offset, score in zip(group_offsets(len(PROBE_SCORES), width), PROBE_SCORES):
+        aurocs = [model.probe[score].auroc for model in models]
+        recalls = [model.probe[score].top10_recall * PROBE_TOP_K for model in models]
+        bars = left.bar([position + offset for position in positions], aurocs, width, color=PROBE_COLOURS[score], label=PROBE_LABELS[score])
+        left.bar_label(bars, fmt="%.3f", padding=2, fontsize=7.5)
+        bars = right.bar([position + offset for position in positions], recalls, width, color=PROBE_COLOURS[score], label=PROBE_LABELS[score])
+        right.bar_label(bars, fmt="%.0f", padding=2, fontsize=7.5)
+    left.axhline(0.5, color=OKABE_ITO["black"], linestyle="--", linewidth=1, label="chance, 0.50")
+    left.set_ylim(0, 1.25)
+    left.set_ylabel("AUROC, backend rules vs other departments' rules")
+    left.set_title("Hard probe, all 25 messages name Kestrel Labs")
+    left.legend(loc="upper center", ncol=2, fontsize=7.5)
+    right.axhline(PROBE_TOP_K * PROBE_SIGNALS / PROBE_TOTAL, color=OKABE_ITO["black"], linestyle="--", linewidth=1, label="random pick, 4")
+    right.set_ylim(0, PROBE_TOP_K * 1.25)
+    right.set_ylabel(f"backend rules among the top {PROBE_TOP_K}")
+    right.set_title(f"Top {PROBE_TOP_K} picks out of 25")
+    right.legend(loc="upper center", ncol=2, fontsize=7.5)
+    for axis in (left, right):
+        axis.set_xticks(positions, [model.spec.label for model in models])
+    save(figure, out_dir, "fig4_hard_salience_probe")
 
 
 def show(value: Spread, digits: int) -> str:
@@ -432,8 +493,17 @@ def tables(models: list[ModelSummary]) -> str:
     for method in DREAM_METHODS:
         cells = [f"{model.declarative[method].general.mean:.1f} → {model.dreaming[method].general.mean:.1f}" for model in models]
         lines.append(f"| {METHOD_LABELS[method]} | " + " | ".join(cells) + " |")
+    lines += ["", "## Hard probe, backend rules against other departments' rules", ""]
+    lines += ["| model | score | backend rules mean | other rules mean | AUROC | backend rules in top 10 |", "|---|---|---|---|---|---|"]
+    for model in models:
+        for score in PROBE_SCORES:
+            row = model.probe[score]
+            lines.append(
+                f"| {model.spec.label} | {PROBE_LABELS[score]} | {row.signal_mean:.3f} | {row.other_mean:.3f} | "
+                f"{row.auroc:.3f} | {row.top10_recall * PROBE_TOP_K:.0f} |"
+            )
     lines += ["", "## MEMORY.md against sleep", ""]
-    lines += ["| model | method | accuracy /20 | keyword loss | general /15 | extra prompt tokens | prefill ms | peak VRAM GB |", "|---|---|---|---|---|---|---|---|"]
+    lines += ["| model | method | accuracy /20 | keyword loss | general /15 | extra prompt tokens | prefill ms | generation VRAM GB |", "|---|---|---|---|---|---|---|---|"]
     for model in models:
         for method in IN_CONTEXT_METHODS:
             row = model.in_context[method]
@@ -459,8 +529,9 @@ def main() -> None:
     figure_one(models, out_dir)
     figure_two(models, out_dir)
     figure_three(models, out_dir)
+    figure_four(models, out_dir)
     (out_dir / "summary_tables.md").write_text(tables(models), encoding="utf-8")
-    print(f"Wrote three figures and summary_tables.md to {out_dir}")
+    print(f"Wrote four figures and summary_tables.md to {out_dir}")
 
 
 if __name__ == "__main__":

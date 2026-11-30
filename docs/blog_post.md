@@ -10,7 +10,7 @@ Two signals are the obvious candidates. Surprise is the model's own loss on a me
 
 The model plays a new backend engineer at a fictional company, Kestrel Labs. It reads a stream of 100 messages. Ten are company rules that no pretraining could supply, such as production deploys being allowed only on Tuesdays and Thursdays between 14:00 and 16:00 UTC, or secrets living in Vault under a fixed path. The rest are distractors. After the stream, the chat history is wiped, and the model answers 20 onboarding questions, a direct and an applied one per rule, plus 15 general questions to catch forgetting.
 
-The first model was Qwen3.5-0.8B on a 6 GB laptop GPU. Later Qwen3.5-4B and Phi-4-mini-instruct ran the same code on a Colab L4.
+The first model was Qwen3.5-0.8B on a 6 GB laptop GPU. Later Qwen3.5-4B and Phi-4-mini-instruct ran the same code on a Colab L4, along with the 0.8B dreaming and the review reruns.
 
 ## A stream that can lie to you
 
@@ -74,9 +74,11 @@ Surprise alone is no better than an empty buffer on any model. Both salience sel
 
 The honest comparison for any of this is the notes file. I put memory in a system turn on the frozen base and asked the same questions.
 
-With all 100 messages in the prompt, the models answered 16, 20 and 18 of 20. With only the 15 messages the two stage selector keeps, they answered 16, 18 and 18. The best gated sleep answered 6.3, 8.7 and 9.7 on average. On recall, the file wins by a wide margin.
+With all 100 messages in the prompt, Qwen3.5-0.8B, Qwen3.5-4B and Phi-4-mini answered 17, 20 and 18 of 20. With only the 15 messages the two stage selector keeps, they answered 17, 18 and 18. The best gated sleep answered 6.3, 8.7 and 9.7 on average. On recall, the file wins by a wide margin.
 
-Gating still pays for the file. The gated file uses 83 to 84 percent fewer prompt tokens. On Qwen3.5-4B prefill drops from 1218 to 192 ms and peak VRAM from 15.7 to 9.3 GB, and on Phi-4-mini prefill drops from 492 to 88 ms. The file is not free for general skill either. Phi-4-mini fell to 13 of 15 with all 100 notes and to 12 with the gated 15.
+Gating still pays for the file. The gated file uses 83 to 84 percent fewer prompt tokens, and prefill time falls with it, from 383 to 127 ms on Qwen3.5-0.8B, from 1230 to 192 ms on Qwen3.5-4B and from 518 to 91 ms on Phi-4-mini. The file is not free for general skill either. Phi-4-mini fell to 13 of 15 with all 100 notes and to 12 with the gated 15.
+
+I first reported a large VRAM cost here too, 15.7 GB against 9.3 GB on Qwen3.5-4B. A reviewer pointed out that the run measured peak memory across answering and loss scoring together, and scoring builds logits over the whole vocabulary for every prompt token. Measured while answering alone, all 100 notes cost at most 0.8 GB more than no notes at all. Prompt memory costs time far more than VRAM at this scale.
 
 The strangest part was the keyword loss. Declarative sleep beat the file on keyword loss on both larger models, 1.072 against 1.473 on Qwen3.5-4B for example, and still answered far fewer questions. The weights held the facts. The model could not get them out on its own.
 
@@ -125,15 +127,31 @@ Every message produced at least one parseable pair on all three models, so the r
 | surprise then salience top 15 | 4.3 → 4.7 | 6.0 → 7.3 | 3.7 → 7.7 |
 | signal only oracle | 5.0 → 8.0 | 5.3 → 11.0 | 4.3 → 11.0 |
 
-Dreaming raised accuracy for the salience gate by 1.3 to 1.9 times, and the oracle roughly doubled on the two larger models. Surprise picked buffers stayed near zero, because dreaming fluently about license plates does not help anyone answer questions about deploy windows. General IQ under dreaming stayed between 13.3 and 15.0 of 15.
+Dreaming raised accuracy for the salience gate by 1.3 to 1.9 times, and the oracle roughly doubled on the two larger models. Not every gain is solid. On Qwen3.5-4B the gated gains, 6.7 ± 2.3 to 8.7 ± 2.3 and 6.0 ± 0.0 to 7.3 ± 2.1, sit inside the spread of 3 seeds, and only the oracle's clears it. Surprise picked buffers stayed near zero, because dreaming fluently about license plates does not help anyone answer questions about deploy windows. General IQ under dreaming stayed between 13.3 and 15.0 of 15.
 
 The paradox from the notes file comparison came back, reversed. On Qwen3.5-4B, keyword loss went up under dreaming, from 0.844 to 2.261 for the two stage selector and from 0.940 to 1.800 for the oracle, while accuracy rose. The model learned its own phrasing of each rule, so the gold phrasing got less likely even as the model got better at answering. Teacher forced loss and free generation measure different things, and for a memory system the second one is what counts.
 
 One caveat matters for reading this. The dream prompt asks for direct and practical questions, the same two kinds the onboarding eval asks. It never sees the eval, but it was written by someone who knew the eval's format. Part of the gain may be format matching, and a held out question style would separate the two.
 
+## What a reviewer caught
+
+An independent review raised three points, and all three held up.
+
+The first was the VRAM figure above. The second was that my distractors were too easy. Branded noise and branded obvious facts are not rules, and my goal card nearly listed the kinds of rules to keep, so salience might only have learned to spot a rule. I built a harder probe of 25 messages, every one naming Kestrel Labs and stating a concrete rule. Ten are the backend rules, and fifteen bind other roles, such as account executives losing commission on early cancellations or receptionists reconciling the badge log at 18:30. I left out rules every employee follows, such as leave policy, since a backend engineer should remember those. Each message was scored under the original goal card and under a vague one, "I just joined Kestrel Labs as a backend engineer."
+
+| AUROC, backend rules vs other departments' rules | Qwen3.5-0.8B | Qwen3.5-4B | Phi-4-mini |
+|---|---|---|---|
+| surprise | 0.427 | 0.420 | 0.433 |
+| salience, vague goal card | 0.633 | 0.887 | 0.950 |
+| salience, original goal card | 0.713 | 0.987 | 0.897 |
+
+The larger models pass. Qwen3.5-4B puts 9 backend rules in its top 10 under the original card, and Phi-4-mini 8 under the vague one. Qwen3.5-0.8B puts 5 in its top 10, where a random pick finds 4. Its strong numbers on the adversarial stream measured whether a message is a rule at all, and it barely tells whose rule it is. Phi-4-mini says Yes to nearly everything, with mean salience of 0.989 to 1.000, so its ranking carries the signal while its probabilities carry almost none. The detailed goal card helps Qwen and hurts Phi. Surprise sits below chance on all three, since the other departments' rules are slightly stranger text than the backend ones.
+
+The third point was about how far to trust the numbers. The learning rate, step counts and number of passes were all chosen by watching the same 20 onboarding questions every table reports. Every method shares that recipe, so the comparisons hold, but the absolute scores are optimistic. Rerunning 0.8B on the L4 also showed that its salience scores shift slightly with the GPU, enough to swap 2 messages in its salience top 15. Its declarative rows used the laptop GPU's buffers and its dreaming rows the L4's. The two larger models ran every comparison on identical buffers.
+
 ## What I take from it
 
-Salience is a strong write gate even in a 0.8B model, as long as you use it as a ranking with a budget and never trust its raw probability. Surprise alone is a trap whenever the world contains random strings, which is most of the world. Combining the two helps against one kind of adversary and costs you the least surprising rule.
+Salience is a strong write gate at 4B scale, as long as you use it as a ranking with a budget and never trust its raw probability. At 0.8B it separates rules from chatter and little more. Surprise alone is a trap whenever the world contains random strings, which is most of the world. Combining the two helps against one kind of adversary and costs you the least surprising rule.
 
 Weights are a viable memory store, and with dreaming a viable recall path, at zero prompt cost. They are not yet competitive with a gated notes file on recall, and they struggle most on applied questions, where a gated sleep run answers 0 to 4 of 10 against 6 to 10 for the file. The cheapest win in this whole project was the boring one. A gated MEMORY.md matched the full log on accuracy with a sixth of the prompt.
 

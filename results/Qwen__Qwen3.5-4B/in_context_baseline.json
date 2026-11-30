@@ -293,9 +293,11 @@
       },
       "mean_prompt_tokens": 32.42857142857143,
       "extra_prompt_tokens": 0.0,
-      "latency_ms": 5153.767214399977,
-      "prefill_ms": 100.5043267428586,
-      "ms_per_token": 69.09869506850063,
+      "latency_ms": 5186.908885514485,
+      "prefill_ms": 101.12071140013411,
+      "ms_per_token": 69.7055575981678,
+      "peak_gen_vram_mb": 8100.724609375,
+      "peak_loss_vram_mb": 8289.3828125,
       "peak_vram_mb": 8289.3828125
     },
     {
@@ -479,9 +481,11 @@
       },
       "mean_prompt_tokens": 3250.4285714285716,
       "extra_prompt_tokens": 3218.0,
-      "latency_ms": 3816.803880200002,
-      "prefill_ms": 1217.960565971433,
-      "ms_per_token": 69.56084419919104,
+      "latency_ms": 3838.3102286570647,
+      "prefill_ms": 1230.219824314554,
+      "ms_per_token": 70.12957801546143,
+      "peak_gen_vram_mb": 8895.3876953125,
+      "peak_loss_vram_mb": 16028.0283203125,
       "peak_vram_mb": 16028.0283203125
     },
     {
@@ -665,9 +669,11 @@
       },
       "mean_prompt_tokens": 556.4285714285714,
       "extra_prompt_tokens": 524.0,
-      "latency_ms": 3236.693482599964,
-      "prefill_ms": 191.80932631421197,
-      "ms_per_token": 69.28223069672404,
+      "latency_ms": 3263.641838914191,
+      "prefill_ms": 191.940852085671,
+      "ms_per_token": 70.0846800249001,
+      "peak_gen_vram_mb": 8233.876953125,
+      "peak_loss_vram_mb": 9563.015625,
       "peak_vram_mb": 9563.015625
     }
   ]
