@@ -27,6 +27,7 @@ from synaptic_gate.showdown import (
     Recipe,
     RunResult,
     build_condition,
+    load_reused_runs,
     locked_recipe,
     print_confusion_table,
     print_showdown_table,
@@ -40,19 +41,6 @@ DATA_DIR: Path = ROOT_DIR / "data"
 EARLIER_RESULTS_PATH: Path = ROOT_DIR / "results" / "gating_showdown.json"
 RESULTS_PATH: Path = ROOT_DIR / "results" / "topk_showdown.json"
 REUSED_METHODS: tuple[str, ...] = ("anchors_only_control", "signal_only_oracle")
-
-
-def load_reused_runs(recipe: Recipe) -> dict[str, RunResult]:
-    """The seed 42 control and oracle from the threshold showdown, refused if their recipe differs from this one."""
-    payload = json.loads(EARLIER_RESULTS_PATH.read_text(encoding="utf-8"))
-    earlier_recipe = Recipe.model_validate(payload["recipe"])
-    if earlier_recipe != recipe:
-        raise ValueError(f"{EARLIER_RESULTS_PATH} ran {earlier_recipe}, not the locked {recipe}, so its rows cannot be reused")
-    runs = {run.condition.method: run for run in (RunResult.model_validate(item) for item in payload["runs"])}
-    missing = [method for method in REUSED_METHODS if method not in runs]
-    if missing:
-        raise ValueError(f"{EARLIER_RESULTS_PATH} holds no run for {missing}")
-    return {method: runs[method] for method in REUSED_METHODS}
 
 
 def save_results(
@@ -76,7 +64,7 @@ def main() -> None:
         raise RuntimeError("CUDA is not available, so the showdown cannot run on the GPU")
 
     recipe = locked_recipe(MODEL_ID)
-    reused = load_reused_runs(recipe)
+    reused = load_reused_runs(EARLIER_RESULTS_PATH, recipe, REUSED_METHODS)
     stream = read_jsonl(DATA_DIR / "stream.jsonl", StreamMessage)
     if len({message.text for message in stream}) != len(stream):
         raise ValueError("Selectors look scores up by text, so every stream text must be unique")

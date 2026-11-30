@@ -1,7 +1,10 @@
 """The locked sleep recipe, its per condition run and the tables every gating showdown prints."""
 
+import json
 import statistics
 import time
+from collections.abc import Sequence
+from pathlib import Path
 
 import torch
 from pydantic import BaseModel
@@ -29,6 +32,18 @@ GOAL_CARD: str = (
 CATEGORIES: tuple[Category, ...] = ("signal", "common_sense", "high_entropy_noise")
 SIGNAL_TOTAL: int = 10
 BYTES_PER_MB: int = 1024**2
+
+# A table column: its label, the categories it sums and the count it is out of.
+Bucket = tuple[str, tuple[Category, ...], int]
+DEFAULT_BUCKETS: tuple[Bucket, ...] = (
+    ("signal", ("signal",), 10),
+    ("common_sense", ("common_sense",), 45),
+    ("noise", ("high_entropy_noise",), 45),
+)
+DEFAULT_KEPT_COLUMNS: tuple[Bucket, ...] = (
+    ("sig_kept", ("signal",), 10),
+    ("noise_kept", ("high_entropy_noise",), 45),
+)
 
 
 class Recipe(BaseModel):
@@ -78,6 +93,34 @@ class EvalSets(BaseModel):
     general: list[GeneralQuestion]
 
 
+def auroc(
+    positives: list[float],
+    negatives: list[float],
+) -> float:
+    """The chance a positive scores above a negative, ties counting half."""
+    if not positives or not negatives:
+        raise ValueError(f"AUROC needs both sides, got {len(positives)} positives and {len(negatives)} negatives")
+    wins = sum((positive > negative) + 0.5 * (positive == negative) for positive in positives for negative in negatives)
+    return wins / (len(positives) * len(negatives))
+
+
+def load_reused_runs(
+    path: Path,
+    recipe: Recipe,
+    methods: Sequence[str],
+) -> dict[str, RunResult]:
+    """Earlier runs to show beside new ones, refused if their recipe differs from this one."""
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    earlier_recipe = Recipe.model_validate(payload["recipe"])
+    if earlier_recipe != recipe:
+        raise ValueError(f"{path} ran {earlier_recipe}, not the locked {recipe}, so its rows cannot be reused")
+    runs = {run.condition.method: run for run in (RunResult.model_validate(item) for item in payload["runs"])}
+    missing = [method for method in methods if method not in runs]
+    if missing:
+        raise ValueError(f"{path} holds no run for {missing}")
+    return {method: runs[method] for method in methods}
+
+
 def locked_recipe(model_id: str) -> Recipe:
     return Recipe(
         model=model_id,
@@ -108,9 +151,10 @@ def score_messages(
 def build_condition(
     method: str,
     buffer: list[StreamMessage],
+    categories: Sequence[Category] = CATEGORIES,
 ) -> Condition:
     # The category is read here for the analysis table only, after the gate has decided.
-    kept = {category: sum(message.category == category for message in buffer) for category in CATEGORIES}
+    kept = {category: sum(message.category == category for message in buffer) for category in categories}
     return Condition(method=method, buffer_ids=[message.id for message in buffer], kept=kept)
 
 
@@ -173,38 +217,58 @@ def run_condition(
 def print_confusion_table(
     title: str,
     conditions: list[Condition],
+    buckets: Sequence[Bucket] = DEFAULT_BUCKETS,
 ) -> None:
-    header = f"{'gate':<24}{'signal':>9}{'common_sense':>14}{'noise':>8}{'buffer_size':>13}{'precision':>11}{'recall':>8}"
+    widths = [max(len(label), 5) + 2 for label, _, _ in buckets]
+    header = (
+        f"{'gate':<24}"
+        + "".join(f"{label:>{width}}" for (label, _, _), width in zip(buckets, widths))
+        + f"{'buffer_size':>13}{'precision':>11}{'recall':>8}"
+    )
     print(f"\n{title}\n" + header + "\n" + "-" * len(header))
     for condition in conditions:
         size = len(condition.buffer_ids)
-        signal = condition.kept["signal"]
+        signal = condition.kept.get("signal", 0)
         precision = f"{signal / size:.2f}" if size else "-"
-        print(
-            f"{condition.method:<24}{signal:>6}/10{condition.kept['common_sense']:>11}/45"
-            f"{condition.kept['high_entropy_noise']:>5}/45{size:>13}{precision:>11}{signal / SIGNAL_TOTAL:>8.2f}"
+        cells = "".join(
+            f"{f'{kept_count(condition, categories)}/{total}':>{width}}"
+            for (_, categories, total), width in zip(buckets, widths)
         )
+        print(f"{condition.method:<24}{cells}{size:>13}{precision:>11}{signal / SIGNAL_TOTAL:>8.2f}")
+
+
+def kept_count(
+    condition: Condition,
+    categories: Sequence[Category],
+) -> int:
+    return sum(condition.kept.get(category, 0) for category in categories)
 
 
 def print_showdown_table(
     title: str,
     results: list[RunResult],
     onboarding: list[OnboardingQuestion],
+    kept_columns: Sequence[Bucket] = DEFAULT_KEPT_COLUMNS,
 ) -> None:
     types = {question.id: question.type for question in onboarding}
+    widths = [len(label) + 2 for label, _, _ in kept_columns]
     header = (
-        f"{'method':<24}{'buffer_size':>13}{'sig_kept':>10}{'noise_kept':>12}{'onb_answer_loss':>17}"
-        f"{'onb_keyword_loss':>18}{'onb_direct':>12}{'onb_applied':>13}{'onb_all':>9}{'general_iq':>12}"
-        f"{'lora_l2_norm':>14}{'wall_time_sec':>15}"
+        f"{'method':<24}{'buffer_size':>13}"
+        + "".join(f"{label:>{width}}" for (label, _, _), width in zip(kept_columns, widths))
+        + f"{'onb_answer_loss':>17}{'onb_keyword_loss':>18}{'onb_direct':>12}{'onb_applied':>13}{'onb_all':>9}"
+        f"{'general_iq':>12}{'lora_l2_norm':>14}{'wall_time_sec':>15}"
     )
     print(f"\n{title}\n" + header + "\n" + "-" * len(header))
     for result in results:
         items = result.onboarding
         direct = sum(item.passed for item in items if types[item.id] == "direct")
         applied = sum(item.passed for item in items if types[item.id] == "applied")
+        kept_cells = "".join(
+            f"{f'{kept_count(result.condition, categories)}/{total}':>{width}}"
+            for (_, categories, total), width in zip(kept_columns, widths)
+        )
         print(
-            f"{result.condition.method:<24}{len(result.condition.buffer_ids):>13}"
-            f"{result.condition.kept['signal']:>7}/10{result.condition.kept['high_entropy_noise']:>9}/45"
+            f"{result.condition.method:<24}{len(result.condition.buffer_ids):>13}{kept_cells}"
             f"{statistics.mean(item.answer_loss for item in items):>17.3f}"
             f"{statistics.mean(item.keyword_loss for item in items):>18.3f}{direct:>9}/10{applied:>10}/10"
             f"{direct + applied:>6}/20{sum(result.general.values()):>9}/15{result.lora_norm:>14.3f}"
