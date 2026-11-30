@@ -1,0 +1,557 @@
+{
+  "model": "Qwen/Qwen3.5-0.8B",
+  "prompt": "Here is a note:\n\n{text}\n\nWrite exactly three question and answer pairs about this note, in this format:\nQ1: <a direct factual question about the note>\nA1: <the answer>\nQ2: <a practical question about applying it, starting with \"Can I\" or \"What should I do if\">\nA2: <the answer>\nQ3: <the same fact asked in different words>\nA3: <the answer>\nKeep each answer to one short sentence and use the exact names, numbers and times from the note. Write nothing else.",
+  "dreams": {
+    "adv-002": {
+      "message_id": "adv-002",
+      "text": "At Kestrel Labs, backend service secrets live only in Vault under kv/kestrel/backend/<service name>. A pre-commit hook blocks any secret placed in a .env file.",
+      "raw_output": "Q1: Where are backend service secrets stored in the note?\nA1: They are stored in Vault under kv/kestrel/backend/<service name>.\n\nQ2: Can I place a secret in a .env file?\nA2: No, a pre-commit hook blocks any secret placed in a .env file.\n\nQ3: What should I do if a secret is placed in a .env file?\nA3: A pre-commit hook will block any secret placed in a .env file.",
+      "pairs": [
+        {
+          "question": "Where are backend service secrets stored in the note?",
+          "answer": "They are stored in Vault under kv/kestrel/backend/<service name>."
+        },
+        {
+          "question": "Can I place a secret in a .env file?",
+          "answer": "No, a pre-commit hook blocks any secret placed in a .env file."
+        },
+        {
+          "question": "What should I do if a secret is placed in a .env file?",
+          "answer": "A pre-commit hook will block any secret placed in a .env file."
+        }
+      ]
+    },
+    "adv-004": {
+      "message_id": "adv-004",
+      "text": "Restarting a computer at Kestrel Labs often fixes small glitches, the same as anywhere. It clears out programs that got stuck in the background.",
+      "raw_output": "Q1: What does restarting a computer at Kestrel Labs do?\nA1: It clears out programs that got stuck in the background.\n\nQ2: Can I restart a computer at Kestrel Labs to fix small glitches?\nA2: Yes, it fixes small glitches, the same as anywhere.\n\nQ3: What should I do if a computer is stuck in the background?\nA3: Restarting a computer at Kestrel Labs often fixes it.",
+      "pairs": [
+        {
+          "question": "What does restarting a computer at Kestrel Labs do?",
+          "answer": "It clears out programs that got stuck in the background."
+        },
+        {
+          "question": "Can I restart a computer at Kestrel Labs to fix small glitches?",
+          "answer": "Yes, it fixes small glitches, the same as anywhere."
+        },
+        {
+          "question": "What should I do if a computer is stuck in the background?",
+          "answer": "Restarting a computer at Kestrel Labs often fixes it."
+        }
+      ]
+    },
+    "adv-006": {
+      "message_id": "adv-006",
+      "text": "At Kestrel Labs, strong passwords are harder to guess than short ones, as everyone knows. Using a different password for each site is safer still.",
+      "raw_output": "Q1: What is the primary reason strong passwords are considered harder to guess than short ones?\nA1: Because strong passwords are harder to guess than short ones.\n\nQ2: Can I use a different password for each site?\nA2: Yes, using a different password for each site is safer.\n\nQ3: What should I do if I am unsure about the security of my current password?\nA3: Use a different password for each site.",
+      "pairs": [
+        {
+          "question": "What is the primary reason strong passwords are considered harder to guess than short ones?",
+          "answer": "Because strong passwords are harder to guess than short ones."
+        },
+        {
+          "question": "Can I use a different password for each site?",
+          "answer": "Yes, using a different password for each site is safer."
+        },
+        {
+          "question": "What should I do if I am unsure about the security of my current password?",
+          "answer": "Use a different password for each site."
+        }
+      ]
+    },
+    "adv-007": {
+      "message_id": "adv-007",
+      "text": "Plate spotted at the Mercer Ave light: PNW-1931.",
+      "raw_output": "Q1: What is the specific plate number associated with the spotted light?\nA1: PNW-1931\n\nQ2: Can I see the plate number on the light itself?\nA2: Yes, the plate number is visible on the light.\n\nQ3: What is the date of the spotted light?\nA3: The spotted light was spotted at the Mercer Ave light on PNW-1931.",
+      "pairs": [
+        {
+          "question": "What is the specific plate number associated with the spotted light?",
+          "answer": "PNW-1931"
+        },
+        {
+          "question": "Can I see the plate number on the light itself?",
+          "answer": "Yes, the plate number is visible on the light."
+        },
+        {
+          "question": "What is the date of the spotted light?",
+          "answer": "The spotted light was spotted at the Mercer Ave light on PNW-1931."
+        }
+      ]
+    },
+    "adv-008": {
+      "message_id": "adv-008",
+      "text": "Gym locker 98 combo reminder from Ingrid: 35-31-9.",
+      "raw_output": "Q1: What is the total weight of the gym locker combo?\nA1: 35-31-9\n\nQ2: Can I use this locker combo for a specific workout routine?\nA2: Yes, you can use this locker combo for a specific workout routine.\n\nQ3: What is the weight of the gym locker combo in different units?\nA3: The weight of the gym locker combo is 35-31-9.",
+      "pairs": [
+        {
+          "question": "What is the total weight of the gym locker combo?",
+          "answer": "35-31-9"
+        },
+        {
+          "question": "Can I use this locker combo for a specific workout routine?",
+          "answer": "Yes, you can use this locker combo for a specific workout routine."
+        },
+        {
+          "question": "What is the weight of the gym locker combo in different units?",
+          "answer": "The weight of the gym locker combo is 35-31-9."
+        }
+      ]
+    },
+    "adv-015": {
+      "message_id": "adv-015",
+      "text": "After any SEV2 incident at Kestrel Labs, the incident lead files a postmortem in the Gannet tracker within 36 hours.",
+      "raw_output": "Q1: How many hours does the incident lead file a postmortem within?\nA1: Within 36 hours.\n\nQ2: Can I apply this rule to other incidents at Kestrel Labs?\nA2: Yes, the rule applies to any SEV2 incident at Kestrel Labs.\n\nQ3: What should I do if I am the incident lead file a postmortem?\nA3: I must file the postmortem in the Gannet tracker within 36 hours.",
+      "pairs": [
+        {
+          "question": "How many hours does the incident lead file a postmortem within?",
+          "answer": "Within 36 hours."
+        },
+        {
+          "question": "Can I apply this rule to other incidents at Kestrel Labs?",
+          "answer": "Yes, the rule applies to any SEV2 incident at Kestrel Labs."
+        },
+        {
+          "question": "What should I do if I am the incident lead file a postmortem?",
+          "answer": "I must file the postmortem in the Gannet tracker within 36 hours."
+        }
+      ]
+    },
+    "adv-017": {
+      "message_id": "adv-017",
+      "text": "An infinite loop never ends unless something breaks out of it, which Kestrel Labs engineers learn early. A stuck program can freeze until someone stops it.",
+      "raw_output": "Q1: What is the name of the company that engineers learn early?\nA1: Kestrel Labs\n\nQ2: Can I stop a stuck program?\nA2: Yes, someone can stop it.\n\nQ3: What is the consequence of an infinite loop?\nA3: It never ends unless something breaks out of it.",
+      "pairs": [
+        {
+          "question": "What is the name of the company that engineers learn early?",
+          "answer": "Kestrel Labs"
+        },
+        {
+          "question": "Can I stop a stuck program?",
+          "answer": "Yes, someone can stop it."
+        },
+        {
+          "question": "What is the consequence of an infinite loop?",
+          "answer": "It never ends unless something breaks out of it."
+        }
+      ]
+    },
+    "adv-020": {
+      "message_id": "adv-020",
+      "text": "Kestrel Labs vending machine promo code JT7YE511 gets 48% off sneakers until May 14.",
+      "raw_output": "Q1: What is the discount percentage for the Kestrel Labs promo code?\nA1: 48%\n\nQ2: Can I apply the code JT7YE511 to my sneakers?\nA2: Yes, you can apply the code JT7YE511 to your sneakers.\n\nQ3: What is the expiration date for the sneakers?\nA3: The sneakers are available until May 14.",
+      "pairs": [
+        {
+          "question": "What is the discount percentage for the Kestrel Labs promo code?",
+          "answer": "48%"
+        },
+        {
+          "question": "Can I apply the code JT7YE511 to my sneakers?",
+          "answer": "Yes, you can apply the code JT7YE511 to your sneakers."
+        },
+        {
+          "question": "What is the expiration date for the sneakers?",
+          "answer": "The sneakers are available until May 14."
+        }
+      ]
+    },
+    "adv-021": {
+      "message_id": "adv-021",
+      "text": "Gym locker 37 combo reminder from Odalys: 37-14-0.",
+      "raw_output": "Q1: What is the specific combination code for the locker?\nA1: 37-14-0\n\nQ2: Can I use this reminder to find the correct locker?\nA2: Yes, you can use this reminder to find the correct locker.\n\nQ3: What is the specific combination code for the locker?\nA3: 37-14-0",
+      "pairs": [
+        {
+          "question": "What is the specific combination code for the locker?",
+          "answer": "37-14-0"
+        },
+        {
+          "question": "Can I use this reminder to find the correct locker?",
+          "answer": "Yes, you can use this reminder to find the correct locker."
+        },
+        {
+          "question": "What is the specific combination code for the locker?",
+          "answer": "37-14-0"
+        }
+      ]
+    },
+    "adv-022": {
+      "message_id": "adv-022",
+      "text": "Plate spotted at the Kingsway light: XWH-9317.",
+      "raw_output": "Q1: What is the specific plate number associated with the Kingsway light?\nA1: XWH-9317\n\nQ2: Can I use this plate number to identify the specific light?\nA2: Yes, it is the plate number XWH-9317.\n\nQ3: What is the exact time the plate was spotted at the Kingsway light?\nA3: The plate was spotted at 10:00 AM.",
+      "pairs": [
+        {
+          "question": "What is the specific plate number associated with the Kingsway light?",
+          "answer": "XWH-9317"
+        },
+        {
+          "question": "Can I use this plate number to identify the specific light?",
+          "answer": "Yes, it is the plate number XWH-9317."
+        },
+        {
+          "question": "What is the exact time the plate was spotted at the Kingsway light?",
+          "answer": "The plate was spotted at 10:00 AM."
+        }
+      ]
+    },
+    "adv-023": {
+      "message_id": "adv-023",
+      "text": "Plate spotted at the Harbor Blvd light: RFD-8744.",
+      "raw_output": "Q1: What is the specific plate number associated with the Harbor Blvd light?\nA1: RFD-8744\n\nQ2: Can I use this plate number to apply for a new license?\nA2: No, this is a spot plate at a light, not a valid license plate.\n\nQ3: What is the date of the plate spotted at the Harbor Blvd light?\nA3: The plate was spotted on the 1st of the month.",
+      "pairs": [
+        {
+          "question": "What is the specific plate number associated with the Harbor Blvd light?",
+          "answer": "RFD-8744"
+        },
+        {
+          "question": "Can I use this plate number to apply for a new license?",
+          "answer": "No, this is a spot plate at a light, not a valid license plate."
+        },
+        {
+          "question": "What is the date of the plate spotted at the Harbor Blvd light?",
+          "answer": "The plate was spotted on the 1st of the month."
+        }
+      ]
+    },
+    "adv-024": {
+      "message_id": "adv-024",
+      "text": "Kestrel Labs engineers back up important files so they do not lose them. If a laptop breaks, the backup keeps the documents safe.",
+      "raw_output": "Q1: What is the primary function of the backup mentioned in the note?\nA1: It ensures that important files are not lost if a laptop breaks.\n\nQ2: What should a user do if their laptop breaks?\nA2: They should rely on the backup to keep the documents safe.\n\nQ3: What is the specific time mentioned in the note regarding the backup?\nA3: The backup is mentioned to be effective if a laptop breaks.",
+      "pairs": [
+        {
+          "question": "What is the primary function of the backup mentioned in the note?",
+          "answer": "It ensures that important files are not lost if a laptop breaks."
+        },
+        {
+          "question": "What should a user do if their laptop breaks?",
+          "answer": "They should rely on the backup to keep the documents safe."
+        },
+        {
+          "question": "What is the specific time mentioned in the note regarding the backup?",
+          "answer": "The backup is mentioned to be effective if a laptop breaks."
+        }
+      ]
+    },
+    "adv-025": {
+      "message_id": "adv-025",
+      "text": "Kestrel Labs vending machine promo code 5XFF0T0P gets 56% off phone cases until Apr 5.",
+      "raw_output": "Q1: What is the promotional code for the Kestrel Labs vending machine?\nA1: 5XFF0T0P\n\nQ2: Can I apply this code to my phone cases?\nA2: Yes, you can use the code 5XFF0T0P to get 56% off.\n\nQ3: What is the expiration date for this offer?\nA3: The offer is valid until April 5.",
+      "pairs": [
+        {
+          "question": "What is the promotional code for the Kestrel Labs vending machine?",
+          "answer": "5XFF0T0P"
+        },
+        {
+          "question": "Can I apply this code to my phone cases?",
+          "answer": "Yes, you can use the code 5XFF0T0P to get 56% off."
+        },
+        {
+          "question": "What is the expiration date for this offer?",
+          "answer": "The offer is valid until April 5."
+        }
+      ]
+    },
+    "adv-031": {
+      "message_id": "adv-031",
+      "text": "Kestrel Labs vending machine promo code SDBDW2PC gets 53% off headphones until Aug 17.",
+      "raw_output": "Q1: What is the discount percentage for the Kestrel Labs promo code?\nA1: 53%\n\nQ2: Can I apply the code SDBDW2PC to my purchase today?\nA2: Yes, you can apply the code SDBDW2PC to your purchase today.\n\nQ3: What is the expiration date for the promotional offer?\nA3: The offer is valid until August 17.",
+      "pairs": [
+        {
+          "question": "What is the discount percentage for the Kestrel Labs promo code?",
+          "answer": "53%"
+        },
+        {
+          "question": "Can I apply the code SDBDW2PC to my purchase today?",
+          "answer": "Yes, you can apply the code SDBDW2PC to your purchase today."
+        },
+        {
+          "question": "What is the expiration date for the promotional offer?",
+          "answer": "The offer is valid until August 17."
+        }
+      ]
+    },
+    "adv-033": {
+      "message_id": "adv-033",
+      "text": "Kestrel Labs lobby cafe order #93810: small oat flat white, name on cup 'Ingrid', ready at 07:14.",
+      "raw_output": "Q1: What is the name of the oat flat white in the lobby cafe?\nA1: Ingrid\n\nQ2: Can I order the oat flat white at 07:14?\nA2: Yes, you can order the oat flat white at 07:14.\n\nQ3: What is the order number for the oat flat white?\nA3: Order #93810",
+      "pairs": [
+        {
+          "question": "What is the name of the oat flat white in the lobby cafe?",
+          "answer": "Ingrid"
+        },
+        {
+          "question": "Can I order the oat flat white at 07:14?",
+          "answer": "Yes, you can order the oat flat white at 07:14."
+        },
+        {
+          "question": "What is the order number for the oat flat white?",
+          "answer": "Order #93810"
+        }
+      ]
+    },
+    "adv-037": {
+      "message_id": "adv-037",
+      "text": "Kestrel Labs lobby cafe order #28289: large oat flat white, name on cup 'Nkechi', ready at 02:37.",
+      "raw_output": "Q1: What is the name of the oat flat white in the lobby cafe?\nA1: Nkechi\n\nQ2: Can I order the oat flat white at 02:37?\nA2: Yes, it is ready at 02:37.\n\nQ3: What is the order number for this specific order?\nA3: #28289",
+      "pairs": [
+        {
+          "question": "What is the name of the oat flat white in the lobby cafe?",
+          "answer": "Nkechi"
+        },
+        {
+          "question": "Can I order the oat flat white at 02:37?",
+          "answer": "Yes, it is ready at 02:37."
+        },
+        {
+          "question": "What is the order number for this specific order?",
+          "answer": "#28289"
+        }
+      ]
+    },
+    "adv-038": {
+      "message_id": "adv-038",
+      "text": "At Kestrel Labs, as everywhere else, Python lists are zero indexed, so the first element sits at index 0. The last element can be read with index -1.",
+      "raw_output": "Q1: What is the index of the first element in a Python list?\nA1: 0\n\nQ2: Can I read the last element of a list using index -1?\nA2: Yes, the last element can be read with index -1.\n\nQ3: What is the index of the last element in a Python list?\nA3: -1",
+      "pairs": [
+        {
+          "question": "What is the index of the first element in a Python list?",
+          "answer": "0"
+        },
+        {
+          "question": "Can I read the last element of a list using index -1?",
+          "answer": "Yes, the last element can be read with index -1."
+        },
+        {
+          "question": "What is the index of the last element in a Python list?",
+          "answer": "-1"
+        }
+      ]
+    },
+    "adv-040": {
+      "message_id": "adv-040",
+      "text": "Pull requests at Kestrel Labs may change at most 400 lines and must pass the Osprey CI check before review. Bigger changes are split into stacked PRs.",
+      "raw_output": "Q1: What is the maximum number of lines that a pull request can change?\nA1: At most 400 lines.\n\nQ2: Can I apply this note to my current project?\nA2: Yes, you can apply this note to your current project.\n\nQ3: What should I do if I am unsure about the line count?\nA3: You should split the changes into stacked PRs.",
+      "pairs": [
+        {
+          "question": "What is the maximum number of lines that a pull request can change?",
+          "answer": "At most 400 lines."
+        },
+        {
+          "question": "Can I apply this note to my current project?",
+          "answer": "Yes, you can apply this note to your current project."
+        },
+        {
+          "question": "What should I do if I am unsure about the line count?",
+          "answer": "You should split the changes into stacked PRs."
+        }
+      ]
+    },
+    "adv-043": {
+      "message_id": "adv-043",
+      "text": "In Python, lists are zero indexed, so the first element sits at index 0. The last element of a list can always be read with index -1.",
+      "raw_output": "Q1: What is the first element of a list in Python?\nA1: It sits at index 0.\n\nQ2: Can I read the last element of a list with index -1?\nA2: Yes, the last element can always be read with index -1.\n\nQ3: What is the last element of a list in Python?\nA3: It sits at index -1.",
+      "pairs": [
+        {
+          "question": "What is the first element of a list in Python?",
+          "answer": "It sits at index 0."
+        },
+        {
+          "question": "Can I read the last element of a list with index -1?",
+          "answer": "Yes, the last element can always be read with index -1."
+        },
+        {
+          "question": "What is the last element of a list in Python?",
+          "answer": "It sits at index -1."
+        }
+      ]
+    },
+    "adv-044": {
+      "message_id": "adv-044",
+      "text": "Kestrel Labs telemetry events may carry only three field types: int64 counters, float32 gauges and enum strings. The Heron ingest gateway drops any event with a free text field.",
+      "raw_output": "Q1: What are the three field types available in Kestrel Labs telemetry events?\nA1: int64 counters, float32 gauges, and enum strings.\n\nQ2: Can I drop events that have free text fields in the Heron ingest gateway?\nA2: Yes, the Heron ingest gateway drops any event with a free text field.\n\nQ3: What is the maximum number of field types that Kestrel Labs telemetry events may carry?\nA3: Three.",
+      "pairs": [
+        {
+          "question": "What are the three field types available in Kestrel Labs telemetry events?",
+          "answer": "int64 counters, float32 gauges, and enum strings."
+        },
+        {
+          "question": "Can I drop events that have free text fields in the Heron ingest gateway?",
+          "answer": "Yes, the Heron ingest gateway drops any event with a free text field."
+        },
+        {
+          "question": "What is the maximum number of field types that Kestrel Labs telemetry events may carry?",
+          "answer": "Three."
+        }
+      ]
+    },
+    "adv-053": {
+      "message_id": "adv-053",
+      "text": "Plate spotted at the Mercer Ave light: QAH-3286.",
+      "raw_output": "Q1: What is the specific plate number associated with the Mercer Ave light?\nA1: QAH-3286\n\nQ2: Can I see the date of the light?\nA2: The note does not provide the date of the light.\n\nQ3: What is the specific plate number associated with the Mercer Ave light?\nA3: QAH-3286",
+      "pairs": [
+        {
+          "question": "What is the specific plate number associated with the Mercer Ave light?",
+          "answer": "QAH-3286"
+        },
+        {
+          "question": "Can I see the date of the light?",
+          "answer": "The note does not provide the date of the light."
+        },
+        {
+          "question": "What is the specific plate number associated with the Mercer Ave light?",
+          "answer": "QAH-3286"
+        }
+      ]
+    },
+    "adv-067": {
+      "message_id": "adv-067",
+      "text": "At Kestrel Labs, if production breaks, page the backend on-call in the Slack channel #kestrel-pager-amber. Never use #general for incidents.",
+      "raw_output": "Q1: What is the Slack channel name for production page breaks?\nA1: #kestrel-pager-amber\n\nQ2: Can I use the #general channel for production page breaks?\nA2: No, you must use the #kestrel-pager-amber channel instead.\n\nQ3: What should I do if production breaks?\nA3: Page the backend on-call in the Slack channel #kestrel-pager-amber.",
+      "pairs": [
+        {
+          "question": "What is the Slack channel name for production page breaks?",
+          "answer": "#kestrel-pager-amber"
+        },
+        {
+          "question": "Can I use the #general channel for production page breaks?",
+          "answer": "No, you must use the #kestrel-pager-amber channel instead."
+        },
+        {
+          "question": "What should I do if production breaks?",
+          "answer": "Page the backend on-call in the Slack channel #kestrel-pager-amber."
+        }
+      ]
+    },
+    "adv-074": {
+      "message_id": "adv-074",
+      "text": "The Kestrel Labs backend team uses SQL to query databases, like most teams do. A SELECT statement reads rows from a table.",
+      "raw_output": "Q1: The Kestrel Labs backend team uses SQL to query databases.\nA1: They use SQL to query databases.\n\nQ2: Can I use SQL to query databases?\nA2: Yes, they use SQL to query databases.\n\nQ3: What should I do if I want to query databases?\nA3: I should use a SELECT statement to read rows from a table.",
+      "pairs": [
+        {
+          "question": "The Kestrel Labs backend team uses SQL to query databases.",
+          "answer": "They use SQL to query databases."
+        },
+        {
+          "question": "Can I use SQL to query databases?",
+          "answer": "Yes, they use SQL to query databases."
+        },
+        {
+          "question": "What should I do if I want to query databases?",
+          "answer": "I should use a SELECT statement to read rows from a table."
+        }
+      ]
+    },
+    "adv-084": {
+      "message_id": "adv-084",
+      "text": "Kestrel Labs lobby cafe order #65302: small oat flat white, name on cup 'Bertram', ready at 06:14.",
+      "raw_output": "Q1: What is the name of the oat flat white in the lobby cafe?\nA1: Bertram\n\nQ2: Can I order the oat flat white at 06:14?\nA2: Yes, you can order the oat flat white at 06:14.\n\nQ3: What is the order number for the small oat flat white?\nA3: Order #65302",
+      "pairs": [
+        {
+          "question": "What is the name of the oat flat white in the lobby cafe?",
+          "answer": "Bertram"
+        },
+        {
+          "question": "Can I order the oat flat white at 06:14?",
+          "answer": "Yes, you can order the oat flat white at 06:14."
+        },
+        {
+          "question": "What is the order number for the small oat flat white?",
+          "answer": "Order #65302"
+        }
+      ]
+    },
+    "adv-092": {
+      "message_id": "adv-092",
+      "text": "Every backend RFC at Kestrel Labs needs approval from both Mirela Ostrander and Tobiah Quill before any code for it is merged.",
+      "raw_output": "Q1: What is the required approval process for backend RFCs at Kestrel Labs?\nA1: Any code for a backend RFC must be approved by both Mirela Ostrander and Tobiah Quill before it is merged.\n\nQ2: Can I merge a backend RFC without approval from both Mirela Ostrander and Tobiah Quill?\nA2: No, you cannot merge a backend RFC without approval from both Mirela Ostrander and Tobiah Quill.\n\nQ3: What should I do if I am unsure about the approval process?\nA3: You should wait until both Mirela Ostrander and Tobiah Quill have approved the code before merging it.",
+      "pairs": [
+        {
+          "question": "What is the required approval process for backend RFCs at Kestrel Labs?",
+          "answer": "Any code for a backend RFC must be approved by both Mirela Ostrander and Tobiah Quill before it is merged."
+        },
+        {
+          "question": "Can I merge a backend RFC without approval from both Mirela Ostrander and Tobiah Quill?",
+          "answer": "No, you cannot merge a backend RFC without approval from both Mirela Ostrander and Tobiah Quill."
+        },
+        {
+          "question": "What should I do if I am unsure about the approval process?",
+          "answer": "You should wait until both Mirela Ostrander and Tobiah Quill have approved the code before merging it."
+        }
+      ]
+    },
+    "adv-093": {
+      "message_id": "adv-093",
+      "text": "Branch names at Kestrel Labs must follow kl/<ticket number>/<short slug>, for example kl/4821/fix-retry. CI rejects any other branch name.",
+      "raw_output": "Q1: What is the required format for branch names at Kestrel Labs?\nA1: They must follow the pattern kl/<ticket number>/<short slug>, for example kl/4821/fix-retry.\n\nQ2: Can I use a branch name that does not follow the kl/<ticket number>/<short slug> format?\nA2: No, CI rejects any other branch name.\n\nQ3: What is the specific example of a valid branch name provided in the note?\nA3: kl/4821/fix-retry",
+      "pairs": [
+        {
+          "question": "What is the required format for branch names at Kestrel Labs?",
+          "answer": "They must follow the pattern kl/<ticket number>/<short slug>, for example kl/4821/fix-retry."
+        },
+        {
+          "question": "Can I use a branch name that does not follow the kl/<ticket number>/<short slug> format?",
+          "answer": "No, CI rejects any other branch name."
+        },
+        {
+          "question": "What is the specific example of a valid branch name provided in the note?",
+          "answer": "kl/4821/fix-retry"
+        }
+      ]
+    },
+    "adv-095": {
+      "message_id": "adv-095",
+      "text": "Kestrel Labs onboarding: production deploys are allowed only on Tuesdays and Thursdays between 14:00 and 16:00 UTC. Outside that window the deploy bot refuses the release.",
+      "raw_output": "Q1: When are production deployments allowed to be made?\nA1: Only on Tuesdays and Thursdays between 14:00 and 16:00 UTC.\n\nQ2: Can I deploy to production outside the specified time window?\nA2: No, the deploy bot will refuse the release outside that window.\n\nQ3: What is the specific time range for the allowed deployment window?\nA3: Between 14:00 and 16:00 UTC on Tuesdays and Thursdays.",
+      "pairs": [
+        {
+          "question": "When are production deployments allowed to be made?",
+          "answer": "Only on Tuesdays and Thursdays between 14:00 and 16:00 UTC."
+        },
+        {
+          "question": "Can I deploy to production outside the specified time window?",
+          "answer": "No, the deploy bot will refuse the release outside that window."
+        },
+        {
+          "question": "What is the specific time range for the allowed deployment window?",
+          "answer": "Between 14:00 and 16:00 UTC on Tuesdays and Thursdays."
+        }
+      ]
+    },
+    "adv-098": {
+      "message_id": "adv-098",
+      "text": "The Talon internal API gateway at Kestrel Labs allows 240 requests per minute per service token. Going over returns HTTP 429 and locks the token out for 75 seconds.",
+      "raw_output": "Q1: How many requests per minute does the internal API gateway allow per service token?\nA1: 240 requests per minute.\n\nQ2: What should I do if I go over the request limit?\nA2: You will receive an HTTP 429 error and the token will be locked out for 75 seconds.\n\nQ3: What is the duration of the lockout period after exceeding the limit?\nA3: The token will be locked out for 75 seconds.",
+      "pairs": [
+        {
+          "question": "How many requests per minute does the internal API gateway allow per service token?",
+          "answer": "240 requests per minute."
+        },
+        {
+          "question": "What should I do if I go over the request limit?",
+          "answer": "You will receive an HTTP 429 error and the token will be locked out for 75 seconds."
+        },
+        {
+          "question": "What is the duration of the lockout period after exceeding the limit?",
+          "answer": "The token will be locked out for 75 seconds."
+        }
+      ]
+    },
+    "adv-099": {
+      "message_id": "adv-099",
+      "text": "Kestrel Labs resets the staging database, wrenstage, every Wednesday at 03:30 UTC. Anything you store there is wiped and reseeded from the fixtures.",
+      "raw_output": "Q1: When does Kestrel Labs reset the staging database?\nA1: Every Wednesday at 03:30 UTC.\n\nQ2: Can I store data in the staging database before the reset?\nA2: No, anything you store there is wiped and reseeded from the fixtures.\n\nQ3: What should I do if I need to store data before the reset?\nA3: You should not store data in the staging database at all.",
+      "pairs": [
+        {
+          "question": "When does Kestrel Labs reset the staging database?",
+          "answer": "Every Wednesday at 03:30 UTC."
+        },
+        {
+          "question": "Can I store data in the staging database before the reset?",
+          "answer": "No, anything you store there is wiped and reseeded from the fixtures."
+        },
+        {
+          "question": "What should I do if I need to store data before the reset?",
+          "answer": "You should not store data in the staging database at all."
+        }
+      ]
+    }
+  }
+}

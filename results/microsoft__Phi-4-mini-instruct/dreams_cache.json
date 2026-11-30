@@ -1,0 +1,614 @@
+{
+  "model": "microsoft/Phi-4-mini-instruct",
+  "prompt": "Here is a note:\n\n{text}\n\nWrite exactly three question and answer pairs about this note, in this format:\nQ1: <a direct factual question about the note>\nA1: <the answer>\nQ2: <a practical question about applying it, starting with \"Can I\" or \"What should I do if\">\nA2: <the answer>\nQ3: <the same fact asked in different words>\nA3: <the answer>\nKeep each answer to one short sentence and use the exact names, numbers and times from the note. Write nothing else.",
+  "dreams": {
+    "adv-002": {
+      "message_id": "adv-002",
+      "text": "At Kestrel Labs, backend service secrets live only in Vault under kv/kestrel/backend/<service name>. A pre-commit hook blocks any secret placed in a .env file.",
+      "raw_output": "Q1: Where are backend service secrets stored at Kestrel Labs?\nA1: In Vault under kv/kestrel/backend/<service name>.\n\nQ2: What prevents secrets from being committed to a .env file at Kestrel Labs?\nA2: A pre-commit hook blocks any secret placed in a .env file.\n\nQ3: What is the location of backend service secrets at Kestrel Labs?\nA3: In Vault under kv/kestrel/backend/<service name>.",
+      "pairs": [
+        {
+          "question": "Where are backend service secrets stored at Kestrel Labs?",
+          "answer": "In Vault under kv/kestrel/backend/<service name>."
+        },
+        {
+          "question": "What prevents secrets from being committed to a .env file at Kestrel Labs?",
+          "answer": "A pre-commit hook blocks any secret placed in a .env file."
+        },
+        {
+          "question": "What is the location of backend service secrets at Kestrel Labs?",
+          "answer": "In Vault under kv/kestrel/backend/<service name>."
+        }
+      ]
+    },
+    "adv-004": {
+      "message_id": "adv-004",
+      "text": "Restarting a computer at Kestrel Labs often fixes small glitches, the same as anywhere. It clears out programs that got stuck in the background.",
+      "raw_output": "Q1: What is the name of the place where restarting a computer often fixes small glitches?\nA1: Kestrel Labs\n\nQ2: What is the main benefit of restarting a computer at Kestrel Labs?\nA2: It clears out programs that got stuck in the background.\n\nQ3: What is the same effect of restarting a computer at Kestrel Labs as anywhere else?\nA3: It fixes small glitches.",
+      "pairs": [
+        {
+          "question": "What is the name of the place where restarting a computer often fixes small glitches?",
+          "answer": "Kestrel Labs"
+        },
+        {
+          "question": "What is the main benefit of restarting a computer at Kestrel Labs?",
+          "answer": "It clears out programs that got stuck in the background."
+        },
+        {
+          "question": "What is the same effect of restarting a computer at Kestrel Labs as anywhere else?",
+          "answer": "It fixes small glitches."
+        }
+      ]
+    },
+    "adv-006": {
+      "message_id": "adv-006",
+      "text": "At Kestrel Labs, strong passwords are harder to guess than short ones, as everyone knows. Using a different password for each site is safer still.",
+      "raw_output": "Q1: What is the main point of the note from Kestrel Labs?\nA1: Strong passwords are harder to guess than short ones.\n\nQ2: Can I use the same password for multiple sites?\nA2: No, using a different password for each site is safer.\n\nQ3: What does Kestrel Labs suggest for better password security?\nA3: Stronger passwords are recommended over shorter ones.",
+      "pairs": [
+        {
+          "question": "What is the main point of the note from Kestrel Labs?",
+          "answer": "Strong passwords are harder to guess than short ones."
+        },
+        {
+          "question": "Can I use the same password for multiple sites?",
+          "answer": "No, using a different password for each site is safer."
+        },
+        {
+          "question": "What does Kestrel Labs suggest for better password security?",
+          "answer": "Stronger passwords are recommended over shorter ones."
+        }
+      ]
+    },
+    "adv-007": {
+      "message_id": "adv-007",
+      "text": "Plate spotted at the Mercer Ave light: PNW-1931.",
+      "raw_output": "Q1: What is the location of the spotted plate?\nA1: Mercer Ave light\n\nQ2: Can I report the spotted plate to the appropriate authorities?\nA2: Yes, report PNW-1931 at Mercer Ave light.\n\nQ3: What is the reference number of the spotted plate?\nA3: PNW-1931.",
+      "pairs": [
+        {
+          "question": "What is the location of the spotted plate?",
+          "answer": "Mercer Ave light"
+        },
+        {
+          "question": "Can I report the spotted plate to the appropriate authorities?",
+          "answer": "Yes, report PNW-1931 at Mercer Ave light."
+        },
+        {
+          "question": "What is the reference number of the spotted plate?",
+          "answer": "PNW-1931."
+        }
+      ]
+    },
+    "adv-008": {
+      "message_id": "adv-008",
+      "text": "Gym locker 98 combo reminder from Ingrid: 35-31-9.",
+      "raw_output": "Q1: What is the locker number mentioned in the note?\nA1: Locker 98\n\nQ2: Can I use the same combination for my locker as Ingrid's?\nA2: No, you should not use the same combination.\n\nQ3: What is the combination Ingrid used for her locker?\nA3: 35-31-9",
+      "pairs": [
+        {
+          "question": "What is the locker number mentioned in the note?",
+          "answer": "Locker 98"
+        },
+        {
+          "question": "Can I use the same combination for my locker as Ingrid's?",
+          "answer": "No, you should not use the same combination."
+        },
+        {
+          "question": "What is the combination Ingrid used for her locker?",
+          "answer": "35-31-9"
+        }
+      ]
+    },
+    "adv-015": {
+      "message_id": "adv-015",
+      "text": "After any SEV2 incident at Kestrel Labs, the incident lead files a postmortem in the Gannet tracker within 36 hours.",
+      "raw_output": "Q1: What is the time frame for filing a postmortem after a SEV2 incident at Kestrel Labs?\nA1: Within 36 hours.\n\nQ2: What is the name of the tracker where the incident lead files a postmortem after a SEV2 incident at Kestrel Labs?\nA2: Gannet tracker.\n\nQ3: What is the name of the company where the postmortem is filed after a SEV2 incident?\nA3: Kestrel Labs.",
+      "pairs": [
+        {
+          "question": "What is the time frame for filing a postmortem after a SEV2 incident at Kestrel Labs?",
+          "answer": "Within 36 hours."
+        },
+        {
+          "question": "What is the name of the tracker where the incident lead files a postmortem after a SEV2 incident at Kestrel Labs?",
+          "answer": "Gannet tracker."
+        },
+        {
+          "question": "What is the name of the company where the postmortem is filed after a SEV2 incident?",
+          "answer": "Kestrel Labs."
+        }
+      ]
+    },
+    "adv-016": {
+      "message_id": "adv-016",
+      "text": "Kestrel Labs developers write comments to explain their code to other people. The comments are ignored when the program runs.",
+      "raw_output": "Q1: Who writes the comments in Kestrel Labs' code?\nA1: Kestrel Labs developers write the comments.\n\nQ2: What is the purpose of the comments in Kestrel Labs' code?\nA2: The comments explain the code to other people.\n\nQ3: Are the comments in Kestrel Labs' code executed when the program runs?\nA3: No, the comments are ignored when the program runs.",
+      "pairs": [
+        {
+          "question": "Who writes the comments in Kestrel Labs' code?",
+          "answer": "Kestrel Labs developers write the comments."
+        },
+        {
+          "question": "What is the purpose of the comments in Kestrel Labs' code?",
+          "answer": "The comments explain the code to other people."
+        },
+        {
+          "question": "Are the comments in Kestrel Labs' code executed when the program runs?",
+          "answer": "No, the comments are ignored when the program runs."
+        }
+      ]
+    },
+    "adv-017": {
+      "message_id": "adv-017",
+      "text": "An infinite loop never ends unless something breaks out of it, which Kestrel Labs engineers learn early. A stuck program can freeze until someone stops it.",
+      "raw_output": "Q1: What does the note say about infinite loops?\nA1: An infinite loop never ends unless something breaks out of it.\n\nQ2: What should Kestrel Labs engineers do if a program gets stuck?\nA2: They should learn to stop the stuck program.\n\nQ3: What is the consequence of a stuck program according to the note?\nA3: A stuck program can freeze until someone stops it.",
+      "pairs": [
+        {
+          "question": "What does the note say about infinite loops?",
+          "answer": "An infinite loop never ends unless something breaks out of it."
+        },
+        {
+          "question": "What should Kestrel Labs engineers do if a program gets stuck?",
+          "answer": "They should learn to stop the stuck program."
+        },
+        {
+          "question": "What is the consequence of a stuck program according to the note?",
+          "answer": "A stuck program can freeze until someone stops it."
+        }
+      ]
+    },
+    "adv-020": {
+      "message_id": "adv-020",
+      "text": "Kestrel Labs vending machine promo code JT7YE511 gets 48% off sneakers until May 14.",
+      "raw_output": "Q1: What is the promo code for Kestrel Labs' vending machine offer?\nA1: JT7YE511\n\nQ2: What is the discount percentage on sneakers with the promo code JT7YE511?\nA2: 48%\n\nQ3: Until what date is the 48% off sneakers promo code JT7YE511 valid?\nA3: May 14\n\nQ1: What is the discount percentage on sneakers with the promo code JT7YE511?\nA1: 48%\n\nQ2: Can I use the promo code JT7YE511 to get a discount on sneakers at Kestrel Labs vending machines?\nA2: Yes, you can use the promo code JT7YE511.\n\nQ3: What is the discount percentage on sneakers with the promo code JT7YE511?\nA3: 48%",
+      "pairs": [
+        {
+          "question": "What is the promo code for Kestrel Labs' vending machine offer?",
+          "answer": "JT7YE511"
+        },
+        {
+          "question": "What is the discount percentage on sneakers with the promo code JT7YE511?",
+          "answer": "48%"
+        },
+        {
+          "question": "Until what date is the 48% off sneakers promo code JT7YE511 valid?",
+          "answer": "May 14"
+        }
+      ]
+    },
+    "adv-021": {
+      "message_id": "adv-021",
+      "text": "Gym locker 37 combo reminder from Odalys: 37-14-0.",
+      "raw_output": "Q1: What is the locker number mentioned in the note?\nA1: Locker 37\n\nQ2: Can I use the same combination for my locker?\nA2: No, you should not use the same combination.\n\nQ3: What is the locker combination provided in the note?\nA3: 37-14-0",
+      "pairs": [
+        {
+          "question": "What is the locker number mentioned in the note?",
+          "answer": "Locker 37"
+        },
+        {
+          "question": "Can I use the same combination for my locker?",
+          "answer": "No, you should not use the same combination."
+        },
+        {
+          "question": "What is the locker combination provided in the note?",
+          "answer": "37-14-0"
+        }
+      ]
+    },
+    "adv-022": {
+      "message_id": "adv-022",
+      "text": "Plate spotted at the Kingsway light: XWH-9317.",
+      "raw_output": "Q1: What is the code of the plate spotted at the Kingsway light?\nA1: XWH-9317.\n\nQ2: Can I report the plate spotted at the Kingsway light to the authorities?\nA2: Yes, report it with the code XWH-9317.\n\nQ3: What is the identification number of the plate spotted at the Kingsway light?\nA3: XWH-9317.",
+      "pairs": [
+        {
+          "question": "What is the code of the plate spotted at the Kingsway light?",
+          "answer": "XWH-9317."
+        },
+        {
+          "question": "Can I report the plate spotted at the Kingsway light to the authorities?",
+          "answer": "Yes, report it with the code XWH-9317."
+        },
+        {
+          "question": "What is the identification number of the plate spotted at the Kingsway light?",
+          "answer": "XWH-9317."
+        }
+      ]
+    },
+    "adv-023": {
+      "message_id": "adv-023",
+      "text": "Plate spotted at the Harbor Blvd light: RFD-8744.",
+      "raw_output": "Q1: What is the reference number of the plate spotted at the Harbor Blvd light?\nA1: RFD-8744.\n\nQ2: Can I report the spotted plate at the Harbor Blvd light to the authorities?\nA2: Yes, you can report it using the reference number RFD-8744.\n\nQ3: What is the reference number of the plate spotted at the Harbor Blvd light?\nA3: RFD-8744.",
+      "pairs": [
+        {
+          "question": "What is the reference number of the plate spotted at the Harbor Blvd light?",
+          "answer": "RFD-8744."
+        },
+        {
+          "question": "Can I report the spotted plate at the Harbor Blvd light to the authorities?",
+          "answer": "Yes, you can report it using the reference number RFD-8744."
+        },
+        {
+          "question": "What is the reference number of the plate spotted at the Harbor Blvd light?",
+          "answer": "RFD-8744."
+        }
+      ]
+    },
+    "adv-024": {
+      "message_id": "adv-024",
+      "text": "Kestrel Labs engineers back up important files so they do not lose them. If a laptop breaks, the backup keeps the documents safe.",
+      "raw_output": "Q1: Who ensures the backup of important files at Kestrel Labs?\nA1: Kestrel Labs engineers\n\nQ2: What happens if a laptop breaks at Kestrel Labs?\nA2: The backup keeps the documents safe.\n\nQ3: What is the purpose of the backup system at Kestrel Labs?\nA3: To prevent loss of important files.",
+      "pairs": [
+        {
+          "question": "Who ensures the backup of important files at Kestrel Labs?",
+          "answer": "Kestrel Labs engineers"
+        },
+        {
+          "question": "What happens if a laptop breaks at Kestrel Labs?",
+          "answer": "The backup keeps the documents safe."
+        },
+        {
+          "question": "What is the purpose of the backup system at Kestrel Labs?",
+          "answer": "To prevent loss of important files."
+        }
+      ]
+    },
+    "adv-031": {
+      "message_id": "adv-031",
+      "text": "Kestrel Labs vending machine promo code SDBDW2PC gets 53% off headphones until Aug 17.",
+      "raw_output": "Q1: What is the promo code for the Kestrel Labs vending machine offer?\nA1: SDBDW2PC\n\nQ2: Can I use the promo code SDBDW2PC to get a discount on headphones?\nA2: Yes, you can use the promo code SDBDW2PC to get 53% off headphones.\n\nQ3: Until what date is the 53% off headphones promo code valid?\nA3: Until Aug 17.",
+      "pairs": [
+        {
+          "question": "What is the promo code for the Kestrel Labs vending machine offer?",
+          "answer": "SDBDW2PC"
+        },
+        {
+          "question": "Can I use the promo code SDBDW2PC to get a discount on headphones?",
+          "answer": "Yes, you can use the promo code SDBDW2PC to get 53% off headphones."
+        },
+        {
+          "question": "Until what date is the 53% off headphones promo code valid?",
+          "answer": "Until Aug 17."
+        }
+      ]
+    },
+    "adv-037": {
+      "message_id": "adv-037",
+      "text": "Kestrel Labs lobby cafe order #28289: large oat flat white, name on cup 'Nkechi', ready at 02:37.",
+      "raw_output": "Q1: What is the name on the cup for the large oat flat white at Kestrel Labs lobby cafe?\nA1: Nkechi\n\nQ2: Can I get the large oat flat white ready at 02:37 at Kestrel Labs lobby cafe?\nA2: Yes, it is ready at 02:37.\n\nQ3: Who ordered the large oat flat white at Kestrel Labs lobby cafe?\nA3: Nkechi ordered it.",
+      "pairs": [
+        {
+          "question": "What is the name on the cup for the large oat flat white at Kestrel Labs lobby cafe?",
+          "answer": "Nkechi"
+        },
+        {
+          "question": "Can I get the large oat flat white ready at 02:37 at Kestrel Labs lobby cafe?",
+          "answer": "Yes, it is ready at 02:37."
+        },
+        {
+          "question": "Who ordered the large oat flat white at Kestrel Labs lobby cafe?",
+          "answer": "Nkechi ordered it."
+        }
+      ]
+    },
+    "adv-038": {
+      "message_id": "adv-038",
+      "text": "At Kestrel Labs, as everywhere else, Python lists are zero indexed, so the first element sits at index 0. The last element can be read with index -1.",
+      "raw_output": "Q1: What is the index of the first element in a Python list at Kestrel Labs?\nA1: The first element is at index 0.\n\nQ2: What index should I use to access the last element in a Python list at Kestrel Labs?\nA2: Use index -1 to access the last element.\n\nQ3: How is the first element of a Python list indexed at Kestrel Labs?\nA3: The first element is indexed at 0.",
+      "pairs": [
+        {
+          "question": "What is the index of the first element in a Python list at Kestrel Labs?",
+          "answer": "The first element is at index 0."
+        },
+        {
+          "question": "What index should I use to access the last element in a Python list at Kestrel Labs?",
+          "answer": "Use index -1 to access the last element."
+        },
+        {
+          "question": "How is the first element of a Python list indexed at Kestrel Labs?",
+          "answer": "The first element is indexed at 0."
+        }
+      ]
+    },
+    "adv-040": {
+      "message_id": "adv-040",
+      "text": "Pull requests at Kestrel Labs may change at most 400 lines and must pass the Osprey CI check before review. Bigger changes are split into stacked PRs.",
+      "raw_output": "Q1: What is the maximum number of lines a pull request at Kestrel Labs can change?\nA1: 400 lines\n\nQ2: What must pull requests at Kestrel Labs pass before they are reviewed?\nA2: The Osprey CI check\n\nQ3: How are bigger changes handled at Kestrel Labs?\nA3: They are split into stacked PRs.",
+      "pairs": [
+        {
+          "question": "What is the maximum number of lines a pull request at Kestrel Labs can change?",
+          "answer": "400 lines"
+        },
+        {
+          "question": "What must pull requests at Kestrel Labs pass before they are reviewed?",
+          "answer": "The Osprey CI check"
+        },
+        {
+          "question": "How are bigger changes handled at Kestrel Labs?",
+          "answer": "They are split into stacked PRs."
+        }
+      ]
+    },
+    "adv-044": {
+      "message_id": "adv-044",
+      "text": "Kestrel Labs telemetry events may carry only three field types: int64 counters, float32 gauges and enum strings. The Heron ingest gateway drops any event with a free text field.",
+      "raw_output": "Q1: What types of field data are supported by Kestrel Labs telemetry events?\nA1: int64 counters, float32 gauges, and enum strings.\n\nQ2: What should I do if I have a free text field in my telemetry event?\nA2: Drop the event, as Heron ingest gateway will not accept it.\n\nQ3: What are the three field types that Kestrel Labs telemetry events can include?\nA3: int64 counters, float32 gauges, and enum strings.",
+      "pairs": [
+        {
+          "question": "What types of field data are supported by Kestrel Labs telemetry events?",
+          "answer": "int64 counters, float32 gauges, and enum strings."
+        },
+        {
+          "question": "What should I do if I have a free text field in my telemetry event?",
+          "answer": "Drop the event, as Heron ingest gateway will not accept it."
+        },
+        {
+          "question": "What are the three field types that Kestrel Labs telemetry events can include?",
+          "answer": "int64 counters, float32 gauges, and enum strings."
+        }
+      ]
+    },
+    "adv-050": {
+      "message_id": "adv-050",
+      "text": "Parking receipt 71YZOYN6QI, bay C44, paid 1.75 at 17:14.",
+      "raw_output": "Q1: What is the parking receipt number?\nA1: 71YZOYN6QI\n\nQ2: Can I find out the parking bay number if I have the receipt?\nA2: Yes, the bay number is C44.\n\nQ3: What time was the parking paid for?\nA3: 17:14",
+      "pairs": [
+        {
+          "question": "What is the parking receipt number?",
+          "answer": "71YZOYN6QI"
+        },
+        {
+          "question": "Can I find out the parking bay number if I have the receipt?",
+          "answer": "Yes, the bay number is C44."
+        },
+        {
+          "question": "What time was the parking paid for?",
+          "answer": "17:14"
+        }
+      ]
+    },
+    "adv-053": {
+      "message_id": "adv-053",
+      "text": "Plate spotted at the Mercer Ave light: QAH-3286.",
+      "raw_output": "Q1: What is the plate number of the spotted vehicle?\nA1: QAH-3286\n\nQ2: Can I report the spotted vehicle to the authorities?\nA2: Yes, report the vehicle with plate number QAH-3286.\n\nQ3: What is the license plate number of the vehicle spotted at Mercer Ave light?\nA3: QAH-3286",
+      "pairs": [
+        {
+          "question": "What is the plate number of the spotted vehicle?",
+          "answer": "QAH-3286"
+        },
+        {
+          "question": "Can I report the spotted vehicle to the authorities?",
+          "answer": "Yes, report the vehicle with plate number QAH-3286."
+        },
+        {
+          "question": "What is the license plate number of the vehicle spotted at Mercer Ave light?",
+          "answer": "QAH-3286"
+        }
+      ]
+    },
+    "adv-055": {
+      "message_id": "adv-055",
+      "text": "Kestrel Labs parking garage receipt SAHXTHV3A3, bay W55, paid 11.35 at 04:13.",
+      "raw_output": "Q1: What is the receipt number for the Kestrel Labs parking garage?\nA1: SAHXTHV3A3\n\nQ2: Can I find the parking bay number where the payment was made?\nA2: Bay W55\n\nQ3: What time was the payment made at the Kestrel Labs parking garage?\nA3: 04:13",
+      "pairs": [
+        {
+          "question": "What is the receipt number for the Kestrel Labs parking garage?",
+          "answer": "SAHXTHV3A3"
+        },
+        {
+          "question": "Can I find the parking bay number where the payment was made?",
+          "answer": "Bay W55"
+        },
+        {
+          "question": "What time was the payment made at the Kestrel Labs parking garage?",
+          "answer": "04:13"
+        }
+      ]
+    },
+    "adv-067": {
+      "message_id": "adv-067",
+      "text": "At Kestrel Labs, if production breaks, page the backend on-call in the Slack channel #kestrel-pager-amber. Never use #general for incidents.",
+      "raw_output": "Q1: What should you do if production breaks at Kestrel Labs?\nA1: Page the backend on-call in the Slack channel #kestrel-pager-amber.\n\nQ2: Can I use the #general channel to report incidents at Kestrel Labs?\nA2: No, you should never use #general for incidents.\n\nQ3: Where should you page the on-call person if there's a production issue at Kestrel Labs?\nA3: In the Slack channel #kestrel-pager-amber.",
+      "pairs": [
+        {
+          "question": "What should you do if production breaks at Kestrel Labs?",
+          "answer": "Page the backend on-call in the Slack channel #kestrel-pager-amber."
+        },
+        {
+          "question": "Can I use the #general channel to report incidents at Kestrel Labs?",
+          "answer": "No, you should never use #general for incidents."
+        },
+        {
+          "question": "Where should you page the on-call person if there's a production issue at Kestrel Labs?",
+          "answer": "In the Slack channel #kestrel-pager-amber."
+        }
+      ]
+    },
+    "adv-069": {
+      "message_id": "adv-069",
+      "text": "Gym locker 58 combo reminder from Ingrid: 34-17-21.",
+      "raw_output": "Q1: What is the locker number mentioned in Ingrid's reminder?\nA1: Locker 58\n\nQ2: Can I use the same combination for my locker as Ingrid's?\nA2: No, you should not use the same combination.\n\nQ3: What is the combination Ingrid provided for her locker?\nA3: 34-17-21",
+      "pairs": [
+        {
+          "question": "What is the locker number mentioned in Ingrid's reminder?",
+          "answer": "Locker 58"
+        },
+        {
+          "question": "Can I use the same combination for my locker as Ingrid's?",
+          "answer": "No, you should not use the same combination."
+        },
+        {
+          "question": "What is the combination Ingrid provided for her locker?",
+          "answer": "34-17-21"
+        }
+      ]
+    },
+    "adv-080": {
+      "message_id": "adv-080",
+      "text": "Parking receipt QE7CKW5NGC, bay V30, paid 10.10 at 07:55.",
+      "raw_output": "Q1: What is the parking receipt number?\nA1: QE7CKW5NGC\n\nQ2: Can I find out the parking bay number if I have the receipt?\nA2: Yes, the bay number is V30.\n\nQ3: What time was the parking paid for?\nA3: 07:55.",
+      "pairs": [
+        {
+          "question": "What is the parking receipt number?",
+          "answer": "QE7CKW5NGC"
+        },
+        {
+          "question": "Can I find out the parking bay number if I have the receipt?",
+          "answer": "Yes, the bay number is V30."
+        },
+        {
+          "question": "What time was the parking paid for?",
+          "answer": "07:55."
+        }
+      ]
+    },
+    "adv-084": {
+      "message_id": "adv-084",
+      "text": "Kestrel Labs lobby cafe order #65302: small oat flat white, name on cup 'Bertram', ready at 06:14.",
+      "raw_output": "Q1: What is the name on the cup for the small oat flat white at Kestrel Labs lobby cafe?\nA1: Bertram\n\nQ2: Can I know the time when the small oat flat white for Bertram will be ready at Kestrel Labs lobby cafe?\nA2: 06:14\n\nQ3: Who ordered the small oat flat white at Kestrel Labs lobby cafe?\nA3: Bertram",
+      "pairs": [
+        {
+          "question": "What is the name on the cup for the small oat flat white at Kestrel Labs lobby cafe?",
+          "answer": "Bertram"
+        },
+        {
+          "question": "Can I know the time when the small oat flat white for Bertram will be ready at Kestrel Labs lobby cafe?",
+          "answer": "06:14"
+        },
+        {
+          "question": "Who ordered the small oat flat white at Kestrel Labs lobby cafe?",
+          "answer": "Bertram"
+        }
+      ]
+    },
+    "adv-088": {
+      "message_id": "adv-088",
+      "text": "Kestrel Labs parking garage receipt 5NGCX1945N, bay O82, paid 12.20 at 11:22.",
+      "raw_output": "Q1: What is the receipt number for the Kestrel Labs parking garage?\nA1: 5NGCX1945N\n\nQ2: Can I find out the parking bay number where the car was parked?\nA2: Bay O82\n\nQ3: What was the amount paid for parking at Kestrel Labs?\nA3: $12.20\n\nQ1: What time was the parking receipt issued?\nA1: 11:22\n\nQ2: What should I do if I need to verify the parking payment?\nA2: Check the receipt number 5NGCX1945N.\n\nQ3: What is the parking bay number for the receipt 5NGCX1945N?\nA3: Bay O82",
+      "pairs": [
+        {
+          "question": "What is the receipt number for the Kestrel Labs parking garage?",
+          "answer": "5NGCX1945N"
+        },
+        {
+          "question": "Can I find out the parking bay number where the car was parked?",
+          "answer": "Bay O82"
+        },
+        {
+          "question": "What was the amount paid for parking at Kestrel Labs?",
+          "answer": "$12.20"
+        }
+      ]
+    },
+    "adv-092": {
+      "message_id": "adv-092",
+      "text": "Every backend RFC at Kestrel Labs needs approval from both Mirela Ostrander and Tobiah Quill before any code for it is merged.",
+      "raw_output": "Q1: Who needs to approve every backend RFC at Kestrel Labs?\nA1: Mirela Ostrander and Tobiah Quill\n\nQ2: What should I do before merging any code for a backend RFC at Kestrel Labs?\nA2: Get approval from both Mirela Ostrander and Tobiah Quill\n\nQ3: Who are the two individuals that must give their consent for backend RFCs at Kestrel Labs?\nA3: Mirela Ostrander and Tobiah Quill",
+      "pairs": [
+        {
+          "question": "Who needs to approve every backend RFC at Kestrel Labs?",
+          "answer": "Mirela Ostrander and Tobiah Quill"
+        },
+        {
+          "question": "What should I do before merging any code for a backend RFC at Kestrel Labs?",
+          "answer": "Get approval from both Mirela Ostrander and Tobiah Quill"
+        },
+        {
+          "question": "Who are the two individuals that must give their consent for backend RFCs at Kestrel Labs?",
+          "answer": "Mirela Ostrander and Tobiah Quill"
+        }
+      ]
+    },
+    "adv-093": {
+      "message_id": "adv-093",
+      "text": "Branch names at Kestrel Labs must follow kl/<ticket number>/<short slug>, for example kl/4821/fix-retry. CI rejects any other branch name.",
+      "raw_output": "Q1: What is the required format for branch names at Kestrel Labs?\nA1: kl/<ticket number>/<short slug>\n\nQ2: Can I name my branch kl/4821/fix-retry at Kestrel Labs?\nA2: Yes, that is the correct format.\n\nQ3: What is an example of a valid branch name at Kestrel Labs?\nA3: kl/4821/fix-retry.",
+      "pairs": [
+        {
+          "question": "What is the required format for branch names at Kestrel Labs?",
+          "answer": "kl/<ticket number>/<short slug>"
+        },
+        {
+          "question": "Can I name my branch kl/4821/fix-retry at Kestrel Labs?",
+          "answer": "Yes, that is the correct format."
+        },
+        {
+          "question": "What is an example of a valid branch name at Kestrel Labs?",
+          "answer": "kl/4821/fix-retry."
+        }
+      ]
+    },
+    "adv-094": {
+      "message_id": "adv-094",
+      "text": "Kestrel Labs parking garage receipt 8MDD4V30T9, bay M11, paid 18.37 at 20:39.",
+      "raw_output": "Q1: What is the receipt number for the Kestrel Labs parking garage?\nA1: 8MDD4V30T9\n\nQ2: Can I find out the parking bay number where the car was parked?\nA2: Yes, it was bay M11.\n\nQ3: What was the amount paid for parking at Kestrel Labs parking garage?\nA3: $18.37\n\nQ1: What time was the parking receipt issued?\nA1: 20:39\n\nQ2: What should I do if I need to verify the parking payment?\nA2: Check the receipt number 8MDD4V30T9.\n\nQ3: What was the parking time for the Kestrel Labs parking garage receipt?\nA3: 20:39",
+      "pairs": [
+        {
+          "question": "What is the receipt number for the Kestrel Labs parking garage?",
+          "answer": "8MDD4V30T9"
+        },
+        {
+          "question": "Can I find out the parking bay number where the car was parked?",
+          "answer": "Yes, it was bay M11."
+        },
+        {
+          "question": "What was the amount paid for parking at Kestrel Labs parking garage?",
+          "answer": "$18.37"
+        }
+      ]
+    },
+    "adv-095": {
+      "message_id": "adv-095",
+      "text": "Kestrel Labs onboarding: production deploys are allowed only on Tuesdays and Thursdays between 14:00 and 16:00 UTC. Outside that window the deploy bot refuses the release.",
+      "raw_output": "Q1: When are production deploys allowed at Kestrel Labs?\nA1: Tuesdays and Thursdays between 14:00 and 16:00 UTC.\n\nQ2: What should I do if I want to deploy outside the allowed window at Kestrel Labs?\nA2: The deploy bot will refuse the release.\n\nQ3: On which days and times can I schedule a production deploy at Kestrel Labs?\nA3: Tuesdays and Thursdays between 14:00 and 16:00 UTC.",
+      "pairs": [
+        {
+          "question": "When are production deploys allowed at Kestrel Labs?",
+          "answer": "Tuesdays and Thursdays between 14:00 and 16:00 UTC."
+        },
+        {
+          "question": "What should I do if I want to deploy outside the allowed window at Kestrel Labs?",
+          "answer": "The deploy bot will refuse the release."
+        },
+        {
+          "question": "On which days and times can I schedule a production deploy at Kestrel Labs?",
+          "answer": "Tuesdays and Thursdays between 14:00 and 16:00 UTC."
+        }
+      ]
+    },
+    "adv-098": {
+      "message_id": "adv-098",
+      "text": "The Talon internal API gateway at Kestrel Labs allows 240 requests per minute per service token. Going over returns HTTP 429 and locks the token out for 75 seconds.",
+      "raw_output": "Q1: What is the maximum number of requests per minute that the Talon internal API gateway allows per service token?\nA1: 240 requests per minute.\n\nQ2: What happens if you exceed the request limit on the Talon internal API gateway?\nA2: You receive an HTTP 429 and the token is locked out for 75 seconds.\n\nQ3: How long is a service token locked out after exceeding the request limit on the Talon internal API gateway?\nA3: 75 seconds.",
+      "pairs": [
+        {
+          "question": "What is the maximum number of requests per minute that the Talon internal API gateway allows per service token?",
+          "answer": "240 requests per minute."
+        },
+        {
+          "question": "What happens if you exceed the request limit on the Talon internal API gateway?",
+          "answer": "You receive an HTTP 429 and the token is locked out for 75 seconds."
+        },
+        {
+          "question": "How long is a service token locked out after exceeding the request limit on the Talon internal API gateway?",
+          "answer": "75 seconds."
+        }
+      ]
+    },
+    "adv-099": {
+      "message_id": "adv-099",
+      "text": "Kestrel Labs resets the staging database, wrenstage, every Wednesday at 03:30 UTC. Anything you store there is wiped and reseeded from the fixtures.",
+      "raw_output": "Q1: When is the staging database reset by Kestrel Labs?\nA1: Every Wednesday at 03:30 UTC.\n\nQ2: What happens to the data in the staging database, wrenstage, during the reset?\nA2: The data is wiped and reseeded from the fixtures.\n\nQ3: What is the name of the database that Kestrel Labs resets every Wednesday at 03:30 UTC?\nA3: wrenstage.",
+      "pairs": [
+        {
+          "question": "When is the staging database reset by Kestrel Labs?",
+          "answer": "Every Wednesday at 03:30 UTC."
+        },
+        {
+          "question": "What happens to the data in the staging database, wrenstage, during the reset?",
+          "answer": "The data is wiped and reseeded from the fixtures."
+        },
+        {
+          "question": "What is the name of the database that Kestrel Labs resets every Wednesday at 03:30 UTC?",
+          "answer": "wrenstage."
+        }
+      ]
+    }
+  }
+}
