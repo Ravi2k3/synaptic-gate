@@ -1,6 +1,8 @@
 """The locked sleep recipe, its per condition run and the tables every gating showdown prints."""
 
+import gc
 import json
+import re
 import statistics
 import time
 from collections.abc import Callable, Sequence
@@ -11,7 +13,14 @@ import torch
 from pydantic import BaseModel
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
-from synaptic_gate.evaluation import answer_loss, grade_questions, keyword_loss, message_loss
+from synaptic_gate.evaluation import (
+    TimedGrade,
+    answer_loss,
+    grade_questions,
+    grade_questions_timed,
+    keyword_loss,
+    message_loss,
+)
 from synaptic_gate.gates import salience_score
 from synaptic_gate.plasticity import attach_lora, detach_lora, lora_l2_norm, sleep_consolidate
 from synaptic_gate.records import (
@@ -33,7 +42,11 @@ GOAL_CARD: str = (
 CATEGORIES: tuple[Category, ...] = ("signal", "common_sense", "high_entropy_noise")
 SIGNAL_TOTAL: int = 10
 BYTES_PER_MB: int = 1024**2
-MS_PER_SEC: float = 1000.0
+DEFAULT_MODEL_ID: str = "Qwen/Qwen3.5-0.8B"
+# org/name with safe characters only, so a model id can never climb out of the results folder.
+MODEL_ID_PATTERN: re.Pattern[str] = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*$")
+ADV_CATEGORIES: tuple[Category, ...] = ("signal", "adv_common_sense", "adv_noise", "common_sense", "high_entropy_noise")
+KESTREL_DISTRACTORS: tuple[Category, ...] = ("adv_common_sense", "adv_noise")
 
 # A table column: its label, the categories it sums and the count it is out of.
 Bucket = tuple[str, tuple[Category, ...], int]
@@ -91,11 +104,127 @@ class RunResult(BaseModel):
     # Runs saved before seeds varied ran at seed 42 and recorded no latency.
     seed: int = SEED
     latency_ms: Optional[float] = None
+    prefill_ms: Optional[float] = None
+    ms_per_token: Optional[float] = None
 
 
 class EvalSets(BaseModel):
     onboarding: list[OnboardingQuestion]
     general: list[GeneralQuestion]
+
+
+class BucketStats(BaseModel):
+    n: int
+    tokens: float
+    surprise_mean: float
+    surprise_std: float
+    surprise_min: float
+    surprise_max: float
+    salience_mean: float
+    salience_std: float
+    salience_min: float
+    salience_max: float
+
+
+class Timing(BaseModel):
+    latency_ms: float
+    prefill_ms: float
+    ms_per_token: Optional[float]
+
+
+class ModelProfile(BaseModel):
+    model: str
+    general_iq: int
+    general_responses: dict[str, str]
+    buckets: dict[str, BucketStats]
+    aurocs: dict[str, dict[str, float]]
+
+
+def results_dir(
+    root: Path,
+    model_id: str,
+) -> Path:
+    """The default model keeps the top level results folder, and every other model gets its own beneath it."""
+    if not MODEL_ID_PATTERN.fullmatch(model_id) or ".." in model_id:
+        raise ValueError(f"{model_id!r} is not a Hugging Face id of the form org/name with safe characters")
+    if model_id == DEFAULT_MODEL_ID:
+        return root / "results"
+    return root / "results" / model_id.replace("/", "__")
+
+
+def bucket_stats(
+    scores: list[MessageScore],
+    token_counts: dict[str, int],
+    categories: Sequence[Category],
+) -> dict[str, BucketStats]:
+    stats: dict[str, BucketStats] = {}
+    for category in categories:
+        bucket = [score for score in scores if score.category == category]
+        surprise = [score.surprise for score in bucket]
+        salience = [score.salience for score in bucket]
+        stats[category] = BucketStats(
+            n=len(bucket),
+            tokens=statistics.mean(token_counts[score.id] for score in bucket),
+            surprise_mean=statistics.mean(surprise),
+            surprise_std=statistics.stdev(surprise),
+            surprise_min=min(surprise),
+            surprise_max=max(surprise),
+            salience_mean=statistics.mean(salience),
+            salience_std=statistics.stdev(salience),
+            salience_min=min(salience),
+            salience_max=max(salience),
+        )
+    return stats
+
+
+def signal_aurocs(scores: list[MessageScore]) -> dict[str, dict[str, float]]:
+    """AUROC of signal against every other message and against the Kestrel branded distractors, per score."""
+    signal = [score for score in scores if score.category == "signal"]
+    rest = [score for score in scores if score.category != "signal"]
+    branded = [score for score in scores if score.category in KESTREL_DISTRACTORS]
+    table: dict[str, dict[str, float]] = {}
+    for field in ("surprise", "salience"):
+        positives = [getattr(score, field) for score in signal]
+        table[field] = {"overall": auroc(positives, [getattr(score, field) for score in rest])}
+        if branded:
+            table[field]["kestrel_only"] = auroc(positives, [getattr(score, field) for score in branded])
+    return table
+
+
+def build_model_profile(
+    model_id: str,
+    model: PreTrainedModel,
+    tokenizer: PreTrainedTokenizerBase,
+    stream: list[StreamMessage],
+    scores: list[MessageScore],
+    general: list[GeneralQuestion],
+) -> ModelProfile:
+    """The base model's general score and how its surprise and salience see each bucket of the stream."""
+    graded = grade_questions(model, tokenizer, general)
+    token_counts = {message.id: len(tokenizer(message.text).input_ids) for message in stream}
+    present = tuple(category for category in ADV_CATEGORIES if any(score.category == category for score in scores))
+    return ModelProfile(
+        model=model_id,
+        general_iq=sum(passed for passed, _ in graded.values()),
+        general_responses={question_id: response for question_id, (_, response) in graded.items()},
+        buckets=bucket_stats(scores, token_counts, present),
+        aurocs=signal_aurocs(scores),
+    )
+
+
+def summarise_timing(grades: Sequence[TimedGrade]) -> Timing:
+    decode_speeds = [grade.answer.ms_per_token for grade in grades if grade.answer.ms_per_token is not None]
+    return Timing(
+        latency_ms=statistics.mean(grade.answer.total_ms for grade in grades),
+        prefill_ms=statistics.mean(grade.answer.prefill_ms for grade in grades),
+        ms_per_token=statistics.mean(decode_speeds) if decode_speeds else None,
+    )
+
+
+def free_gpu_memory() -> None:
+    # Hands cached blocks back to Windows between conditions, since the desktop shares the card.
+    gc.collect()
+    torch.cuda.empty_cache()
 
 
 def auroc(
@@ -213,15 +342,14 @@ def run_condition(
         sleep_consolidate(model, tokenizer, buffer, SLEEP_LR, buffer_steps + ANCHOR_STEPS, seed, anchors)
         wall_time_sec = time.perf_counter() - started
         print(f"  sleep done in {wall_time_sec:.0f}s", flush=True)
-        eval_started = time.perf_counter()
-        graded = grade_questions(model, tokenizer, evals.onboarding)
-        general = grade_questions(model, tokenizer, evals.general)
-        latency_ms = MS_PER_SEC * (time.perf_counter() - eval_started) / (len(evals.onboarding) + len(evals.general))
+        graded = grade_questions_timed(model, tokenizer, evals.onboarding)
+        general = grade_questions_timed(model, tokenizer, evals.general)
+        timing = summarise_timing([*graded.values(), *general.values()])
         onboarding = [
             QuestionResult(
                 id=question.id,
-                passed=graded[question.id][0],
-                response=graded[question.id][1],
+                passed=graded[question.id].passed,
+                response=graded[question.id].answer.response,
                 answer_loss=answer_loss(model, tokenizer, question.question, question.gold_answer),
                 keyword_loss=keyword_loss(
                     model, tokenizer, question.question, question.gold_answer, question.expected_keywords
@@ -234,18 +362,19 @@ def run_condition(
             buffer_steps=buffer_steps,
             anchor_steps=ANCHOR_STEPS,
             onboarding=onboarding,
-            general={question_id: passed for question_id, (passed, _) in general.items()},
-            general_responses={question_id: response for question_id, (_, response) in general.items()},
+            general={question_id: grade.passed for question_id, grade in general.items()},
+            general_responses={question_id: grade.answer.response for question_id, grade in general.items()},
             lora_norm=lora_l2_norm(model),
             wall_time_sec=wall_time_sec,
             peak_vram_mb=torch.cuda.max_memory_allocated() / BYTES_PER_MB,
             seed=seed,
-            latency_ms=latency_ms,
+            latency_ms=timing.latency_ms,
+            prefill_ms=timing.prefill_ms,
+            ms_per_token=timing.ms_per_token,
         )
     finally:
         detach_lora(model)
-        # Hands cached blocks back to Windows between runs, since the desktop shares this 6 GB card.
-        torch.cuda.empty_cache()
+        free_gpu_memory()
     print(
         f"  onboarding {sum(item.passed for item in onboarding)}/20, general {sum(result.general.values())}/15, "
         f"answer loss {statistics.mean(item.answer_loss for item in onboarding):.3f}, "

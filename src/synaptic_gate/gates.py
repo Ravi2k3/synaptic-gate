@@ -9,7 +9,7 @@ from typing import Protocol, TypeVar
 import torch
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
-from synaptic_gate.evaluation import message_loss
+from synaptic_gate.evaluation import chat_template_options, message_loss
 
 DEFAULT_SURPRISE_THRESHOLD: float = 3.5
 DEFAULT_SALIENCE_THRESHOLD: float = 0.5
@@ -64,9 +64,9 @@ def salience_score(
     inputs = tokenizer.apply_chat_template(
         [{"role": "user", "content": content}],
         add_generation_prompt=True,
-        enable_thinking=False,
         return_tensors="pt",
         return_dict=True,
+        **chat_template_options(tokenizer),
     ).to(model.device)
     yes_id, no_id = yes_no_token_ids(tokenizer)
     last_logits = model(**inputs).logits[0, -1].float()

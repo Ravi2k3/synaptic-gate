@@ -1,13 +1,21 @@
 import re
+import time
 from typing import Optional
 
 import torch
+from pydantic import BaseModel
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
+from transformers.generation.streamers import BaseStreamer
 
 from synaptic_gate.records import GeneralQuestion, OnboardingQuestion, StreamMessage
 
 MAX_ANSWER_TOKENS: int = 128
 MEMORY_HEADER: str = "Notes saved from earlier messages:"
+THINKING_SWITCH: str = "enable_thinking"
+MS_PER_SEC: float = 1000.0
+WARM_UP_QUESTION: str = "Say hello."
+TURN_PROBE_QUESTION: str = "Hi"
+TURN_PROBE_ANSWER: str = "Hello."
 # The label value the HF loss skips, so prompt tokens add nothing to answer loss.
 IGNORE_INDEX: int = -100
 
@@ -52,6 +60,14 @@ def format_memory(notes: list[str]) -> str:
     return "\n".join([MEMORY_HEADER, *(f"- {note}" for note in notes)])
 
 
+def chat_template_options(tokenizer: PreTrainedTokenizerBase) -> dict[str, bool]:
+    """Turns thinking off for templates that read the switch, and passes nothing to those that do not."""
+    template = tokenizer.chat_template
+    if not isinstance(template, str):
+        raise ValueError(f"{tokenizer.name_or_path} has no single chat template to render prompts with")
+    return {"enable_thinking": False} if THINKING_SWITCH in template else {}
+
+
 def _question_prompt_ids(
     tokenizer: PreTrainedTokenizerBase,
     question: str,
@@ -64,9 +80,9 @@ def _question_prompt_ids(
     return tokenizer.apply_chat_template(
         messages,
         add_generation_prompt=True,
-        enable_thinking=False,
         return_tensors="pt",
         return_dict=True,
+        **chat_template_options(tokenizer),
     )
 
 
@@ -76,6 +92,24 @@ def prompt_token_count(
     memory: Optional[str] = None,
 ) -> int:
     return _question_prompt_ids(tokenizer, question, memory)["input_ids"].shape[1]
+
+
+def turn_end_token_id(tokenizer: PreTrainedTokenizerBase) -> int:
+    """The token the chat template puts right after an assistant answer, read from a rendered probe turn.
+
+    It is not always the eos, since Phi ends a turn with <|end|> and keeps <|endoftext|> as its eos.
+    """
+    options = chat_template_options(tokenizer)
+    question = [{"role": "user", "content": TURN_PROBE_QUESTION}]
+    prompt = tokenizer.apply_chat_template(question, add_generation_prompt=True, return_dict=True, **options)["input_ids"]
+    full = tokenizer.apply_chat_template(
+        [*question, {"role": "assistant", "content": TURN_PROBE_ANSWER}], return_dict=True, **options
+    )["input_ids"]
+    answer = tokenizer(TURN_PROBE_ANSWER, add_special_tokens=False).input_ids
+    answer_end = len(prompt) + len(answer)
+    if full[: len(prompt)] != prompt or full[len(prompt) : answer_end] != answer or len(full) <= answer_end:
+        raise ValueError(f"The chat template of {tokenizer.name_or_path} does not render an answer as prompt, answer, turn end")
+    return full[answer_end]
 
 
 def encode_answer(
@@ -94,7 +128,7 @@ def encode_answer(
     if not answer_token_ids:
         raise ValueError(f"An answer must hold at least one token, got {answer!r} for question {question!r}")
     if end_turn:
-        answer_token_ids = [*answer_token_ids, tokenizer.eos_token_id]
+        answer_token_ids = [*answer_token_ids, turn_end_token_id(tokenizer)]
     input_ids = torch.cat([prompt_ids, torch.tensor([answer_token_ids])], dim=1)
     labels = input_ids.clone()
     labels[:, : prompt_ids.shape[1]] = IGNORE_INDEX
@@ -169,6 +203,102 @@ def answer_question(
     output_ids = model.generate(**inputs, max_new_tokens=MAX_ANSWER_TOKENS, do_sample=False)
     prompt_length = inputs["input_ids"].shape[1]
     return tokenizer.decode(output_ids[0, prompt_length:], skip_special_tokens=True).strip()
+
+
+class TimedAnswer(BaseModel):
+    response: str
+    prompt_tokens: int
+    new_tokens: int
+    total_ms: float
+    prefill_ms: float
+    ms_per_token: Optional[float]
+
+
+def decode_ms_per_token(
+    total_ms: float,
+    prefill_ms: float,
+    new_tokens: int,
+) -> Optional[float]:
+    """Decode time per token after the first, which prefill already produced, or None when there is none."""
+    decode_ms = total_ms - prefill_ms
+    if decode_ms < 0:
+        raise ValueError(f"Generation took {total_ms:.1f} ms, less than its own prefill of {prefill_ms:.1f} ms")
+    return decode_ms / (new_tokens - 1) if new_tokens > 1 else None
+
+
+class _TokenClock(BaseStreamer):
+    """Stamps the synchronised GPU clock each time generate hands over tokens, the prompt first."""
+
+    def __init__(self) -> None:
+        self.stamps: list[float] = []
+
+    def put(self, value: torch.Tensor) -> None:
+        torch.cuda.synchronize()
+        self.stamps.append(time.perf_counter())
+
+    def end(self) -> None:
+        torch.cuda.synchronize()
+        self.stamps.append(time.perf_counter())
+
+
+@torch.no_grad()
+def timed_answer(
+    model: PreTrainedModel,
+    tokenizer: PreTrainedTokenizerBase,
+    question: str,
+    memory: Optional[str] = None,
+) -> TimedAnswer:
+    """Answers like answer_question and times it from inside one generate call.
+
+    Prefill is the time to the first new token and decode is the rest. Separate passes gave negative decode
+    times, since the first pass also paid the warm up cost.
+    """
+    inputs = _question_prompt_ids(tokenizer, question, memory).to(model.device)
+    clock = _TokenClock()
+    torch.cuda.synchronize()
+    started = time.perf_counter()
+    output_ids = model.generate(**inputs, max_new_tokens=MAX_ANSWER_TOKENS, do_sample=False, streamer=clock)
+    prompt_length = inputs["input_ids"].shape[1]
+    new_tokens = output_ids.shape[1] - prompt_length
+    # The first stamp is the prompt handed over before any compute, the second is the first new token.
+    prefill_ms = MS_PER_SEC * (clock.stamps[1] - started)
+    total_ms = MS_PER_SEC * (clock.stamps[-1] - started)
+    return TimedAnswer(
+        response=tokenizer.decode(output_ids[0, prompt_length:], skip_special_tokens=True).strip(),
+        prompt_tokens=prompt_length,
+        new_tokens=new_tokens,
+        total_ms=total_ms,
+        prefill_ms=prefill_ms,
+        ms_per_token=decode_ms_per_token(total_ms, prefill_ms, new_tokens),
+    )
+
+
+def warm_up(
+    model: PreTrainedModel,
+    tokenizer: PreTrainedTokenizerBase,
+) -> None:
+    """One untimed answer, so the first timed query does not carry the CUDA start up cost."""
+    timed_answer(model, tokenizer, WARM_UP_QUESTION)
+
+
+class TimedGrade(BaseModel):
+    passed: bool
+    answer: TimedAnswer
+
+
+def grade_questions_timed(
+    model: PreTrainedModel,
+    tokenizer: PreTrainedTokenizerBase,
+    questions: list[GeneralQuestion],
+    memory: Optional[str] = None,
+) -> dict[str, TimedGrade]:
+    graded: dict[str, TimedGrade] = {}
+    for question in questions:
+        answer = timed_answer(model, tokenizer, question.question, memory)
+        graded[question.id] = TimedGrade(
+            passed=contains_all_keywords(answer.response, question.expected_keywords), answer=answer
+        )
+    return graded
 
 
 def locate_rules(
