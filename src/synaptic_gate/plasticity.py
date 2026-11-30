@@ -1,6 +1,6 @@
 import random
 from collections.abc import Sequence
-from typing import Literal, Optional
+from typing import Literal, Optional, Protocol, Union
 
 import torch
 from peft import LoraConfig, PeftModel, get_peft_model
@@ -117,10 +117,32 @@ def sleep_schedule(
     return schedule
 
 
+class ChatTurn(Protocol):
+    @property
+    def question(self) -> str: ...
+
+    @property
+    def answer(self) -> str: ...
+
+
+TrainingItem = Union[str, ChatTurn]
+
+
+def encode_training_item(
+    tokenizer: PreTrainedTokenizerBase,
+    item: TrainingItem,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Plain text trains on every token, and a question and answer trains as a chat turn with the prompt masked."""
+    if isinstance(item, str):
+        input_ids = tokenizer(item, return_tensors="pt").input_ids
+        return input_ids, input_ids
+    return encode_answer(tokenizer, item.question, item.answer, end_turn=True)
+
+
 def sleep_consolidate(
     model: PeftModel,
     tokenizer: PreTrainedTokenizerBase,
-    buffer: list[str],
+    buffer: Sequence[TrainingItem],
     lr: float,
     total_steps: int,
     seed: int,
@@ -134,12 +156,10 @@ def sleep_consolidate(
         raise ValueError(f"Sleep needs lr > 0, got lr={lr}")
     schedule = sleep_schedule(len(buffer), len(replay), total_steps, seed)
     items: dict[StepKind, list[tuple[torch.Tensor, torch.Tensor]]] = {"buffer": [], "anchor": []}
-    for text in buffer:
-        input_ids = tokenizer(text, return_tensors="pt").input_ids.to(model.device)
-        items["buffer"].append((input_ids, input_ids))
-    for anchor in replay:
-        input_ids, labels = encode_answer(tokenizer, anchor.question, anchor.answer, end_turn=True)
-        items["anchor"].append((input_ids.to(model.device), labels.to(model.device)))
+    for kind, sources in (("buffer", buffer), ("anchor", replay)):
+        for source in sources:
+            input_ids, labels = encode_training_item(tokenizer, source)
+            items[kind].append((input_ids.to(model.device), labels.to(model.device)))
     return _train(model, make_optimizer(model, lr), [items[kind][index] for kind, index in schedule])
 
 

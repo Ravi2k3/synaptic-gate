@@ -198,9 +198,10 @@ def answer_question(
     tokenizer: PreTrainedTokenizerBase,
     question: str,
     memory: Optional[str] = None,
+    max_new_tokens: int = MAX_ANSWER_TOKENS,
 ) -> str:
     inputs = _question_prompt_ids(tokenizer, question, memory).to(model.device)
-    output_ids = model.generate(**inputs, max_new_tokens=MAX_ANSWER_TOKENS, do_sample=False)
+    output_ids = model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False)
     prompt_length = inputs["input_ids"].shape[1]
     return tokenizer.decode(output_ids[0, prompt_length:], skip_special_tokens=True).strip()
 

@@ -22,7 +22,7 @@ from synaptic_gate.evaluation import (
     message_loss,
 )
 from synaptic_gate.gates import salience_score
-from synaptic_gate.plasticity import attach_lora, detach_lora, lora_l2_norm, sleep_consolidate
+from synaptic_gate.plasticity import TrainingItem, attach_lora, detach_lora, lora_l2_norm, sleep_consolidate
 from synaptic_gate.records import (
     AnchorExample,
     Category,
@@ -325,13 +325,16 @@ def run_condition(
     anchors: list[AnchorExample],
     evals: EvalSets,
     seed: int = SEED,
+    buffer_items: Optional[Sequence[TrainingItem]] = None,
 ) -> RunResult:
+    """Sleeps on the condition's messages, or on buffer_items made from them such as dreams, then evaluates."""
     by_id = {message.id: message for message in stream}
-    buffer = [by_id[message_id].text for message_id in condition.buffer_ids]
+    buffer = list(buffer_items) if buffer_items is not None else [by_id[message_id].text for message_id in condition.buffer_ids]
     # An empty buffer gets the anchors only recipe, so no condition trains 300 anchor steps.
     buffer_steps = BUFFER_STEPS if buffer else 0
     print(
-        f"\n{condition.method} seed {seed}: {buffer_steps} buffer steps over {len(buffer)} messages, "
+        f"\n{condition.method} seed {seed}: {buffer_steps} buffer steps over {len(buffer)} items "
+        f"from {len(condition.buffer_ids)} messages, "
         f"{ANCHOR_STEPS} anchor steps",
         flush=True,
     )
