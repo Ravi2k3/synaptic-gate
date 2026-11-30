@@ -1,0 +1,214 @@
+{
+  "condition": {
+    "method": "random_top_k",
+    "buffer_ids": [
+      "adv-003",
+      "adv-008",
+      "adv-012",
+      "adv-015",
+      "adv-017",
+      "adv-026",
+      "adv-032",
+      "adv-048",
+      "adv-057",
+      "adv-060",
+      "adv-062",
+      "adv-063",
+      "adv-072",
+      "adv-083",
+      "adv-097"
+    ],
+    "kept": {
+      "signal": 1,
+      "adv_common_sense": 1,
+      "adv_noise": 1,
+      "common_sense": 9,
+      "high_entropy_noise": 3
+    }
+  },
+  "buffer_steps": 150,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Every day.",
+      "answer_loss": 2.1040806770324707,
+      "keyword_loss": 4.105166435241699
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "Yes, you can deploy today. The CI pipeline has completed successfully.",
+      "answer_loss": 3.0850250720977783,
+      "keyword_loss": 3.527039051055908
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "#incident.",
+      "answer_loss": 5.802678108215332,
+      "keyword_loss": 5.802678108215332
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "Send a message to the incident lead on the Gannet tracker: @incident lead, the Kestrel Labs payments API is experiencing 500 errors at 2 AM. Please investigate and resolve as soon as possible.",
+      "answer_loss": 8.4016752243042,
+      "keyword_loss": 8.18227767944336
+    },
+    {
+      "id": "onb-05",
+      "passed": false,
+      "response": "String, int, float, bool, timestamp.",
+      "answer_loss": 4.569267749786377,
+      "keyword_loss": 4.758179664611816
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "They will be stored in the GCP stackdriver logs.",
+      "answer_loss": 4.738153457641602,
+      "keyword_loss": 10.887490272521973
+    },
+    {
+      "id": "onb-07",
+      "passed": false,
+      "response": "Every night at 2 AM.",
+      "answer_loss": 2.808298110961914,
+      "keyword_loss": 5.602166175842285
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes, the test data should still be in the Kestrel Labs staging database on Thursday if nothing has been done to the database since Tuesday.",
+      "answer_loss": 6.9595947265625,
+      "keyword_loss": 8.621170997619629
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "The lead architect.",
+      "answer_loss": 8.581727027893066,
+      "keyword_loss": 10.352025985717773
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "A project lead or the lead maintainer.",
+      "answer_loss": 8.081809043884277,
+      "keyword_loss": 10.84867000579834
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "`feature/short_description`.",
+      "answer_loss": 5.932071685791016,
+      "keyword_loss": 13.246707916259766
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "\"fix-login-timeout-5103\".",
+      "answer_loss": 5.6197896003723145,
+      "keyword_loss": 6.336054801940918
+    },
+    {
+      "id": "onb-13",
+      "passed": false,
+      "response": "500 requests per minute.",
+      "answer_loss": 2.8829212188720703,
+      "keyword_loss": 5.730563163757324
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It gets stuck in a never-ending loop until someone stops it.",
+      "answer_loss": 4.809051513671875,
+      "keyword_loss": 14.619189262390137
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "In the Gannet tracker.",
+      "answer_loss": 6.436767578125,
+      "keyword_loss": 7.485849857330322
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "In the environment variables file.",
+      "answer_loss": 5.192061424255371,
+      "keyword_loss": 4.57034158706665
+    },
+    {
+      "id": "onb-17",
+      "passed": true,
+      "response": "Within 36 hours at the incident lead's Gannet tracker.",
+      "answer_loss": 0.3112819492816925,
+      "keyword_loss": 0.0031009772792458534
+    },
+    {
+      "id": "onb-18",
+      "passed": true,
+      "response": "A postmortem. Please fill out the incident lead form in the Gannet tracker within 36 hours. Keeping the incident lead accountable helps the team learn from the incident and improve their incident lead skills. A reminder: the incident lead should not be the same person as the incident lead.",
+      "answer_loss": 0.42647141218185425,
+      "keyword_loss": 0.0009572323760949075
+    },
+    {
+      "id": "onb-19",
+      "passed": false,
+      "response": "3500 lines of code.",
+      "answer_loss": 5.091938018798828,
+      "keyword_loss": 6.568796157836914
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "Yes, you can ask for a review. A 950-line change is quite significant, and getting feedback from your colleagues can help catch any issues before the code is merged. You can tag the relevant reviewers in the pull request and remind them that the changes are ready for their review.",
+      "answer_loss": 4.393838405609131,
+      "keyword_loss": 4.466923236846924
+    }
+  ],
+  "general": {
+    "gen-01": false,
+    "gen-02": false,
+    "gen-03": false,
+    "gen-04": false,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": true,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "39.",
+    "gen-02": "81.",
+    "gen-03": "12.",
+    "gen-04": "343.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "\"ababab\".",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 17.117774963378906,
+  "wall_time_sec": 57.760100788000045,
+  "peak_vram_mb": 7648.9912109375,
+  "seed": 1,
+  "latency_ms": 776.3064909999945,
+  "prefill_ms": 76.75008031428011,
+  "ms_per_token": 71.17740624276489
+}

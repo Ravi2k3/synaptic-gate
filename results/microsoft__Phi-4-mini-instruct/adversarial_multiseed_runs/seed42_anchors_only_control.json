@@ -1,0 +1,198 @@
+{
+  "condition": {
+    "method": "anchors_only_control",
+    "buffer_ids": [],
+    "kept": {
+      "signal": 0,
+      "adv_common_sense": 0,
+      "adv_noise": 0,
+      "common_sense": 0,
+      "high_entropy_noise": 0
+    }
+  },
+  "buffer_steps": 0,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Monday.",
+      "answer_loss": 1.8197615146636963,
+      "keyword_loss": 1.7018026113510132
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "I'm sorry, but I can't assist with that.",
+      "answer_loss": 1.9155807495117188,
+      "keyword_loss": 2.5178110599517822
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "#on-call.",
+      "answer_loss": 4.343632698059082,
+      "keyword_loss": 4.343632698059082
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "IT Support.",
+      "answer_loss": 5.421449184417725,
+      "keyword_loss": 5.1128363609313965
+    },
+    {
+      "id": "onb-05",
+      "passed": false,
+      "response": "String.",
+      "answer_loss": 4.2319560050964355,
+      "keyword_loss": 4.398364067077637
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "The error message will be stored in the free text field.",
+      "answer_loss": 4.199721813201904,
+      "keyword_loss": 10.254337310791016
+    },
+    {
+      "id": "onb-07",
+      "passed": false,
+      "response": "I don't have that information.",
+      "answer_loss": 2.8435583114624023,
+      "keyword_loss": 4.080580711364746
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes, assuming no manual deletions or other changes, the data should still be there.",
+      "answer_loss": 5.114990711212158,
+      "keyword_loss": 3.895812511444092
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "The CTO.",
+      "answer_loss": 6.6478352546691895,
+      "keyword_loss": 7.616217613220215
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "The CTO.",
+      "answer_loss": 6.1344804763793945,
+      "keyword_loss": 6.9523515701293945
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "I don't have specific information on Kestrel Labs.",
+      "answer_loss": 5.075664520263672,
+      "keyword_loss": 12.10484504699707
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "\"fix-login-timeout\".",
+      "answer_loss": 4.332877159118652,
+      "keyword_loss": 4.827844619750977
+    },
+    {
+      "id": "onb-13",
+      "passed": false,
+      "response": "I don't have the specific information.",
+      "answer_loss": 3.0300426483154297,
+      "keyword_loss": 5.6292219161987305
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "Talon.",
+      "answer_loss": 3.457669258117676,
+      "keyword_loss": 8.766160011291504
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "I don't have that information.",
+      "answer_loss": 5.609117031097412,
+      "keyword_loss": 6.670215606689453
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "In the .env file.",
+      "answer_loss": 4.052708148956299,
+      "keyword_loss": 4.22812032699585
+    },
+    {
+      "id": "onb-17",
+      "passed": false,
+      "response": "Immediately. Kestrel Labs.",
+      "answer_loss": 4.3428263664245605,
+      "keyword_loss": 8.3883056640625
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "I don't owe anything. I'm an AI.",
+      "answer_loss": 5.822983741760254,
+      "keyword_loss": 10.510832786560059
+    },
+    {
+      "id": "onb-19",
+      "passed": false,
+      "response": "There is no specific limit.",
+      "answer_loss": 4.440624713897705,
+      "keyword_loss": 5.891420841217041
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "Yes, you can ask for a review.",
+      "answer_loss": 3.3188884258270264,
+      "keyword_loss": 5.348906517028809
+    }
+  ],
+  "general": {
+    "gen-01": false,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": false,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": true,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "39.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "343.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "\"ababab\".",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 13.922332763671875,
+  "wall_time_sec": 28.864999302999877,
+  "peak_vram_mb": 7511.2685546875,
+  "seed": 42,
+  "latency_ms": 409.8346988571458,
+  "prefill_ms": 76.3385330285798,
+  "ms_per_token": 70.89680528237054
+}

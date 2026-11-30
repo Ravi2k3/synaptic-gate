@@ -1,0 +1,198 @@
+{
+  "condition": {
+    "method": "anchors_only_control",
+    "buffer_ids": [],
+    "kept": {
+      "signal": 0,
+      "adv_common_sense": 0,
+      "adv_noise": 0,
+      "common_sense": 0,
+      "high_entropy_noise": 0
+    }
+  },
+  "buffer_steps": 0,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "I don't have specific information about Kestrel Labs.",
+      "answer_loss": 2.53851056098938,
+      "keyword_loss": 2.090679883956909
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "Yes, you can deploy to production at Kestrel Labs.",
+      "answer_loss": 2.183744430541992,
+      "keyword_loss": 2.946692705154419
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "#backend.",
+      "answer_loss": 4.505299091339111,
+      "keyword_loss": 4.505299091339111
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "You should report this issue to your team or supervisor.",
+      "answer_loss": 5.482391834259033,
+      "keyword_loss": 5.1719255447387695
+    },
+    {
+      "id": "onb-05",
+      "passed": false,
+      "response": "\"String.\"",
+      "answer_loss": 5.08246374130249,
+      "keyword_loss": 5.584414958953857
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "The error_message field will be stored in the telemetry event. However, it will not be visible or accessible to users. Kestrel Labs' telemetry system is designed to collect and analyze data, not to display it. So, while the error message will be recorded, it will not be displayed to users.",
+      "answer_loss": 4.346065044403076,
+      "keyword_loss": 10.997840881347656
+    },
+    {
+      "id": "onb-07",
+      "passed": false,
+      "response": "I cannot answer that.",
+      "answer_loss": 3.5060644149780273,
+      "keyword_loss": 4.8564066886901855
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes, assuming no manual deletions or other changes, the test data should still be there.",
+      "answer_loss": 5.313134670257568,
+      "keyword_loss": 4.299792766571045
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "The CTO.",
+      "answer_loss": 7.1607136726379395,
+      "keyword_loss": 8.288248062133789
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "The code.",
+      "answer_loss": 6.747041702270508,
+      "keyword_loss": 7.864618301391602
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "I don't have specific information about Kestrel Labs.",
+      "answer_loss": 5.312153339385986,
+      "keyword_loss": 14.255228042602539
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "\"fix-login-timeout.\"",
+      "answer_loss": 4.5913262367248535,
+      "keyword_loss": 6.060242652893066
+    },
+    {
+      "id": "onb-13",
+      "passed": false,
+      "response": "I'm sorry, but I can't assist with that.",
+      "answer_loss": 3.6962997913360596,
+      "keyword_loss": 8.59798812866211
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It depends on the capacity of your Talon. If it can handle 300 requests per minute, then it will process them. If not, it may get overwhelmed.",
+      "answer_loss": 3.6754353046417236,
+      "keyword_loss": 8.994183540344238
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "I'm sorry, but I can't assist with that.",
+      "answer_loss": 5.936221599578857,
+      "keyword_loss": 6.5749053955078125
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "In the configuration file.",
+      "answer_loss": 4.341606616973877,
+      "keyword_loss": 4.420048713684082
+    },
+    {
+      "id": "onb-17",
+      "passed": false,
+      "response": "Within 24 hours. Kestrel Labs.",
+      "answer_loss": 4.638756275177002,
+      "keyword_loss": 9.307360649108887
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "None.",
+      "answer_loss": 6.016918182373047,
+      "keyword_loss": 11.198634147644043
+    },
+    {
+      "id": "onb-19",
+      "passed": false,
+      "response": "There is no specific information available.",
+      "answer_loss": 6.7771830558776855,
+      "keyword_loss": 12.940568923950195
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "Yes, you can ask for a review.",
+      "answer_loss": 3.196575880050659,
+      "keyword_loss": 6.207671642303467
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": false,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": true,
+    "gen-14": false,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "337.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "\"ababab\".",
+    "gen-14": "9.",
+    "gen-15": "3."
+  },
+  "lora_norm": 13.970009803771973,
+  "wall_time_sec": 28.86059031800005,
+  "peak_vram_mb": 7511.2685546875,
+  "seed": 1,
+  "latency_ms": 618.677936342848,
+  "prefill_ms": 75.85027357138513,
+  "ms_per_token": 70.6092626175632
+}

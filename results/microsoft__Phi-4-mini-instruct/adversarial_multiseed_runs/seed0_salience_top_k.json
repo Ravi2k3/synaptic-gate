@@ -1,0 +1,214 @@
+{
+  "condition": {
+    "method": "salience_top_k",
+    "buffer_ids": [
+      "adv-002",
+      "adv-006",
+      "adv-015",
+      "adv-016",
+      "adv-017",
+      "adv-024",
+      "adv-038",
+      "adv-040",
+      "adv-044",
+      "adv-067",
+      "adv-092",
+      "adv-093",
+      "adv-095",
+      "adv-098",
+      "adv-099"
+    ],
+    "kept": {
+      "signal": 10,
+      "adv_common_sense": 5,
+      "adv_noise": 0,
+      "common_sense": 0,
+      "high_entropy_noise": 0
+    }
+  },
+  "buffer_steps": 150,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": true,
+      "response": "Tuesday and Thursday.",
+      "answer_loss": 1.3257732391357422,
+      "keyword_loss": 0.01329982839524746
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "No, you cannot deploy to production at Kestrel Labs on Fridays. The staging environment is free for deploys on Fridays. Use production only for hotfixes.",
+      "answer_loss": 1.6799553632736206,
+      "keyword_loss": 0.03338200971484184
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "#general. Use #general only for non-urgent chat. For incidents, use #general-incident. For questions, use #general-questions. For channel updates, use #general-announcements.",
+      "answer_loss": 1.5192232131958008,
+      "keyword_loss": 1.5192232131958008
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "Support.",
+      "answer_loss": 3.3893754482269287,
+      "keyword_loss": 3.7583603858947754
+    },
+    {
+      "id": "onb-05",
+      "passed": false,
+      "response": "Int64 counters and floats.",
+      "answer_loss": 1.3659003973007202,
+      "keyword_loss": 0.4176012873649597
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "The error_message field will be stored as free text in the database. When the event is displayed, the free text will be shown as is, without any formatting.",
+      "answer_loss": 1.908682107925415,
+      "keyword_loss": 3.0529446601867676
+    },
+    {
+      "id": "onb-07",
+      "passed": true,
+      "response": "Wednesday at 03:30 UTC.",
+      "answer_loss": 0.17932599782943726,
+      "keyword_loss": 0.019622618332505226
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes, the test data will still be there on Thursday.",
+      "answer_loss": 1.970447063446045,
+      "keyword_loss": 0.08631868660449982
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "Both the author and the backend lead.",
+      "answer_loss": 0.492776095867157,
+      "keyword_loss": 0.08442501723766327
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "The project lead.",
+      "answer_loss": 1.2964624166488647,
+      "keyword_loss": 0.1281317174434662
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "kestrel/backend/<ticket number>/<short slug>, for example kestrel/backend/4821/fix-retry.",
+      "answer_loss": 0.3612324595451355,
+      "keyword_loss": 2.790616512298584
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "dev/backend/login-retry.",
+      "answer_loss": 3.1984915733337402,
+      "keyword_loss": 5.386050224304199
+    },
+    {
+      "id": "onb-13",
+      "passed": false,
+      "response": "400 requests per minute per service token.",
+      "answer_loss": 0.29140087962150574,
+      "keyword_loss": 2.213813304901123
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It stays the same, 300 requests per minute. Talon can handle that rate.",
+      "answer_loss": 2.0937182903289795,
+      "keyword_loss": 0.46740829944610596
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "Never share secrets in the chat, as it can compromise security. Use a secure vault service for storing secrets.",
+      "answer_loss": 1.085785150527954,
+      "keyword_loss": 0.4255312383174896
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "The staging environment.",
+      "answer_loss": 3.504816770553589,
+      "keyword_loss": 3.2637879848480225
+    },
+    {
+      "id": "onb-17",
+      "passed": true,
+      "response": "Within 36 hours. The Gannet tracker.",
+      "answer_loss": 0.9040071368217468,
+      "keyword_loss": 0.013050551526248455
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "A \"SEV2\" incident at Kestrel Labs would likely refer to a high-severity incident, possibly a production outage. As the incident lead, you would typically be responsible for the postmortem analysis and ensuring that the incident report is completed and submitted to the appropriate parties, such as the incident response lead or the engineering manager. The SEV2 incident postmortem would include details about the incident, the response, the root cause, and the actions taken to prevent a recurrence. The postmortem is usually due within 36 hours of the incident's end. If the postmortem is not submitted on time,",
+      "answer_loss": 1.47691810131073,
+      "keyword_loss": 0.008588362485170364
+    },
+    {
+      "id": "onb-19",
+      "passed": false,
+      "response": "500 KB.",
+      "answer_loss": 5.531667709350586,
+      "keyword_loss": 3.644127607345581
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "Yes, you can ask for a review at any time. It's always good to get feedback on your code.",
+      "answer_loss": 3.395559072494507,
+      "keyword_loss": 1.0286498069763184
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": false,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": true,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "343.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "\"ababab\"",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 17.07240104675293,
+  "wall_time_sec": 57.395123584999965,
+  "peak_vram_mb": 7685.0400390625,
+  "seed": 0,
+  "latency_ms": 943.2682274571627,
+  "prefill_ms": 76.37922648572645,
+  "ms_per_token": 70.63559024948556
+}

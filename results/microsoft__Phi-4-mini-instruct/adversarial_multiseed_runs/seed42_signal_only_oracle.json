@@ -1,0 +1,209 @@
+{
+  "condition": {
+    "method": "signal_only_oracle",
+    "buffer_ids": [
+      "adv-002",
+      "adv-015",
+      "adv-040",
+      "adv-044",
+      "adv-067",
+      "adv-092",
+      "adv-093",
+      "adv-095",
+      "adv-098",
+      "adv-099"
+    ],
+    "kept": {
+      "signal": 10,
+      "adv_common_sense": 0,
+      "adv_noise": 0,
+      "common_sense": 0,
+      "high_entropy_noise": 0
+    }
+  },
+  "buffer_steps": 150,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Only on Tuesdays.",
+      "answer_loss": 0.8915432691574097,
+      "keyword_loss": 0.010880477726459503
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "No, you cannot deploy to production on Fridays. The next chance would be on Monday.",
+      "answer_loss": 2.4188363552093506,
+      "keyword_loss": 0.038664937019348145
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "#backend-on-call.",
+      "answer_loss": 0.23535284399986267,
+      "keyword_loss": 0.23535284399986267
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "In the backend service or support channel at Kestrel Labs.",
+      "answer_loss": 3.1653590202331543,
+      "keyword_loss": 2.882204294204712
+    },
+    {
+      "id": "onb-05",
+      "passed": true,
+      "response": "Int64 counters, float32 gauges, and enum strings.",
+      "answer_loss": 1.4240446090698242,
+      "keyword_loss": 0.24248144030570984
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "The error_message field will allow for more detailed error reporting.",
+      "answer_loss": 2.8364710807800293,
+      "keyword_loss": 3.229907989501953
+    },
+    {
+      "id": "onb-07",
+      "passed": true,
+      "response": "Every Wednesday at 03:30 UTC.",
+      "answer_loss": 0.11904925853013992,
+      "keyword_loss": 0.04870827868580818
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes, the test data will still be there on Thursday.",
+      "answer_loss": 2.95762300491333,
+      "keyword_loss": 0.7054305672645569
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "The backend RFC (Request for Comments) manager.",
+      "answer_loss": 0.3990952670574188,
+      "keyword_loss": 0.19983786344528198
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "The backend on-call.",
+      "answer_loss": 1.549731731414795,
+      "keyword_loss": 0.21179838478565216
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "kestrel/backend/<service name>.git.",
+      "answer_loss": 0.693254292011261,
+      "keyword_loss": 4.397462368011475
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "kestrel-retry-logic.",
+      "answer_loss": 3.7163727283477783,
+      "keyword_loss": 4.13998556137085
+    },
+    {
+      "id": "onb-13",
+      "passed": true,
+      "response": "240 requests per minute per service token.",
+      "answer_loss": 0.02372780628502369,
+      "keyword_loss": 0.1844228357076645
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It exceeds the rate limit and returns HTTP 429 Too Many Requests.",
+      "answer_loss": 3.071101188659668,
+      "keyword_loss": 0.4079984426498413
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "The Gannet backend secrets repository.",
+      "answer_loss": 1.1378031969070435,
+      "keyword_loss": 0.6301555037498474
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "The secrets file.",
+      "answer_loss": 3.7036657333374023,
+      "keyword_loss": 2.7377567291259766
+    },
+    {
+      "id": "onb-17",
+      "passed": true,
+      "response": "Within 36 hours at the Gannet tracker in the backend.",
+      "answer_loss": 0.8833558559417725,
+      "keyword_loss": 0.0012213977752253413
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "A thank you for your hard work.",
+      "answer_loss": 0.8950341939926147,
+      "keyword_loss": 0.0004677637480199337
+    },
+    {
+      "id": "onb-19",
+      "passed": false,
+      "response": "250 lines.",
+      "answer_loss": 5.655328750610352,
+      "keyword_loss": 3.2938361167907715
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "Yes, you can ask for a review on the CI server if the change is within the 1000 line threshold.",
+      "answer_loss": 2.506810426712036,
+      "keyword_loss": 0.49230533838272095
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": false,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": true,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "343.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "\"ababab\".",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 16.398067474365234,
+  "wall_time_sec": 57.54607611700021,
+  "peak_vram_mb": 7687.53759765625,
+  "seed": 42,
+  "latency_ms": 543.777552285662,
+  "prefill_ms": 75.81310291422726,
+  "ms_per_token": 70.80949442974722
+}

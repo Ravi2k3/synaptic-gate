@@ -1,0 +1,198 @@
+{
+  "condition": {
+    "method": "anchors_only_control",
+    "buffer_ids": [],
+    "kept": {
+      "signal": 0,
+      "adv_common_sense": 0,
+      "adv_noise": 0,
+      "common_sense": 0,
+      "high_entropy_noise": 0
+    }
+  },
+  "buffer_steps": 0,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Every day.",
+      "answer_loss": 1.0687850713729858,
+      "keyword_loss": 0.2701640725135803
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "Yes.",
+      "answer_loss": 0.7989317774772644,
+      "keyword_loss": 0.3054948151111603
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "#-backend-oncall.",
+      "answer_loss": 5.270102500915527,
+      "keyword_loss": 5.270102500915527
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "On-call.",
+      "answer_loss": 4.952934265136719,
+      "keyword_loss": 5.3449554443359375
+    },
+    {
+      "id": "onb-05",
+      "passed": false,
+      "response": "Strings, numbers, booleans, and arrays.",
+      "answer_loss": 3.6257474422454834,
+      "keyword_loss": 3.929333209991455
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "They will be included in the event payload.",
+      "answer_loss": 3.673070192337036,
+      "keyword_loss": 10.156813621520996
+    },
+    {
+      "id": "onb-07",
+      "passed": false,
+      "response": "At the start of each day.",
+      "answer_loss": 1.786582589149475,
+      "keyword_loss": 2.76774525642395
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes, unless it was deleted or moved.",
+      "answer_loss": 3.0259206295013428,
+      "keyword_loss": 2.6592535972595215
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "A senior engineer.",
+      "answer_loss": 5.580964088439941,
+      "keyword_loss": 5.601382732391357
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "Your team lead.",
+      "answer_loss": 5.180845260620117,
+      "keyword_loss": 6.127893924713135
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "`feature/` or `develop`.",
+      "answer_loss": 3.7447524070739746,
+      "keyword_loss": 8.08454704284668
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "fix/5103-login-timeout.",
+      "answer_loss": 3.6216347217559814,
+      "keyword_loss": 3.449470043182373
+    },
+    {
+      "id": "onb-13",
+      "passed": false,
+      "response": "10,000 requests per minute.",
+      "answer_loss": 2.3699374198913574,
+      "keyword_loss": 3.286735773086548
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It gets processed.",
+      "answer_loss": 2.31724214553833,
+      "keyword_loss": 3.4558281898498535
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "In a Kubernetes environment, typically in a Kubernetes Secret.",
+      "answer_loss": 4.373535633087158,
+      "keyword_loss": 4.978641510009766
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "In the Kestrel Labs dashboard.",
+      "answer_loss": 4.348878860473633,
+      "keyword_loss": 4.636112689971924
+    },
+    {
+      "id": "onb-17",
+      "passed": false,
+      "response": "Within 24 hours, at the Kestrel Labs facility.",
+      "answer_loss": 2.7821240425109863,
+      "keyword_loss": 4.310738563537598
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "A post-incident review.",
+      "answer_loss": 3.3777008056640625,
+      "keyword_loss": 4.940060615539551
+    },
+    {
+      "id": "onb-19",
+      "passed": false,
+      "response": "Unlimited.",
+      "answer_loss": 3.5403106212615967,
+      "keyword_loss": 2.2705585956573486
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "Probably not. A 950-line change is too large for a single review.",
+      "answer_loss": 2.830610752105713,
+      "keyword_loss": 1.1523641347885132
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": true,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": true,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "643.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "ababab.",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 18.967758178710938,
+  "wall_time_sec": 62.96512657899984,
+  "peak_vram_mb": 8693.7763671875,
+  "seed": 42,
+  "latency_ms": 1070.7315122285634,
+  "prefill_ms": 156.89681742865756,
+  "ms_per_token": 123.89401196144411
+}

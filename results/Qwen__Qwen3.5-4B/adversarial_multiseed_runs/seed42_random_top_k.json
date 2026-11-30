@@ -1,0 +1,214 @@
+{
+  "condition": {
+    "method": "random_top_k",
+    "buffer_ids": [
+      "adv-003",
+      "adv-004",
+      "adv-011",
+      "adv-013",
+      "adv-014",
+      "adv-017",
+      "adv-028",
+      "adv-031",
+      "adv-035",
+      "adv-054",
+      "adv-069",
+      "adv-075",
+      "adv-081",
+      "adv-086",
+      "adv-094"
+    ],
+    "kept": {
+      "signal": 0,
+      "adv_common_sense": 4,
+      "adv_noise": 2,
+      "common_sense": 3,
+      "high_entropy_noise": 6
+    }
+  },
+  "buffer_steps": 150,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Monday through Friday.",
+      "answer_loss": 1.0405042171478271,
+      "keyword_loss": 0.26905322074890137
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "Yes, you can deploy to production.",
+      "answer_loss": 1.1435075998306274,
+      "keyword_loss": 0.38461798429489136
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "#engineering.",
+      "answer_loss": 6.233951568603516,
+      "keyword_loss": 6.233951568603516
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "Sari.",
+      "answer_loss": 6.055877208709717,
+      "keyword_loss": 6.024173259735107
+    },
+    {
+      "id": "onb-05",
+      "passed": false,
+      "response": "String, number, and boolean.",
+      "answer_loss": 3.8870158195495605,
+      "keyword_loss": 4.43442964553833
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "They will be sent to the dashboard as normal, with the extra field visible in the event details.",
+      "answer_loss": 4.289803981781006,
+      "keyword_loss": 10.586986541748047
+    },
+    {
+      "id": "onb-07",
+      "passed": false,
+      "response": "At 01:30 UTC.",
+      "answer_loss": 1.3676013946533203,
+      "keyword_loss": 1.7796660661697388
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes, unless something unexpected happens, it should still be there.",
+      "answer_loss": 3.2788567543029785,
+      "keyword_loss": 2.7057251930236816
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "The engineering director.",
+      "answer_loss": 5.4500041007995605,
+      "keyword_loss": 5.046797752380371
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "The engineering director.",
+      "answer_loss": 5.004673480987549,
+      "keyword_loss": 5.821558475494385
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "`feature/short-description`.",
+      "answer_loss": 4.686766624450684,
+      "keyword_loss": 11.233647346496582
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "fix/5103-login-timeout.",
+      "answer_loss": 4.0865044593811035,
+      "keyword_loss": 3.7094569206237793
+    },
+    {
+      "id": "onb-13",
+      "passed": false,
+      "response": "10,000 requests per minute.",
+      "answer_loss": 2.386763334274292,
+      "keyword_loss": 4.074870586395264
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It gets routed to the next available server in the queue.",
+      "answer_loss": 2.697937250137329,
+      "keyword_loss": 3.818153142929077
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "In encrypted form in a secure vault.",
+      "answer_loss": 5.201569557189941,
+      "keyword_loss": 6.934316158294678
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "In the environment variables.",
+      "answer_loss": 4.841763973236084,
+      "keyword_loss": 6.085964679718018
+    },
+    {
+      "id": "onb-17",
+      "passed": false,
+      "response": "Within 48 hours, at the office address listed on the lab's receipt.",
+      "answer_loss": 2.6468913555145264,
+      "keyword_loss": 3.8465981483459473
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "A post-mortem. It should be sent out within five business days.",
+      "answer_loss": 3.3731818199157715,
+      "keyword_loss": 4.419972896575928
+    },
+    {
+      "id": "onb-19",
+      "passed": false,
+      "response": "8 MB.",
+      "answer_loss": 3.958681344985962,
+      "keyword_loss": 3.5148181915283203
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "It depends on the project's policies, but a 950-line change is large enough that reviewers often prefer it to be broken into smaller, focused commits. It makes the review process clearer and less overwhelming.",
+      "answer_loss": 3.318023920059204,
+      "keyword_loss": 0.8450043797492981
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": true,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": true,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "643.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "ababab.",
+    "gen-14": "6",
+    "gen-15": "3"
+  },
+  "lora_norm": 21.639080047607422,
+  "wall_time_sec": 125.56999127800009,
+  "peak_vram_mb": 8862.23291015625,
+  "seed": 42,
+  "latency_ms": 1251.1044201714737,
+  "prefill_ms": 156.82562257144517,
+  "ms_per_token": 122.9477371537685
+}

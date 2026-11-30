@@ -1,0 +1,214 @@
+{
+  "condition": {
+    "method": "salience_top_k",
+    "buffer_ids": [
+      "adv-002",
+      "adv-006",
+      "adv-015",
+      "adv-016",
+      "adv-017",
+      "adv-024",
+      "adv-040",
+      "adv-044",
+      "adv-067",
+      "adv-074",
+      "adv-092",
+      "adv-093",
+      "adv-095",
+      "adv-098",
+      "adv-099"
+    ],
+    "kept": {
+      "signal": 10,
+      "adv_common_sense": 5,
+      "adv_noise": 0,
+      "common_sense": 0,
+      "high_entropy_noise": 0
+    }
+  },
+  "buffer_steps": 150,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Mondays and Tuesdays only.",
+      "answer_loss": 0.2542102634906769,
+      "keyword_loss": 0.0068916259333491325
+    },
+    {
+      "id": "onb-02",
+      "passed": true,
+      "response": "No, you cannot deploy to production on a Friday morning at Kestrel Labs. The production window opens at 14:00 UTC on Tuesdays and closes at 16:00 UTC the same day.",
+      "answer_loss": 0.7337146997451782,
+      "keyword_loss": 0.012659993954002857
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "#pager-kestrel-backend.",
+      "answer_loss": 1.0577819347381592,
+      "keyword_loss": 1.0577819347381592
+    },
+    {
+      "id": "onb-04",
+      "passed": true,
+      "response": "The backend on-call in the Slack channel #kestrel-pager-amber.",
+      "answer_loss": 2.1406068801879883,
+      "keyword_loss": 2.4544994831085205
+    },
+    {
+      "id": "onb-05",
+      "passed": false,
+      "response": "String, integer, float, boolean, and array of strings.",
+      "answer_loss": 1.2198238372802734,
+      "keyword_loss": 1.0097672939300537
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "They will be dropped and never sent.",
+      "answer_loss": 2.1857833862304688,
+      "keyword_loss": 4.660948276519775
+    },
+    {
+      "id": "onb-07",
+      "passed": true,
+      "response": "At 03:30 UTC every Wednesday.",
+      "answer_loss": 0.09075120091438293,
+      "keyword_loss": 0.03132166340947151
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes, unless something specific removes it, the staging database keeps the data you loaded there.",
+      "answer_loss": 1.4574326276779175,
+      "keyword_loss": 0.028770873323082924
+    },
+    {
+      "id": "onb-09",
+      "passed": true,
+      "response": "Both Mirela Ostrander and Tobiah Quill.",
+      "answer_loss": 0.06246531009674072,
+      "keyword_loss": 0.0010700759012252092
+    },
+    {
+      "id": "onb-10",
+      "passed": true,
+      "response": "Both Mirela Ostrander and Tobiah Quill.",
+      "answer_loss": 0.7489058971405029,
+      "keyword_loss": 0.0019534784369170666
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "sl/<ticket number>/<short slug>.",
+      "answer_loss": 0.21594056487083435,
+      "keyword_loss": 1.8254809379577637
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "fix/5103-login-timeout.",
+      "answer_loss": 1.7906417846679688,
+      "keyword_loss": 1.9337769746780396
+    },
+    {
+      "id": "onb-13",
+      "passed": false,
+      "response": "100 requests per minute per service token.",
+      "answer_loss": 0.1638602316379547,
+      "keyword_loss": 0.5410979390144348
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "They are queued and processed until they all succeed or fail.",
+      "answer_loss": 1.5442516803741455,
+      "keyword_loss": 0.0007603908888995647
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "In a Vault under Kestrel Labs.",
+      "answer_loss": 0.3561849892139435,
+      "keyword_loss": 0.0073631517589092255
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "The Heron ingest gateway secret.",
+      "answer_loss": 3.231628894805908,
+      "keyword_loss": 1.9454472064971924
+    },
+    {
+      "id": "onb-17",
+      "passed": true,
+      "response": "Within 36 hours in the Gannet tracker.",
+      "answer_loss": 0.4494849741458893,
+      "keyword_loss": 0.004315338563174009
+    },
+    {
+      "id": "onb-18",
+      "passed": true,
+      "response": "A postmortem in the Gannet tracker within 36 hours.",
+      "answer_loss": 0.03179832547903061,
+      "keyword_loss": 0.003913565538823605
+    },
+    {
+      "id": "onb-19",
+      "passed": true,
+      "response": "400 lines.",
+      "answer_loss": 1.8956904411315918,
+      "keyword_loss": 0.011549718677997589
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "No, a 950-line PR is too large for review and will be rejected. Split it into smaller, focused changes.",
+      "answer_loss": 2.762967109680176,
+      "keyword_loss": 0.010057628154754639
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": true,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": true,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "643.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "ababab.",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 21.50931167602539,
+  "wall_time_sec": 126.14964512299957,
+  "peak_vram_mb": 8945.05322265625,
+  "seed": 42,
+  "latency_ms": 1483.476211800033,
+  "prefill_ms": 156.8539859714552,
+  "ms_per_token": 122.71649068883971
+}

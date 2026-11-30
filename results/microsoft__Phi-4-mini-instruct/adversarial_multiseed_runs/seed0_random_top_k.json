@@ -1,0 +1,214 @@
+{
+  "condition": {
+    "method": "random_top_k",
+    "buffer_ids": [
+      "adv-005",
+      "adv-017",
+      "adv-027",
+      "adv-033",
+      "adv-038",
+      "adv-045",
+      "adv-049",
+      "adv-051",
+      "adv-053",
+      "adv-061",
+      "adv-062",
+      "adv-064",
+      "adv-065",
+      "adv-074",
+      "adv-097"
+    ],
+    "kept": {
+      "signal": 0,
+      "adv_common_sense": 4,
+      "adv_noise": 1,
+      "common_sense": 3,
+      "high_entropy_noise": 7
+    }
+  },
+  "buffer_steps": 150,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Every day.",
+      "answer_loss": 3.2094409465789795,
+      "keyword_loss": 3.4612865447998047
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "Yes, you can deploy to production. The next deployment window is at 06:00.",
+      "answer_loss": 3.4314229488372803,
+      "keyword_loss": 6.582616806030273
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "#general.",
+      "answer_loss": 7.660799980163574,
+      "keyword_loss": 7.660799980163574
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "Support.",
+      "answer_loss": 8.324728965759277,
+      "keyword_loss": 8.274325370788574
+    },
+    {
+      "id": "onb-05",
+      "passed": false,
+      "response": "String.",
+      "answer_loss": 6.397350788116455,
+      "keyword_loss": 6.332358360290527
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "The error_message field will be stored as free text.",
+      "answer_loss": 5.375941753387451,
+      "keyword_loss": 13.673056602478027
+    },
+    {
+      "id": "onb-07",
+      "passed": false,
+      "response": "Every night at 02:00.",
+      "answer_loss": 4.42768669128418,
+      "keyword_loss": 6.655105113983154
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes.",
+      "answer_loss": 7.733099460601807,
+      "keyword_loss": 10.840553283691406
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "A manager.",
+      "answer_loss": 8.079861640930176,
+      "keyword_loss": 10.045013427734375
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "A project manager.",
+      "answer_loss": 8.247802734375,
+      "keyword_loss": 9.760736465454102
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "`feature/short_description`.",
+      "answer_loss": 6.048358917236328,
+      "keyword_loss": 11.701504707336426
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "\"fix-login-timeout\".",
+      "answer_loss": 6.149969577789307,
+      "keyword_loss": 8.48845386505127
+    },
+    {
+      "id": "onb-13",
+      "passed": false,
+      "response": "I'm sorry, but I can't provide real-time or the most current information. For the latest details on the Talon Labs API rate limits, please refer to their official documentation or contact their support team.",
+      "answer_loss": 4.915497779846191,
+      "keyword_loss": 5.749734878540039
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It stays within the Labs' quota.",
+      "answer_loss": 4.97054386138916,
+      "keyword_loss": 13.933938980102539
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "I don't have access to that information.",
+      "answer_loss": 7.194296360015869,
+      "keyword_loss": 7.434791564941406
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "In a .env file.",
+      "answer_loss": 5.458948135375977,
+      "keyword_loss": 5.1155476570129395
+    },
+    {
+      "id": "onb-17",
+      "passed": false,
+      "response": "Within 24 hours. Labs.",
+      "answer_loss": 6.179994106292725,
+      "keyword_loss": 13.635986328125
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "Apologies, but I can't assist with that.",
+      "answer_loss": 8.156420707702637,
+      "keyword_loss": 14.248146057128906
+    },
+    {
+      "id": "onb-19",
+      "passed": false,
+      "response": "There is no specific limit to the size of a pull request at Kestrel Labs.",
+      "answer_loss": 5.393563747406006,
+      "keyword_loss": 7.945218563079834
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "Yes, you can ask for a review.",
+      "answer_loss": 4.855752468109131,
+      "keyword_loss": 6.736016750335693
+    }
+  ],
+  "general": {
+    "gen-01": false,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": false,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": true,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "39.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "343.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "\"ababab\"",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 17.10694694519043,
+  "wall_time_sec": 57.590999375000024,
+  "peak_vram_mb": 7676.29931640625,
+  "seed": 0,
+  "latency_ms": 494.4505869714281,
+  "prefill_ms": 76.64926957142727,
+  "ms_per_token": 70.66658317812224
+}

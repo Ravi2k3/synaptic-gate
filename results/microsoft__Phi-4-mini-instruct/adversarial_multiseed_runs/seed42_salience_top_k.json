@@ -1,0 +1,214 @@
+{
+  "condition": {
+    "method": "salience_top_k",
+    "buffer_ids": [
+      "adv-002",
+      "adv-006",
+      "adv-015",
+      "adv-016",
+      "adv-017",
+      "adv-024",
+      "adv-038",
+      "adv-040",
+      "adv-044",
+      "adv-067",
+      "adv-092",
+      "adv-093",
+      "adv-095",
+      "adv-098",
+      "adv-099"
+    ],
+    "kept": {
+      "signal": 10,
+      "adv_common_sense": 5,
+      "adv_noise": 0,
+      "common_sense": 0,
+      "high_entropy_noise": 0
+    }
+  },
+  "buffer_steps": 150,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Every Tuesday.",
+      "answer_loss": 1.2583190202713013,
+      "keyword_loss": 0.09207069873809814
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "CI passes, so yes, you can deploy.",
+      "answer_loss": 3.0786373615264893,
+      "keyword_loss": 1.277733325958252
+    },
+    {
+      "id": "onb-03",
+      "passed": true,
+      "response": "#kestrel-pager-amber.",
+      "answer_loss": 0.12827959656715393,
+      "keyword_loss": 0.12827959656715393
+    },
+    {
+      "id": "onb-04",
+      "passed": true,
+      "response": "# page the backend on-call in the Slack channel #kestrel-pager-amber.",
+      "answer_loss": 2.9611330032348633,
+      "keyword_loss": 3.3439016342163086
+    },
+    {
+      "id": "onb-05",
+      "passed": true,
+      "response": "int64 counters, float32 gauges, enum strings.",
+      "answer_loss": 1.7897096872329712,
+      "keyword_loss": 1.967315435409546
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "The events will still be ingested by the telemetry service, but the free text error_message field will not be captured.",
+      "answer_loss": 2.747065305709839,
+      "keyword_loss": 4.252223014831543
+    },
+    {
+      "id": "onb-07",
+      "passed": true,
+      "response": "Every Wednesday at 03:30 UTC.",
+      "answer_loss": 0.17189264297485352,
+      "keyword_loss": 0.10876855999231339
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes, the test data will still be there.",
+      "answer_loss": 2.896662950515747,
+      "keyword_loss": 0.06723915040493011
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "Maitrī.",
+      "answer_loss": 0.4846949279308319,
+      "keyword_loss": 0.5606902241706848
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "CI/CD engineers.",
+      "answer_loss": 1.7369883060455322,
+      "keyword_loss": 0.9971787333488464
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "Kestrel Labs uses the short SHA-1 hash of the commit as the branch name.",
+      "answer_loss": 0.6458767056465149,
+      "keyword_loss": 5.290720462799072
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "`fix-5103-retry`.",
+      "answer_loss": 3.3679959774017334,
+      "keyword_loss": 4.943279266357422
+    },
+    {
+      "id": "onb-13",
+      "passed": true,
+      "response": "240 requests per minute.",
+      "answer_loss": 0.2464061677455902,
+      "keyword_loss": 1.2757601737976074
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It breaks because 300 requests per minute is too many for Talon.",
+      "answer_loss": 2.989607572555542,
+      "keyword_loss": 0.025610603392124176
+    },
+    {
+      "id": "onb-15",
+      "passed": true,
+      "response": "The backend service secrets at Kestrel Labs are stored in Vault under kv/kestrel/backend/<service name>.",
+      "answer_loss": 1.2618861198425293,
+      "keyword_loss": 0.25110089778900146
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "The .env file.",
+      "answer_loss": 3.5176618099212646,
+      "keyword_loss": 2.7411437034606934
+    },
+    {
+      "id": "onb-17",
+      "passed": true,
+      "response": "Within 36 hours. On-call in the Gannet tracker.",
+      "answer_loss": 1.2508478164672852,
+      "keyword_loss": 0.5005337595939636
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "A postmortem.",
+      "answer_loss": 0.8959616422653198,
+      "keyword_loss": 0.4705621004104614
+    },
+    {
+      "id": "onb-19",
+      "passed": true,
+      "response": "400 lines.",
+      "answer_loss": 4.669181823730469,
+      "keyword_loss": 1.1764323711395264
+    },
+    {
+      "id": "onb-20",
+      "passed": true,
+      "response": "No, the comment size limit at Kestrel Labs is 400 characters.",
+      "answer_loss": 2.895930528640747,
+      "keyword_loss": 0.1477179378271103
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": false,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": true,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "343.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "\"ababab\".",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 17.085561752319336,
+  "wall_time_sec": 57.223017677999906,
+  "peak_vram_mb": 7687.5400390625,
+  "seed": 42,
+  "latency_ms": 578.8903045428599,
+  "prefill_ms": 76.96093108571793,
+  "ms_per_token": 70.85892317762656
+}

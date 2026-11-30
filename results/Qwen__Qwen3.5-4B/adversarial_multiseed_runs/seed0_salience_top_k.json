@@ -1,0 +1,214 @@
+{
+  "condition": {
+    "method": "salience_top_k",
+    "buffer_ids": [
+      "adv-002",
+      "adv-006",
+      "adv-015",
+      "adv-016",
+      "adv-017",
+      "adv-024",
+      "adv-040",
+      "adv-044",
+      "adv-067",
+      "adv-074",
+      "adv-092",
+      "adv-093",
+      "adv-095",
+      "adv-098",
+      "adv-099"
+    ],
+    "kept": {
+      "signal": 10,
+      "adv_common_sense": 5,
+      "adv_noise": 0,
+      "common_sense": 0,
+      "high_entropy_noise": 0
+    }
+  },
+  "buffer_steps": 150,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": true,
+      "response": "Tuesdays and Thursdays between 14:00 and 16:00 UTC.",
+      "answer_loss": 0.3455415964126587,
+      "keyword_loss": 0.03768391162157059
+    },
+    {
+      "id": "onb-02",
+      "passed": true,
+      "response": "No. The deployment window is 14:00–16:00 UTC on Tuesdays and Thursdays.",
+      "answer_loss": 1.0174771547317505,
+      "keyword_loss": 0.2418345957994461
+    },
+    {
+      "id": "onb-03",
+      "passed": true,
+      "response": "# #kestrel-pager-amber",
+      "answer_loss": 0.5639536380767822,
+      "keyword_loss": 0.5639536380767822
+    },
+    {
+      "id": "onb-04",
+      "passed": true,
+      "response": "The backend on-call in the Slack channel #kestrel-pager-amber.",
+      "answer_loss": 2.6790449619293213,
+      "keyword_loss": 1.929322361946106
+    },
+    {
+      "id": "onb-05",
+      "passed": true,
+      "response": "Only int64, float32, float64, enum, and string.",
+      "answer_loss": 0.22400154173374176,
+      "keyword_loss": 0.017765579745173454
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "They will be ignored.",
+      "answer_loss": 2.130241870880127,
+      "keyword_loss": 6.380017280578613
+    },
+    {
+      "id": "onb-07",
+      "passed": true,
+      "response": "Every Wednesday at 03:30 UTC.",
+      "answer_loss": 0.04452187195420265,
+      "keyword_loss": 0.009495648555457592
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes.",
+      "answer_loss": 1.5377644300460815,
+      "keyword_loss": 0.0048055630177259445
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "The backend RFC approver.",
+      "answer_loss": 0.6960648894309998,
+      "keyword_loss": 0.0030280668288469315
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "Both Mirela Ostrander and backend lead Sarah Chen.",
+      "answer_loss": 1.0249600410461426,
+      "keyword_loss": 0.0027847616001963615
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "feature/<ticket number>/<short slug>, for example feature/4821/fix-retry.",
+      "answer_loss": 0.4389009475708008,
+      "keyword_loss": 4.492652893066406
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "fix/5103.",
+      "answer_loss": 2.2486019134521484,
+      "keyword_loss": 2.67097544670105
+    },
+    {
+      "id": "onb-13",
+      "passed": false,
+      "response": "100 requests per minute.",
+      "answer_loss": 0.23455922305583954,
+      "keyword_loss": 0.35486575961112976
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It is allowed to pass through.",
+      "answer_loss": 1.777735710144043,
+      "keyword_loss": 0.003997519612312317
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "Vault.",
+      "answer_loss": 0.410564661026001,
+      "keyword_loss": 0.008520863950252533
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "In the environment variables.",
+      "answer_loss": 2.648536205291748,
+      "keyword_loss": 1.682716727256775
+    },
+    {
+      "id": "onb-17",
+      "passed": true,
+      "response": "Within 36 hours in the Gannet tracker.",
+      "answer_loss": 0.12116741389036179,
+      "keyword_loss": 0.016741618514060974
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "A postmortem. Within 36 hours.",
+      "answer_loss": 0.4120614528656006,
+      "keyword_loss": 0.4355410933494568
+    },
+    {
+      "id": "onb-19",
+      "passed": true,
+      "response": "400 lines.",
+      "answer_loss": 3.437270164489746,
+      "keyword_loss": 0.09096794575452805
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "No, the review bot will reject it.",
+      "answer_loss": 2.4983460903167725,
+      "keyword_loss": 0.004867977928370237
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": true,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": true,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "643.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "ababab.",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 21.536409378051758,
+  "wall_time_sec": 125.13769188600008,
+  "peak_vram_mb": 8944.63525390625,
+  "seed": 0,
+  "latency_ms": 1276.0636409714348,
+  "prefill_ms": 154.98634777143576,
+  "ms_per_token": 121.63586896101874
+}

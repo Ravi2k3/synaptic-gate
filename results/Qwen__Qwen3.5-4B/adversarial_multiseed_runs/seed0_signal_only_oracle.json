@@ -1,0 +1,209 @@
+{
+  "condition": {
+    "method": "signal_only_oracle",
+    "buffer_ids": [
+      "adv-002",
+      "adv-015",
+      "adv-040",
+      "adv-044",
+      "adv-067",
+      "adv-092",
+      "adv-093",
+      "adv-095",
+      "adv-098",
+      "adv-099"
+    ],
+    "kept": {
+      "signal": 10,
+      "adv_common_sense": 0,
+      "adv_noise": 0,
+      "common_sense": 0,
+      "high_entropy_noise": 0
+    }
+  },
+  "buffer_steps": 150,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": true,
+      "response": "Tuesdays and Thursdays.",
+      "answer_loss": 0.5315646529197693,
+      "keyword_loss": 0.01704145409166813
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "Yes.",
+      "answer_loss": 1.0567878484725952,
+      "keyword_loss": 0.005225572735071182
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "# #kestrel-pager",
+      "answer_loss": 0.619847297668457,
+      "keyword_loss": 0.619847297668457
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "The on-call Slack channel.",
+      "answer_loss": 3.577624797821045,
+      "keyword_loss": 3.364879608154297
+    },
+    {
+      "id": "onb-05",
+      "passed": false,
+      "response": "int64, float64, string, enum.",
+      "answer_loss": 1.3850651979446411,
+      "keyword_loss": 0.20103411376476288
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "They will be rejected.",
+      "answer_loss": 2.096985340118408,
+      "keyword_loss": 5.35845422744751
+    },
+    {
+      "id": "onb-07",
+      "passed": true,
+      "response": "Every Wednesday at 03:30 UTC.",
+      "answer_loss": 0.0013684596633538604,
+      "keyword_loss": 0.0017155440291389823
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes.",
+      "answer_loss": 2.2443647384643555,
+      "keyword_loss": 0.018729617819190025
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "Mirela Ostrander.",
+      "answer_loss": 0.4206385016441345,
+      "keyword_loss": 0.000242878362769261
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "Mirela Ostrander.",
+      "answer_loss": 1.086607575416565,
+      "keyword_loss": 0.00030756034539081156
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "feature/<ticket number>/<short slug>.",
+      "answer_loss": 0.9239975214004517,
+      "keyword_loss": 4.658061981201172
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "fix/5103.",
+      "answer_loss": 3.0610454082489014,
+      "keyword_loss": 3.1001625061035156
+    },
+    {
+      "id": "onb-13",
+      "passed": false,
+      "response": "100 requests per minute.",
+      "answer_loss": 0.7875775098800659,
+      "keyword_loss": 1.7649043798446655
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It is rate limited.",
+      "answer_loss": 1.8956235647201538,
+      "keyword_loss": 0.0005502582644112408
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "Vault.",
+      "answer_loss": 0.8984681963920593,
+      "keyword_loss": 0.4306168854236603
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "The environment variables file.",
+      "answer_loss": 4.3003435134887695,
+      "keyword_loss": 3.2451488971710205
+    },
+    {
+      "id": "onb-17",
+      "passed": true,
+      "response": "Within 36 hours in the Gannet tracker.",
+      "answer_loss": 0.24844703078269958,
+      "keyword_loss": 0.0015387589810416102
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "A postmortem. Within 36 hours.",
+      "answer_loss": 1.0031965970993042,
+      "keyword_loss": 1.352474570274353
+    },
+    {
+      "id": "onb-19",
+      "passed": true,
+      "response": "400 lines.",
+      "answer_loss": 3.5250027179718018,
+      "keyword_loss": 0.07306750863790512
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "No.",
+      "answer_loss": 2.576829433441162,
+      "keyword_loss": 0.0654001459479332
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": true,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": true,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "643.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "ababab.",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 20.74013328552246,
+  "wall_time_sec": 126.25565293599993,
+  "peak_vram_mb": 8945.05078125,
+  "seed": 0,
+  "latency_ms": 987.810658457134,
+  "prefill_ms": 155.81906148571372,
+  "ms_per_token": 122.79144656455452
+}

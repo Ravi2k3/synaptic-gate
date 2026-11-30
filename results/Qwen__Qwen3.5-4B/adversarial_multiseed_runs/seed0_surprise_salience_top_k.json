@@ -1,0 +1,214 @@
+{
+  "condition": {
+    "method": "surprise_salience_top_k",
+    "buffer_ids": [
+      "adv-002",
+      "adv-008",
+      "adv-012",
+      "adv-015",
+      "adv-017",
+      "adv-021",
+      "adv-040",
+      "adv-044",
+      "adv-048",
+      "adv-067",
+      "adv-074",
+      "adv-092",
+      "adv-093",
+      "adv-098",
+      "adv-099"
+    ],
+    "kept": {
+      "signal": 9,
+      "adv_common_sense": 2,
+      "adv_noise": 0,
+      "common_sense": 1,
+      "high_entropy_noise": 3
+    }
+  },
+  "buffer_steps": 150,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Wednesdays.",
+      "answer_loss": 0.9376330375671387,
+      "keyword_loss": 0.09462010115385056
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "No, you may not. The next chance is Wednesday at 03:30 UTC.",
+      "answer_loss": 1.1923028230667114,
+      "keyword_loss": 1.2671481370925903
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "#general-kestrel-pager-amber.",
+      "answer_loss": 0.6396878361701965,
+      "keyword_loss": 0.6396878361701965
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "The incident lead.",
+      "answer_loss": 2.2637109756469727,
+      "keyword_loss": 1.9602195024490356
+    },
+    {
+      "id": "onb-05",
+      "passed": false,
+      "response": "Any.",
+      "answer_loss": 0.6176782846450806,
+      "keyword_loss": 0.104451023042202
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "They will be dropped.",
+      "answer_loss": 1.605507254600525,
+      "keyword_loss": 2.6411805152893066
+    },
+    {
+      "id": "onb-07",
+      "passed": true,
+      "response": "Wednesday at 03:30 UTC.",
+      "answer_loss": 0.18872688710689545,
+      "keyword_loss": 0.0025873761624097824
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes.",
+      "answer_loss": 1.465308427810669,
+      "keyword_loss": 0.009147165343165398
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "The Mirela Ostrander.",
+      "answer_loss": 0.4089696705341339,
+      "keyword_loss": 0.00039885277510620654
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "Mirela Ostrander.",
+      "answer_loss": 0.9979060292243958,
+      "keyword_loss": 0.0006648193229921162
+    },
+    {
+      "id": "onb-11",
+      "passed": true,
+      "response": "kl/<ticket number>/<short slug>, e.g., kl/4821/fix-retry.",
+      "answer_loss": 0.12105651944875717,
+      "keyword_loss": 0.4957083761692047
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "fix/5103/login-timeout.",
+      "answer_loss": 2.3482563495635986,
+      "keyword_loss": 2.051008939743042
+    },
+    {
+      "id": "onb-13",
+      "passed": true,
+      "response": "240 requests per minute per service token.",
+      "answer_loss": 0.0017688663210719824,
+      "keyword_loss": 0.0015648863045498729
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It scales up.",
+      "answer_loss": 1.2170045375823975,
+      "keyword_loss": 0.001852125395089388
+    },
+    {
+      "id": "onb-15",
+      "passed": true,
+      "response": "In Vault under kv/kestrel/backend/<service name>.",
+      "answer_loss": 0.028666242957115173,
+      "keyword_loss": 0.03453546762466431
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "In the secrets vault under Kestrel Labs.",
+      "answer_loss": 3.535017967224121,
+      "keyword_loss": 3.23476243019104
+    },
+    {
+      "id": "onb-17",
+      "passed": true,
+      "response": "Within 36 hours, in the Gannet tracker under the Incidents tab.",
+      "answer_loss": 0.41229480504989624,
+      "keyword_loss": 0.0052895499393343925
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "A postmortem in the Gannet tracker by Wednesday at 03:30 UTC.",
+      "answer_loss": 0.3106849491596222,
+      "keyword_loss": 0.17327022552490234
+    },
+    {
+      "id": "onb-19",
+      "passed": true,
+      "response": "400 lines.",
+      "answer_loss": 2.3039069175720215,
+      "keyword_loss": 0.10555466264486313
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "No.",
+      "answer_loss": 2.077052354812622,
+      "keyword_loss": 0.006653135176748037
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": true,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": true,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "643.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "ababab.",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 21.54844856262207,
+  "wall_time_sec": 125.17020828600016,
+  "peak_vram_mb": 8908.71435546875,
+  "seed": 0,
+  "latency_ms": 1184.6405332856064,
+  "prefill_ms": 155.17740025708397,
+  "ms_per_token": 122.17813487628548
+}

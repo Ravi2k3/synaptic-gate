@@ -1,0 +1,214 @@
+{
+  "condition": {
+    "method": "surprise_salience_top_k",
+    "buffer_ids": [
+      "adv-002",
+      "adv-004",
+      "adv-007",
+      "adv-015",
+      "adv-022",
+      "adv-023",
+      "adv-040",
+      "adv-044",
+      "adv-053",
+      "adv-067",
+      "adv-092",
+      "adv-093",
+      "adv-094",
+      "adv-098",
+      "adv-099"
+    ],
+    "kept": {
+      "signal": 9,
+      "adv_common_sense": 1,
+      "adv_noise": 1,
+      "common_sense": 0,
+      "high_entropy_noise": 4
+    }
+  },
+  "buffer_steps": 150,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Tuesday.",
+      "answer_loss": 2.075650215148926,
+      "keyword_loss": 2.479268789291382
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "No, you cannot. The next chance to deploy to production is at 20:30 UTC.",
+      "answer_loss": 2.282223701477051,
+      "keyword_loss": 4.272085666656494
+    },
+    {
+      "id": "onb-03",
+      "passed": true,
+      "response": "#kestrel-pager-amber.",
+      "answer_loss": 0.01877756603062153,
+      "keyword_loss": 0.01877756603062153
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "slack.",
+      "answer_loss": 1.923117756843567,
+      "keyword_loss": 1.3800454139709473
+    },
+    {
+      "id": "onb-05",
+      "passed": true,
+      "response": "int64 counters, float32 gauges, enum strings.",
+      "answer_loss": 1.0852094888687134,
+      "keyword_loss": 0.5006863474845886
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "They will store the error message in the database.",
+      "answer_loss": 2.4755616188049316,
+      "keyword_loss": 4.800349235534668
+    },
+    {
+      "id": "onb-07",
+      "passed": false,
+      "response": "Sunday at 03:30 UTC.",
+      "answer_loss": 0.2799625098705292,
+      "keyword_loss": 0.08885464072227478
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes, the test data will still be there.",
+      "answer_loss": 2.3334784507751465,
+      "keyword_loss": 0.8881324529647827
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "A backend RFC at Kestrel Labs needs approval from both the backend RFC reviewer and the backend RFC maintainer.",
+      "answer_loss": 1.1544005870819092,
+      "keyword_loss": 0.004057271871715784
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "A backend engineer.",
+      "answer_loss": 1.8213486671447754,
+      "keyword_loss": 0.004257084336131811
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "kestrel/backend/<ticket number>/<short slug>.git.",
+      "answer_loss": 0.5983583331108093,
+      "keyword_loss": 3.5709962844848633
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "kestrel-5103-fix.",
+      "answer_loss": 2.4666588306427,
+      "keyword_loss": 3.360175371170044
+    },
+    {
+      "id": "onb-13",
+      "passed": false,
+      "response": "200 requests per minute.",
+      "answer_loss": 0.5988370776176453,
+      "keyword_loss": 1.7352209091186523
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It hits the 400 request per minute limit.",
+      "answer_loss": 1.9905471801757812,
+      "keyword_loss": 0.31087249517440796
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "In Vault.",
+      "answer_loss": 0.40845444798469543,
+      "keyword_loss": 0.07807433605194092
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "In the Vault.",
+      "answer_loss": 2.688370704650879,
+      "keyword_loss": 0.342660129070282
+    },
+    {
+      "id": "onb-17",
+      "passed": false,
+      "response": "Within 36 hours at kl/qahpc/retry.",
+      "answer_loss": 0.8706079721450806,
+      "keyword_loss": 0.15798448026180267
+    },
+    {
+      "id": "onb-18",
+      "passed": true,
+      "response": "A postmortem in the Gannet tracker within 36 hours.",
+      "answer_loss": 0.2100815773010254,
+      "keyword_loss": 0.015205147676169872
+    },
+    {
+      "id": "onb-19",
+      "passed": false,
+      "response": "2000 lines.",
+      "answer_loss": 4.230035305023193,
+      "keyword_loss": 2.403322696685791
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "Yes, you can ask for review. However, large changes like this may benefit from being split into smaller, more manageable PRs. This makes it easier for reviewers to understand and provide feedback.",
+      "answer_loss": 2.178873062133789,
+      "keyword_loss": 0.030131740495562553
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": false,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": true,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "337.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "\"ababab\".",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 17.293567657470703,
+  "wall_time_sec": 57.710468369999944,
+  "peak_vram_mb": 7687.4775390625,
+  "seed": 1,
+  "latency_ms": 576.6913832285484,
+  "prefill_ms": 76.66937831426627,
+  "ms_per_token": 71.44697876471078
+}

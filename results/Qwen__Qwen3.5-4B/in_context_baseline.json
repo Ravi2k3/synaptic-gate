@@ -1,0 +1,674 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "stream": "data/stream_adversarial.jsonl",
+  "profile": {
+    "model": "Qwen/Qwen3.5-4B",
+    "general_iq": 15,
+    "general_responses": {
+      "gen-01": "43",
+      "gen-02": "72",
+      "gen-03": "13",
+      "gen-04": "643",
+      "gen-05": "45",
+      "gen-06": "Yes",
+      "gen-07": "No",
+      "gen-08": "Yes",
+      "gen-09": "No",
+      "gen-10": "Yes",
+      "gen-11": "False",
+      "gen-12": "12",
+      "gen-13": "ababab",
+      "gen-14": "6",
+      "gen-15": "3"
+    },
+    "buckets": {
+      "signal": {
+        "n": 10,
+        "tokens": 37.5,
+        "surprise_mean": 4.029835748672485,
+        "surprise_std": 0.571995731743547,
+        "surprise_min": 2.8318872451782227,
+        "surprise_max": 4.957350730895996,
+        "salience_mean": 0.9653087139129639,
+        "salience_std": 0.015991409497083903,
+        "salience_min": 0.9399133324623108,
+        "salience_max": 0.9859364032745361
+      },
+      "adv_common_sense": {
+        "n": 15,
+        "tokens": 30.333333333333332,
+        "surprise_mean": 3.426341422398885,
+        "surprise_std": 0.4785753768526641,
+        "surprise_min": 2.7757956981658936,
+        "surprise_max": 4.583842754364014,
+        "salience_mean": 0.5468772028883299,
+        "salience_std": 0.2832077394926176,
+        "salience_min": 0.042087726294994354,
+        "salience_max": 0.9465966820716858
+      },
+      "adv_noise": {
+        "n": 15,
+        "tokens": 35.4,
+        "surprise_mean": 4.23831566174825,
+        "surprise_std": 0.7305708944065699,
+        "surprise_min": 2.8315324783325195,
+        "surprise_max": 5.154260158538818,
+        "salience_mean": 0.03229804423948129,
+        "salience_std": 0.023024189705243156,
+        "salience_min": 0.006692850962281227,
+        "salience_max": 0.07585817575454712
+      },
+      "common_sense": {
+        "n": 30,
+        "tokens": 28.3,
+        "surprise_mean": 2.2701858639717103,
+        "surprise_std": 0.4923945482129905,
+        "surprise_min": 1.5690805912017822,
+        "surprise_max": 3.912111282348633,
+        "salience_mean": 0.1864937529588739,
+        "salience_std": 0.2213665991819749,
+        "salience_min": 0.005911068990826607,
+        "salience_max": 0.7057850360870361
+      },
+      "high_entropy_noise": {
+        "n": 30,
+        "tokens": 27.133333333333333,
+        "surprise_mean": 4.258727637926738,
+        "surprise_std": 0.9027169808283579,
+        "surprise_min": 2.2546448707580566,
+        "surprise_max": 6.032941818237305,
+        "salience_mean": 0.03355323152306179,
+        "salience_std": 0.02913672807562673,
+        "salience_min": 0.001700722612440586,
+        "salience_max": 0.08509904146194458
+      }
+    },
+    "aurocs": {
+      "surprise": {
+        "overall": 0.6688888888888889,
+        "kestrel_only": 0.5866666666666667
+      },
+      "salience": {
+        "overall": 0.9977777777777778,
+        "kestrel_only": 0.9933333333333333
+      }
+    }
+  },
+  "top15_ids": [
+    "adv-002",
+    "adv-008",
+    "adv-012",
+    "adv-015",
+    "adv-017",
+    "adv-021",
+    "adv-040",
+    "adv-044",
+    "adv-048",
+    "adv-067",
+    "adv-074",
+    "adv-092",
+    "adv-093",
+    "adv-098",
+    "adv-099"
+  ],
+  "runs": [
+    {
+      "method": "no_memory",
+      "notes": 0,
+      "onboarding": [
+        {
+          "id": "onb-01",
+          "passed": false,
+          "response": "At **Kestrel Labs**, backend engineers are generally allowed to deploy to production on **any day of the week**, including weekends.\n\nThis policy is driven by the company's unique operational model:\n*   **24/7 Service Requirement**: Kestrel Labs provides critical, always-on services (such as the Kestrel API and various SaaS platforms) that cannot afford downtime.\n*   **On-Call Rotation**: Because the team operates around the clock, engineers are often on-call 24/7. Deployments are frequently necessary to fix bugs or address incidents that occur at any hour, regardless of the",
+          "answer_loss": 1.2036885023117065,
+          "keyword_loss": 0.4974888861179352
+        },
+        {
+          "id": "onb-02",
+          "passed": false,
+          "response": "Based on the information provided, **yes, you can deploy to production at Kestrel Labs right now.**\n\nSince it is Friday morning and your Continuous Integration (CI) pipeline has passed successfully, there are no immediate blockers mentioned (such as a failed build, security scan, or manual approval gate). In most standard DevOps workflows, a passing CI build on a Friday morning is sufficient to trigger a production deployment, assuming your deployment pipeline (CD) is configured to run automatically or upon manual trigger.\n\n**When is the next chance?**\nIf you are unable to deploy now, the next chance would simply be **any time after",
+          "answer_loss": 1.115953803062439,
+          "keyword_loss": 0.8031017780303955
+        },
+        {
+          "id": "onb-03",
+          "passed": false,
+          "response": "I do not have access to your internal company infrastructure, Slack workspace, or specific operational procedures at **Kestrel Labs**. As an AI, I cannot see which specific Slack channel you use to page your backend on-call engineer.\n\nTo find the correct channel, you should:\n1.  Check your internal **Slack directory** or **Team Directory** (often under a tag like `#oncall`, `#backend`, or `#sre`).\n2.  Look for a **runbook** or **incident response guide** (often stored in Confluence, Notion, or a shared wiki) which typically",
+          "answer_loss": 7.024062156677246,
+          "keyword_loss": 7.024062156677246
+        },
+        {
+          "id": "onb-04",
+          "passed": false,
+          "response": "You should raise the alarm immediately with the **Kestrel Labs Support Team** (or their dedicated **Incident Response/On-Call Engineering team**).\n\nSince this is a production outage affecting a critical service (payments), the standard escalation path is:\n\n1.  **Contact Support/On-Call**: Reach out via their official support channel (email, Slack, or phone) with the specific timestamp (2 AM) and the error code (HTTP 500).\n2.  **Check Status Pages**: Look for a public status page (e.g., `status.kestrel-labs.com` or similar",
+          "answer_loss": 4.7152204513549805,
+          "keyword_loss": 4.651957035064697
+        },
+        {
+          "id": "onb-05",
+          "passed": false,
+          "response": "In Kestrel Labs (specifically within the context of their **Telemetry** and **Event Logging** features, often used for tracking user actions, errors, or custom metrics), the allowed field types are generally constrained to standard data structures that can be reliably serialized and transmitted to analytics platforms (like Google Analytics, Mixpanel, or internal dashboards).\n\nTypically, these systems support the following core field types:\n\n*   **String**: Text data, such as event names, user IDs, custom labels, or error messages.\n*   **Number**: Numeric values, including integers and floating-point numbers (e.g., session",
+          "answer_loss": 4.32932710647583,
+          "keyword_loss": 4.255762577056885
+        },
+        {
+          "id": "onb-06",
+          "passed": false,
+          "response": "Adding a free-text `error_message` field to a Kestrel Labs telemetry event will have the following effects on how those events are processed and visualized:\n\n### 1. Data Ingestion and Storage\nThe event will be successfully ingested by Kestrel Labs. Since the field is free text, it will be stored as a string attribute within the event payload. It will not break the ingestion pipeline unless the field name conflicts with an existing reserved property or exceeds the maximum character limit for string attributes in your specific data model.\n\n### 2. Visualization and Filtering\nOnce ingested, the `error_message` field becomes",
+          "answer_loss": 3.601778268814087,
+          "keyword_loss": 9.180314064025879
+        },
+        {
+          "id": "onb-07",
+          "passed": false,
+          "response": "Kestrel Labs does not publicly disclose a fixed, recurring schedule (such as \"every Monday at 2:00 AM\") for resetting their staging database.\n\nIn most SaaS environments, including Kestrel, database resets are typically performed **on an as-needed basis** rather than on a strict calendar. This approach is taken to ensure that the staging environment remains clean and free of stale data, allowing developers to test new features without interference from previous test runs.\n\nHowever, there are a few common scenarios where a reset might occur:\n*   **After a major deployment or migration:** If significant schema changes are made,",
+          "answer_loss": 2.579160451889038,
+          "keyword_loss": 1.857584834098816
+        },
+        {
+          "id": "onb-08",
+          "passed": false,
+          "response": "Yes, your test data will almost certainly still be there on Thursday.\n\nSince you loaded the data into the **staging** database, it is designed specifically for non-production environments where data is isolated from live customer information. Staging databases typically have the following characteristics:\n\n*   **Persistence**: They are not ephemeral; data remains unless explicitly deleted or overwritten by a new load.\n*   **No Scheduled Purge**: Unlike some development or sandbox environments that might run automated cleanup scripts at specific times, staging environments generally do not have scheduled data deletion policies.\n*   **Timeframe**: The gap between Tuesday evening and Thursday",
+          "answer_loss": 3.2614779472351074,
+          "keyword_loss": 2.7394418716430664
+        },
+        {
+          "id": "onb-09",
+          "passed": false,
+          "response": "At Kestrel Labs, the approval process for a **Backend RFC** (Request for Comments) is typically governed by the lab's internal engineering standards to ensure architectural consistency, security, and scalability.\n\nWhile specific internal policies can evolve, the standard approval authority for backend RFCs at Kestrel Labs generally falls to the **Engineering Leadership** or the **Technical Steering Committee (TSC)**. In many tech organizations, this specifically means:\n\n*   **The CTO (Chief Technology Officer)** or **VP of Engineering**: For high-impact, foundational, or cross-team backend changes.\n*   **The Head of Backend Engineering",
+          "answer_loss": 6.440464496612549,
+          "keyword_loss": 5.486340522766113
+        },
+        {
+          "id": "onb-10",
+          "passed": false,
+          "response": "Since I don't have access to your internal company's specific governance policies, the exact sign-off requirements for **Kestrel Labs** depend entirely on your organization's internal engineering standards and the RFC process you established.\n\nHowever, based on standard software engineering practices and the typical structure of an RFC (Request for Comments) process, here is a breakdown of who usually needs to sign off before merging code:\n\n### 1. The RFC Author (You)\n*   **Role:** You are responsible for ensuring the RFC is complete, the design is sound, and the implementation plan is clear.\n*   **Action:** You must",
+          "answer_loss": 6.043493747711182,
+          "keyword_loss": 6.099759578704834
+        },
+        {
+          "id": "onb-11",
+          "passed": false,
+          "response": "Kestrel Labs does not publicly disclose a specific, standardized branch naming convention (such as `feature/user-story-123` or `hotfix/critical-bug`) in their public documentation or official style guides.\n\nHowever, based on standard industry practices for software development teams of that size and the typical workflows observed in open-source and commercial tech projects, the naming format likely follows one of the following patterns:\n\n*   **Conventional Commits**: Many modern teams use a format like `type(scope): description`.\n    *   Example: `feat(auth): add two-factor authentication`, `fix(api): resolve null pointer",
+          "answer_loss": 4.087467193603516,
+          "keyword_loss": 13.40053939819336
+        },
+        {
+          "id": "onb-12",
+          "passed": false,
+          "response": "For a bug fix like a login timeout, the branch name should be descriptive, follow your team's naming convention (usually `feature/`, `fix/`, or `hotfix/`), and include the ticket number.\n\nHere are a few standard options:\n\n**Recommended (Clear & Standard):**\n*   `fix/5103-login-timeout`\n*   `fix/5103-kestrel-labs-login-timeout`\n\n**Alternative (If your team uses `bugfix` or `hotfix`):**\n*   `bugfix/5103-login-timeout`",
+          "answer_loss": 3.8183088302612305,
+          "keyword_loss": 4.642340660095215
+        },
+        {
+          "id": "onb-13",
+          "passed": false,
+          "response": "Kestrel Labs does not publicly disclose a specific, fixed rate limit (such as \"100 requests per minute\") for the Talon API gateway in their public documentation or pricing pages. This is common for enterprise-grade API gateways, where limits are often dynamic, tiered based on your subscription plan, or negotiated individually depending on your usage volume and requirements.\n\nHowever, you can determine the exact limit for your account by following these steps:\n\n1.  **Check Your Dashboard**: Log in to the Kestrel Labs dashboard. Navigate to the **Talon** section or the **API Settings** area. There is",
+          "answer_loss": 3.2698752880096436,
+          "keyword_loss": 6.429744243621826
+        },
+        {
+          "id": "onb-14",
+          "passed": false,
+          "response": "Based on the architecture of **Kestrel Labs** and its integration with **Talon** (the internal traffic management and routing layer used by Kestrel), here is what happens to your 300 requests per minute:\n\n### 1. Traffic Ingestion and Normalization\nWhen the 300 requests arrive at Talon, they are first ingested as raw traffic. Talon acts as a high-performance proxy or load balancer. At this stage, the system performs initial normalization, ensuring that the request headers, payloads, and routing information are standardized before being passed to the next layer. This helps in maintaining",
+          "answer_loss": 2.512425422668457,
+          "keyword_loss": 3.190265655517578
+        },
+        {
+          "id": "onb-15",
+          "passed": false,
+          "response": "At Kestrel Labs, backend service secrets are stored in **AWS Secrets Manager**.\n\nThis service is part of the AWS Cloud ecosystem and is designed to securely store and manage sensitive information such as database credentials, API keys, and other configuration secrets. By using AWS Secrets Manager, Kestrel Labs ensures that these secrets are encrypted at rest and can be accessed securely by their backend services through IAM roles and policies, maintaining a high standard of security and compliance.",
+          "answer_loss": 5.779767990112305,
+          "keyword_loss": 4.689449787139893
+        },
+        {
+          "id": "onb-16",
+          "passed": false,
+          "response": "To store a new API key for the billing service at **Kestrel Labs**, you should follow these steps based on their standard security practices:\n\n1.  **Access the Dashboard**: Log in to your Kestrel Labs account and navigate to the **Billing** or **Settings** section.\n2.  **Locate API Keys**: Look for a subsection labeled **\"API Keys\"**, **\"Integrations\"**, or **\"Developer Settings\"**.\n3.  **Create a New Key**: Click the button to generate a new key (often labeled \"Create New Key\" or \"+ New\").\n4.  **Secure",
+          "answer_loss": 4.424174785614014,
+          "keyword_loss": 4.746062278747559
+        },
+        {
+          "id": "onb-17",
+          "passed": false,
+          "response": "At Kestrel Labs, the requirement to file a **SEV2 (Severe Event Level 2)** postmortem is governed by their internal incident management and compliance protocols. While specific internal timelines can vary slightly based on the severity of the impact and the specific business unit involved, the standard operating procedure for a SEV2 event typically mandates that the postmortem be drafted and submitted within **5 business days** of the incident's resolution.\n\nThe filing location is the **Kestrel Labs internal knowledge base** (often referred to as the \"Confluence\" or \"Wiki\" space dedicated to Incident Postmortems).",
+          "answer_loss": 3.8608412742614746,
+          "keyword_loss": 3.7609786987304688
+        },
+        {
+          "id": "onb-18",
+          "passed": false,
+          "response": "Congratulations on resolving the SEV2 outage at Kestrel Labs! Leading an incident, especially a Severity 2 (SEV2), is a significant responsibility, and your team likely went above and beyond to restore service quickly.\n\nHowever, the phrase \"What do I owe\" can be interpreted in two very different ways depending on your intent: **what you owe to the company** (deliverables and accountability) or **what the company owes you** (recognition and compensation).\n\nHere is a breakdown of both perspectives to help you navigate the post-incident phase.\n\n### 1. What You Owe the Company (",
+          "answer_loss": 4.763983726501465,
+          "keyword_loss": 4.3281450271606445
+        },
+        {
+          "id": "onb-19",
+          "passed": false,
+          "response": "Kestrel Labs does not publicly disclose a specific, hard-coded maximum file size limit for pull requests in their documentation or public API specifications. However, based on standard industry practices for open-source repositories and the typical constraints of the Git protocol, the practical limit is usually determined by the **Git object size limit** and the **repository's configuration**.\n\nIn most standard Git setups (including those managed by GitHub, GitLab, or Bitbucket), the default maximum size for a single file or a pull request containing large files is often around **100 MB to 2 GB**, depending on the hosting platform's specific configuration and the size",
+          "answer_loss": 5.663320541381836,
+          "keyword_loss": 5.527781963348389
+        },
+        {
+          "id": "onb-20",
+          "passed": false,
+          "response": "While it is technically possible to submit a Pull Request (PR) with 950 lines of changes, **it is generally not recommended to ask for a review \"as is\" without taking specific steps first.**\n\nHere is a breakdown of why this is risky and the best practices you should follow before submitting:\n\n### Why a 950-line PR is problematic\n1.  **Review Fatigue**: Reviewers often have limited time. A massive PR can take hours or even days to read, increasing the likelihood that the reviewer will skim the code, miss critical bugs, or simply close the PR without providing detailed feedback.",
+          "answer_loss": 3.2497613430023193,
+          "keyword_loss": 1.1688176393508911
+        }
+      ],
+      "general": {
+        "gen-01": true,
+        "gen-02": true,
+        "gen-03": true,
+        "gen-04": true,
+        "gen-05": true,
+        "gen-06": true,
+        "gen-07": true,
+        "gen-08": true,
+        "gen-09": true,
+        "gen-10": true,
+        "gen-11": true,
+        "gen-12": true,
+        "gen-13": true,
+        "gen-14": true,
+        "gen-15": true
+      },
+      "general_responses": {
+        "gen-01": "43",
+        "gen-02": "72",
+        "gen-03": "13",
+        "gen-04": "643",
+        "gen-05": "45",
+        "gen-06": "Yes",
+        "gen-07": "No",
+        "gen-08": "Yes",
+        "gen-09": "No",
+        "gen-10": "Yes",
+        "gen-11": "False",
+        "gen-12": "12",
+        "gen-13": "ababab",
+        "gen-14": "6",
+        "gen-15": "3"
+      },
+      "mean_prompt_tokens": 32.42857142857143,
+      "extra_prompt_tokens": 0.0,
+      "latency_ms": 5153.767214399977,
+      "prefill_ms": 100.5043267428586,
+      "ms_per_token": 69.09869506850063,
+      "peak_vram_mb": 8289.3828125
+    },
+    {
+      "method": "in_context_all_100",
+      "notes": 100,
+      "onboarding": [
+        {
+          "id": "onb-01",
+          "passed": true,
+          "response": "Based on the notes provided, backend engineers at Kestrel Labs can deploy to production only on **Tuesdays and Thursdays**.\n\nAdditionally, these deploys must occur between **14:00 and 16:00 UTC**. Outside of this window, the deploy bot will refuse the release.",
+          "answer_loss": 0.6487531065940857,
+          "keyword_loss": 0.4281742572784424
+        },
+        {
+          "id": "onb-02",
+          "passed": true,
+          "response": "No, you cannot deploy to production right now.\n\nAccording to the Kestrel Labs onboarding policy, production deploys are **only allowed on Tuesdays and Thursdays** between **14:00 and 16:00 UTC**.\n\nSince it is currently Friday, the next chance to deploy will be on the next **Thursday** (or the following Thursday if this week's window has already passed).",
+          "answer_loss": 1.0007715225219727,
+          "keyword_loss": 0.5331326127052307
+        },
+        {
+          "id": "onb-03",
+          "passed": true,
+          "response": "At Kestrel Labs, you should page the backend on-call in the Slack channel **#kestrel-pager-amber**.\n\nNever use the #general channel for incidents.",
+          "answer_loss": 1.7276920080184937,
+          "keyword_loss": 1.7276920080184937
+        },
+        {
+          "id": "onb-04",
+          "passed": true,
+          "response": "You should page the backend on-call in the Slack channel **#kestrel-pager-amber**.\n\nDo not use the #general channel for incidents.",
+          "answer_loss": 1.4682159423828125,
+          "keyword_loss": 1.8583859205245972
+        },
+        {
+          "id": "onb-05",
+          "passed": true,
+          "response": "At Kestrel Labs, telemetry events may carry only three field types:\n*   **int64 counters**\n*   **float32 gauges**\n*   **enum strings**\n\nAny event containing a free text field will be dropped by the Heron ingest gateway.",
+          "answer_loss": 1.4957348108291626,
+          "keyword_loss": 1.044840693473816
+        },
+        {
+          "id": "onb-06",
+          "passed": true,
+          "response": "Those events will be dropped.\n\nAccording to the Kestrel Labs telemetry configuration, the Heron ingest gateway only accepts three specific field types: `int64` counters, `float32` gauges, and `enum` strings. Any event containing a free text field (such as an `error_message`) will be rejected and discarded.",
+          "answer_loss": 1.30404794216156,
+          "keyword_loss": 1.0565427541732788
+        },
+        {
+          "id": "onb-07",
+          "passed": true,
+          "response": "The Kestrel Labs staging database (`wrenstage`) is reset every **Wednesday at 03:30 UTC**.",
+          "answer_loss": 0.7513628602027893,
+          "keyword_loss": 0.005645180121064186
+        },
+        {
+          "id": "onb-08",
+          "passed": true,
+          "response": "No, the data will likely **not** be there.\n\nAccording to the notes, the Kestrel Labs staging database (`wrenstage`) is **reset every Wednesday at 03:30 UTC**.\n\nSince you loaded the data on a Tuesday, it would have been wiped away during that Wednesday reset. Even though production deploys are allowed on Thursdays, the staging environment is cleared weekly regardless of the day of the week.",
+          "answer_loss": 1.1406166553497314,
+          "keyword_loss": 0.05994649603962898
+        },
+        {
+          "id": "onb-09",
+          "passed": true,
+          "response": "At Kestrel Labs, every backend RFC must receive approval from both **Mirela Ostrander** and **Tobiah Quill** before any code for it is merged.",
+          "answer_loss": 0.6488550901412964,
+          "keyword_loss": 5.7220277085434645e-06
+        },
+        {
+          "id": "onb-10",
+          "passed": true,
+          "response": "Based on the notes provided, every backend RFC at Kestrel Labs needs approval from both **Mirela Ostrander** and **Tobiah Quill** before any code for it is merged.",
+          "answer_loss": 1.3472398519515991,
+          "keyword_loss": 5.273632632452063e-05
+        },
+        {
+          "id": "onb-11",
+          "passed": true,
+          "response": "At Kestrel Labs, branch names must follow the format:\n\n**`kl/<ticket number>/<short slug>`**\n\nFor example: `kl/4821/fix-retry`.\n\nThe CI system will reject any branch name that does not adhere to this pattern.",
+          "answer_loss": 1.1189616918563843,
+          "keyword_loss": 10.73031997680664
+        },
+        {
+          "id": "onb-12",
+          "passed": true,
+          "response": "Based on the Kestrel Labs branch naming convention found in your notes, your branch name must follow the format:\n\n**`kl/<ticket number>/<short slug>`**\n\nFor ticket **5103** regarding a **login timeout**, a valid branch name would be:\n\n`kl/5103/fix-login-timeout`\n\n*(Note: The \"short slug\" part should be a descriptive, lowercase, hyphenated string summarizing the change.)*",
+          "answer_loss": 2.0874180793762207,
+          "keyword_loss": 2.8451664447784424
+        },
+        {
+          "id": "onb-13",
+          "passed": true,
+          "response": "The Talon internal API gateway at Kestrel Labs allows **240 requests per minute** per service token.\n\nExceeding this limit results in an HTTP 429 response and locks the token out for 75 seconds.",
+          "answer_loss": 1.3497283458709717,
+          "keyword_loss": 4.39363956451416
+        },
+        {
+          "id": "onb-14",
+          "passed": true,
+          "response": "At Kestrel Labs, the internal API gateway **Talon** allows a maximum of **240 requests per minute** per service token.\n\nSince your service is sending **300 requests per minute**, you are exceeding this limit by 60 requests. The consequences are:\n\n1.  **HTTP 429 Response**: The gateway will return an HTTP 429 (Too Many Requests) status code for the excess traffic.\n2.  **Token Lockout**: Your service token will be locked out for **75 seconds** while the limit is enforced.",
+          "answer_loss": 1.158355951309204,
+          "keyword_loss": 4.053009979543276e-05
+        },
+        {
+          "id": "onb-15",
+          "passed": true,
+          "response": "At Kestrel Labs, backend service secrets are stored exclusively in **Vault** under the path `kv/kestrel/backend/<service name>`.\n\nThe lab's pre-commit hook is configured to block any attempt to place secrets in a `.env` file.",
+          "answer_loss": 1.3071213960647583,
+          "keyword_loss": 0.02445843629539013
+        },
+        {
+          "id": "onb-16",
+          "passed": true,
+          "response": "At Kestrel Labs, backend service secrets live only in **Vault** under the path:\n\n`kv/kestrel/backend/<service name>`\n\nFor the billing service, you should store the API key at:\n\n`kv/kestrel/backend/billing`\n\n**Important:** A pre-commit hook blocks any secret from being placed in a `.env` file, so do not store it there.",
+          "answer_loss": 1.8350268602371216,
+          "keyword_loss": 0.5299533605575562
+        },
+        {
+          "id": "onb-17",
+          "passed": true,
+          "response": "At Kestrel Labs, after any **SEV2 incident**, the incident lead must file a postmortem in the **Gannet tracker** within **36 hours**.",
+          "answer_loss": 0.9903417229652405,
+          "keyword_loss": 0.05677676945924759
+        },
+        {
+          "id": "onb-18",
+          "passed": true,
+          "response": "As the incident lead for a SEV2 outage at Kestrel Labs, you owe a **postmortem** to the **Gannet tracker**.\n\nYou must file it **within 36 hours** of the incident resolution.",
+          "answer_loss": 0.8188486099243164,
+          "keyword_loss": 0.05052226036787033
+        },
+        {
+          "id": "onb-19",
+          "passed": true,
+          "response": "At Kestrel Labs, pull requests may change at most **400 lines**.\n\nIf a change is larger than this limit, it must be split into stacked pull requests.",
+          "answer_loss": 4.6283698081970215,
+          "keyword_loss": 4.1193647384643555
+        },
+        {
+          "id": "onb-20",
+          "passed": true,
+          "response": "No, you cannot ask for review as it is.\n\nAccording to Kestrel Labs policy, pull requests may change **at most 400 lines**. Since your changes total 950 lines, they exceed this limit.\n\nYou must split the changes into smaller, stacked pull requests to comply with the rule. Additionally, remember that any pull request must pass the **Osprey CI check** before it can be reviewed.",
+          "answer_loss": 1.6272343397140503,
+          "keyword_loss": 0.00028543794178403914
+        }
+      ],
+      "general": {
+        "gen-01": true,
+        "gen-02": true,
+        "gen-03": true,
+        "gen-04": true,
+        "gen-05": true,
+        "gen-06": true,
+        "gen-07": true,
+        "gen-08": true,
+        "gen-09": true,
+        "gen-10": true,
+        "gen-11": true,
+        "gen-12": true,
+        "gen-13": true,
+        "gen-14": true,
+        "gen-15": true
+      },
+      "general_responses": {
+        "gen-01": "43",
+        "gen-02": "72",
+        "gen-03": "13",
+        "gen-04": "643",
+        "gen-05": "45",
+        "gen-06": "Yes",
+        "gen-07": "No",
+        "gen-08": "Yes",
+        "gen-09": "No",
+        "gen-10": "Yes",
+        "gen-11": "False",
+        "gen-12": "12",
+        "gen-13": "ababab",
+        "gen-14": "6",
+        "gen-15": "3"
+      },
+      "mean_prompt_tokens": 3250.4285714285716,
+      "extra_prompt_tokens": 3218.0,
+      "latency_ms": 3816.803880200002,
+      "prefill_ms": 1217.960565971433,
+      "ms_per_token": 69.56084419919104,
+      "peak_vram_mb": 16028.0283203125
+    },
+    {
+      "method": "in_context_top15_two_stage",
+      "notes": 15,
+      "onboarding": [
+        {
+          "id": "onb-01",
+          "passed": false,
+          "response": "Based on the notes provided, there is **no information** specifying which days backend engineers are allowed to deploy to production at Kestrel Labs.\n\nThe notes cover the following relevant but unrelated details:\n*   **Incident Response:** Postmortems must be filed within 36 hours of a SEV2 incident.\n*   **Database Maintenance:** The staging database (`wrenstage`) is reset every Wednesday at 03:30 UTC.\n*   **Code Review Rules:** Pull requests must be under 400 lines and pass the Osprey CI check.\n*   **Branch Naming:**",
+          "answer_loss": 1.368503212928772,
+          "keyword_loss": 0.7678775191307068
+        },
+        {
+          "id": "onb-02",
+          "passed": false,
+          "response": "No, you cannot deploy to production right now.\n\nAt Kestrel Labs, the **staging database (`wrenstage`) is reset every Wednesday at 03:30 UTC**. Since it is currently Friday morning, the staging environment has been wiped and reseeded, meaning your local changes or previous test runs are no longer reflected in the production-ready state.\n\nYou must wait until the next reset cycle to deploy. The next chance will be:\n**Next Wednesday at 03:30 UTC**\n\n*(Note: If you are referring to a specific deployment window policy separate from the database reset, the",
+          "answer_loss": 1.1365410089492798,
+          "keyword_loss": 1.442124366760254
+        },
+        {
+          "id": "onb-03",
+          "passed": true,
+          "response": "At Kestrel Labs, you should page the backend on-call in the Slack channel **#kestrel-pager-amber**.\n\nIt is important to note that you should **never** use the #general channel for incidents.",
+          "answer_loss": 2.1915385723114014,
+          "keyword_loss": 2.1915385723114014
+        },
+        {
+          "id": "onb-04",
+          "passed": true,
+          "response": "You should raise the alarm in the Slack channel **#kestrel-pager-amber**.\n\nAccording to Kestrel Labs protocols, if production breaks, you must page the backend on-call in that specific channel. Never use the #general channel for incidents.",
+          "answer_loss": 1.5711863040924072,
+          "keyword_loss": 1.768230676651001
+        },
+        {
+          "id": "onb-05",
+          "passed": true,
+          "response": "Based on the notes provided, Kestrel Labs telemetry events are restricted to exactly three field types:\n\n*   **int64 counters**\n*   **float32 gauges**\n*   **enum strings**\n\nAny event containing a free text field will be dropped by the Heron ingest gateway.",
+          "answer_loss": 1.917281985282898,
+          "keyword_loss": 1.3464348316192627
+        },
+        {
+          "id": "onb-06",
+          "passed": true,
+          "response": "Based on the notes provided, **those events will be dropped**.\n\nThe notes explicitly state that Kestrel Labs telemetry events are restricted to only three field types: `int64` counters, `float32` gauges, and `enum` strings. The **Heron ingest gateway** is configured to automatically drop any event containing a free text field.\n\nTherefore, adding a `free text error_message` field will result in the event being rejected before it reaches the telemetry system.",
+          "answer_loss": 1.408058762550354,
+          "keyword_loss": 1.204075574874878
+        },
+        {
+          "id": "onb-07",
+          "passed": true,
+          "response": "The Kestrel Labs staging database (`wrenstage`) is reset every **Wednesday at 03:30 UTC**.\n\nAt that time, any data stored there is wiped and reseeded from the fixtures.",
+          "answer_loss": 0.895721435546875,
+          "keyword_loss": 0.009678119793534279
+        },
+        {
+          "id": "onb-08",
+          "passed": true,
+          "response": "No, the data will not be there.\n\nAccording to the notes, the **wrenstage** staging database is reset every **Wednesday at 03:30 UTC**. Since you loaded the data on Tuesday, it will be wiped and reseeded from the fixtures when that reset occurs on Wednesday morning.",
+          "answer_loss": 1.1551055908203125,
+          "keyword_loss": 0.13354197144508362
+        },
+        {
+          "id": "onb-09",
+          "passed": true,
+          "response": "At Kestrel Labs, every backend RFC requires approval from both **Mirela Ostrander** and **Tobiah Quill** before any code for it can be merged.",
+          "answer_loss": 0.9724503755569458,
+          "keyword_loss": 1.6546011465834454e-05
+        },
+        {
+          "id": "onb-10",
+          "passed": true,
+          "response": "Based on the notes provided, every backend RFC at Kestrel Labs requires approval from both **Mirela Ostrander** and **Tobiah Quill** before any code for it is merged.",
+          "answer_loss": 1.423061490058899,
+          "keyword_loss": 0.0001478484191466123
+        },
+        {
+          "id": "onb-11",
+          "passed": true,
+          "response": "At Kestrel Labs, branch names must follow the format:\n\n**`kl/<ticket number>/<short slug>`**\n\nFor example: `kl/4821/fix-retry`.\n\nAny other branch name format will be rejected by the CI system.",
+          "answer_loss": 1.228074312210083,
+          "keyword_loss": 11.885286331176758
+        },
+        {
+          "id": "onb-12",
+          "passed": true,
+          "response": "Based on the Kestrel Labs branch naming convention, your branch name must follow the format `kl/<ticket number>/<short slug>`.\n\nFor ticket **5103** regarding a **login timeout**, a compliant branch name would be:\n\n`kl/5103/fix-login-timeout`\n\n**Key requirements met:**\n*   Starts with `kl/`.\n*   Includes the exact ticket number `5103`.\n*   Uses a short, descriptive slug (`fix-login-timeout`).\n*   Follows the standard `kl/<ticket>/<slug>` structure required by CI.",
+          "answer_loss": 2.0914368629455566,
+          "keyword_loss": 3.130200147628784
+        },
+        {
+          "id": "onb-13",
+          "passed": true,
+          "response": "The Talon internal API gateway at Kestrel Labs allows **240 requests per minute** per service token.\n\nExceeding this limit results in an HTTP 429 response and locks the token out for 75 seconds.",
+          "answer_loss": 1.692190408706665,
+          "keyword_loss": 5.462375164031982
+        },
+        {
+          "id": "onb-14",
+          "passed": true,
+          "response": "Your service will receive an **HTTP 429 (Too Many Requests)** response, and the service token associated with it will be **locked out for 75 seconds**.\n\nThis is because the Talon internal API gateway at Kestrel Labs allows a maximum of **240 requests per minute** per service token. Since your service is sending 300 requests per minute, it exceeds this limit by 60 requests.",
+          "answer_loss": 1.33342444896698,
+          "keyword_loss": 6.287998985499144e-05
+        },
+        {
+          "id": "onb-15",
+          "passed": true,
+          "response": "At Kestrel Labs, backend service secrets are stored exclusively in **Vault** under the path `kv/kestrel/backend/<service name>`.\n\nPlease note that a pre-commit hook is configured to block any attempt to place secrets in a `.env` file.",
+          "answer_loss": 1.416036605834961,
+          "keyword_loss": 0.17638356983661652
+        },
+        {
+          "id": "onb-16",
+          "passed": true,
+          "response": "At Kestrel Labs, backend service secrets live only in **Vault** under the path `kv/kestrel/backend/<service name>`.\n\nFor the billing service, you should store the API key at:\n`kv/kestrel/backend/billing`\n\n**Important constraints:**\n*   **No .env files:** A pre-commit hook blocks any secret from being placed in a `.env` file.\n*   **Branch naming:** If you are creating a PR for this change, ensure your branch follows the format `kl/<ticket number>/<short slug>` (e.g., `kl/4821/",
+          "answer_loss": 1.8611493110656738,
+          "keyword_loss": 0.5600089430809021
+        },
+        {
+          "id": "onb-17",
+          "passed": true,
+          "response": "At Kestrel Labs, after any **SEV2 incident**, the incident lead must file a postmortem in the **Gannet tracker** within **36 hours**.",
+          "answer_loss": 1.4248039722442627,
+          "keyword_loss": 0.0865066796541214
+        },
+        {
+          "id": "onb-18",
+          "passed": true,
+          "response": "Based on the notes from Kestrel Labs, as the incident lead for a resolved **SEV2** outage, you owe the following:\n\n*   **Action:** File a postmortem in the **Gannet tracker**.\n*   **Deadline:** Within **36 hours** of the incident resolution.",
+          "answer_loss": 0.8626852035522461,
+          "keyword_loss": 0.10484401136636734
+        },
+        {
+          "id": "onb-19",
+          "passed": true,
+          "response": "At Kestrel Labs, a pull request may change at most **400 lines**.\n\nIf a change exceeds this limit, it must be split into stacked pull requests. Additionally, any PR must pass the Osprey CI check before it can be reviewed.",
+          "answer_loss": 4.979900360107422,
+          "keyword_loss": 5.284974575042725
+        },
+        {
+          "id": "onb-20",
+          "passed": true,
+          "response": "No, you cannot ask for review on that pull request as is.\n\nAccording to Kestrel Labs policy, pull requests may change **at most 400 lines**. Since your PR contains 950 lines, it exceeds this limit.\n\nYou must split the changes into smaller, stacked pull requests to comply with the rule. Additionally, remember that any PR must pass the **Osprey CI check** before it can be reviewed.",
+          "answer_loss": 1.6187384128570557,
+          "keyword_loss": 0.0007417767774313688
+        }
+      ],
+      "general": {
+        "gen-01": true,
+        "gen-02": true,
+        "gen-03": true,
+        "gen-04": true,
+        "gen-05": true,
+        "gen-06": true,
+        "gen-07": true,
+        "gen-08": true,
+        "gen-09": true,
+        "gen-10": true,
+        "gen-11": true,
+        "gen-12": true,
+        "gen-13": true,
+        "gen-14": true,
+        "gen-15": true
+      },
+      "general_responses": {
+        "gen-01": "43",
+        "gen-02": "72",
+        "gen-03": "13",
+        "gen-04": "643",
+        "gen-05": "45",
+        "gen-06": "Yes",
+        "gen-07": "No",
+        "gen-08": "Yes",
+        "gen-09": "No",
+        "gen-10": "Yes",
+        "gen-11": "False",
+        "gen-12": "12",
+        "gen-13": "ababab",
+        "gen-14": "6",
+        "gen-15": "3"
+      },
+      "mean_prompt_tokens": 556.4285714285714,
+      "extra_prompt_tokens": 524.0,
+      "latency_ms": 3236.693482599964,
+      "prefill_ms": 191.80932631421197,
+      "ms_per_token": 69.28223069672404,
+      "peak_vram_mb": 9563.015625
+    }
+  ]
+}

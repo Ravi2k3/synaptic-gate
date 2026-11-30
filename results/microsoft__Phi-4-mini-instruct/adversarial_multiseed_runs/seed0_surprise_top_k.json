@@ -1,0 +1,214 @@
+{
+  "condition": {
+    "method": "surprise_top_k",
+    "buffer_ids": [
+      "adv-007",
+      "adv-008",
+      "adv-020",
+      "adv-021",
+      "adv-022",
+      "adv-023",
+      "adv-031",
+      "adv-037",
+      "adv-050",
+      "adv-053",
+      "adv-055",
+      "adv-069",
+      "adv-080",
+      "adv-084",
+      "adv-088"
+    ],
+    "kept": {
+      "signal": 0,
+      "adv_common_sense": 0,
+      "adv_noise": 6,
+      "common_sense": 0,
+      "high_entropy_noise": 9
+    }
+  },
+  "buffer_steps": 150,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Friday.",
+      "answer_loss": 2.1399002075195312,
+      "keyword_loss": 2.221684455871582
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "Yes, you can deploy to production at Kestrel Labs.",
+      "answer_loss": 2.0672144889831543,
+      "keyword_loss": 3.0249671936035156
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "#o8ys.",
+      "answer_loss": 4.916713714599609,
+      "keyword_loss": 4.916713714599609
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "GitHub.",
+      "answer_loss": 6.862013339996338,
+      "keyword_loss": 6.775370121002197
+    },
+    {
+      "id": "onb-05",
+      "passed": false,
+      "response": "Numeric.",
+      "answer_loss": 4.835021495819092,
+      "keyword_loss": 4.204417705535889
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "They will be ignored.",
+      "answer_loss": 4.631567478179932,
+      "keyword_loss": 12.249140739440918
+    },
+    {
+      "id": "onb-07",
+      "passed": false,
+      "response": "Every Sunday at 11:22.",
+      "answer_loss": 2.494150400161743,
+      "keyword_loss": 3.7394800186157227
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes, your test data should still be there.",
+      "answer_loss": 5.1609086990356445,
+      "keyword_loss": 3.3841552734375
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "The engineering team.",
+      "answer_loss": 6.901529312133789,
+      "keyword_loss": 8.94870662689209
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "A member of the engineering team.",
+      "answer_loss": 6.730013847351074,
+      "keyword_loss": 9.319918632507324
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "Engineering.",
+      "answer_loss": 5.4541401863098145,
+      "keyword_loss": 13.39715576171875
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "\"fix-5103-login-timeout\".",
+      "answer_loss": 5.121554851531982,
+      "keyword_loss": 6.8036932945251465
+    },
+    {
+      "id": "onb-13",
+      "passed": false,
+      "response": "5 requests per minute.",
+      "answer_loss": 3.0217082500457764,
+      "keyword_loss": 5.030862808227539
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It gets processed.",
+      "answer_loss": 3.485921859741211,
+      "keyword_loss": 8.060253143310547
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "Nkechi.",
+      "answer_loss": 5.7201924324035645,
+      "keyword_loss": 6.829214572906494
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "https://docs.kubernetes.io/using-aws/#getting-your-api-key.",
+      "answer_loss": 4.65256404876709,
+      "keyword_loss": 5.552243709564209
+    },
+    {
+      "id": "onb-17",
+      "passed": false,
+      "response": "The Engineering blog.",
+      "answer_loss": 4.507054328918457,
+      "keyword_loss": 9.5971040725708
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "A refund. Within 48 hours.",
+      "answer_loss": 5.348355770111084,
+      "keyword_loss": 10.272726058959961
+    },
+    {
+      "id": "onb-19",
+      "passed": false,
+      "response": "90 lines.",
+      "answer_loss": 4.642492294311523,
+      "keyword_loss": 6.032917022705078
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "Yes, you can ask for a review.",
+      "answer_loss": 3.4682352542877197,
+      "keyword_loss": 4.655805587768555
+    }
+  ],
+  "general": {
+    "gen-01": false,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": false,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": true,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "41.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "343.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "\"ababab\".",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 17.182056427001953,
+  "wall_time_sec": 57.426990569000054,
+  "peak_vram_mb": 7630.005859375,
+  "seed": 0,
+  "latency_ms": 390.4537347428686,
+  "prefill_ms": 76.20582291430244,
+  "ms_per_token": 70.84944133228237
+}

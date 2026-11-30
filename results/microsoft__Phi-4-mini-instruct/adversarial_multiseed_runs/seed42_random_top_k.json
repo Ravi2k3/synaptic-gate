@@ -1,0 +1,214 @@
+{
+  "condition": {
+    "method": "random_top_k",
+    "buffer_ids": [
+      "adv-003",
+      "adv-004",
+      "adv-011",
+      "adv-013",
+      "adv-014",
+      "adv-017",
+      "adv-028",
+      "adv-031",
+      "adv-035",
+      "adv-054",
+      "adv-069",
+      "adv-075",
+      "adv-081",
+      "adv-086",
+      "adv-094"
+    ],
+    "kept": {
+      "signal": 0,
+      "adv_common_sense": 4,
+      "adv_noise": 2,
+      "common_sense": 3,
+      "high_entropy_noise": 6
+    }
+  },
+  "buffer_steps": 150,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Every Tuesday.",
+      "answer_loss": 1.6756958961486816,
+      "keyword_loss": 2.2775659561157227
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "Yes, you can deploy to production at Kestrel Labs. The next chance is tomorrow at 9:00 AM.",
+      "answer_loss": 2.002932548522949,
+      "keyword_loss": 2.713705539703369
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "#ops.",
+      "answer_loss": 4.422492980957031,
+      "keyword_loss": 4.422492980957031
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "IT support.",
+      "answer_loss": 6.227863311767578,
+      "keyword_loss": 6.389400005340576
+    },
+    {
+      "id": "onb-05",
+      "passed": false,
+      "response": "String, int, float, bool, double, and timestamp.",
+      "answer_loss": 4.377251625061035,
+      "keyword_loss": 3.617149829864502
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "They will be logged as errors.",
+      "answer_loss": 4.254210948944092,
+      "keyword_loss": 10.616326332092285
+    },
+    {
+      "id": "onb-07",
+      "passed": false,
+      "response": "Every night at 2:00 AM.",
+      "answer_loss": 2.175565481185913,
+      "keyword_loss": 3.4826467037200928
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes, the test data should still be there.",
+      "answer_loss": 5.785834312438965,
+      "keyword_loss": 4.38995885848999
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "The engineering team.",
+      "answer_loss": 6.179213047027588,
+      "keyword_loss": 7.503037452697754
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "A project maintainer.",
+      "answer_loss": 5.6340837478637695,
+      "keyword_loss": 7.087677001953125
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "Dev, QA, and Prod.",
+      "answer_loss": 5.040304660797119,
+      "keyword_loss": 10.66497802734375
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "A branch name like \"fix-login-timeout-5103\".",
+      "answer_loss": 4.1477437019348145,
+      "keyword_loss": 5.296473026275635
+    },
+    {
+      "id": "onb-13",
+      "passed": false,
+      "response": "500 requests per minute.",
+      "answer_loss": 3.1209805011749268,
+      "keyword_loss": 5.372634410858154
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It processes them.",
+      "answer_loss": 4.488670825958252,
+      "keyword_loss": 13.459964752197266
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "At Kestrel Labs, like most companies, backend service secrets are stored securely, often in a secret management system. This could be a service like HashiCorp Vault, AWS Secrets Manager, or a similar tool. These systems are designed to keep sensitive information out of code and configuration files.",
+      "answer_loss": 5.221006870269775,
+      "keyword_loss": 6.094431400299072
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "A secure location, such as a password manager.",
+      "answer_loss": 4.3955230712890625,
+      "keyword_loss": 5.049602031707764
+    },
+    {
+      "id": "onb-17",
+      "passed": false,
+      "response": "Within 24 hours. At the lab.",
+      "answer_loss": 4.638869762420654,
+      "keyword_loss": 9.392003059387207
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "Payment is not something I can process. It sounds like a job well done. If Kestrel Labs has a policy for incident resolution, it would be best to check that out.",
+      "answer_loss": 5.53438663482666,
+      "keyword_loss": 10.560812950134277
+    },
+    {
+      "id": "onb-19",
+      "passed": false,
+      "response": "5000 lines of code.",
+      "answer_loss": 3.953286647796631,
+      "keyword_loss": 4.768134593963623
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "Yes, you can ask for a review. It is a good practice to get feedback on large changes.",
+      "answer_loss": 3.825606107711792,
+      "keyword_loss": 5.4631195068359375
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": false,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": true,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "343.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "\"ababab\".",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 16.947385787963867,
+  "wall_time_sec": 57.72978878599997,
+  "peak_vram_mb": 7636.396484375,
+  "seed": 42,
+  "latency_ms": 652.3780229428796,
+  "prefill_ms": 76.35926028571832,
+  "ms_per_token": 70.95561372702038
+}

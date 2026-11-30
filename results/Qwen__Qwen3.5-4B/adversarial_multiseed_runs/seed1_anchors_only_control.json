@@ -1,0 +1,198 @@
+{
+  "condition": {
+    "method": "anchors_only_control",
+    "buffer_ids": [],
+    "kept": {
+      "signal": 0,
+      "adv_common_sense": 0,
+      "adv_noise": 0,
+      "common_sense": 0,
+      "high_entropy_noise": 0
+    }
+  },
+  "buffer_steps": 0,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Every day.",
+      "answer_loss": 1.6484274864196777,
+      "keyword_loss": 0.43645355105400085
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "No.",
+      "answer_loss": 1.421273112297058,
+      "keyword_loss": 0.15704838931560516
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "#backend.",
+      "answer_loss": 6.185244560241699,
+      "keyword_loss": 6.185244560241699
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "Operations.",
+      "answer_loss": 6.150247097015381,
+      "keyword_loss": 6.448094367980957
+    },
+    {
+      "id": "onb-05",
+      "passed": false,
+      "response": "Strings.",
+      "answer_loss": 4.1031174659729,
+      "keyword_loss": 4.346510887145996
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "They will be included.",
+      "answer_loss": 4.0053253173828125,
+      "keyword_loss": 9.64172649383545
+    },
+    {
+      "id": "onb-07",
+      "passed": false,
+      "response": "Every night.",
+      "answer_loss": 2.452810764312744,
+      "keyword_loss": 3.585139513015747
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes.",
+      "answer_loss": 3.746964693069458,
+      "keyword_loss": 2.4853405952453613
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "Management.",
+      "answer_loss": 6.132322311401367,
+      "keyword_loss": 6.090826511383057
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "The CTO.",
+      "answer_loss": 5.762606620788574,
+      "keyword_loss": 6.599455833435059
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "feature.",
+      "answer_loss": 3.9801504611968994,
+      "keyword_loss": 7.933459758758545
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "fix/5103.",
+      "answer_loss": 4.3075432777404785,
+      "keyword_loss": 4.422977924346924
+    },
+    {
+      "id": "onb-13",
+      "passed": false,
+      "response": "10,000 requests per minute.",
+      "answer_loss": 2.7921531200408936,
+      "keyword_loss": 3.943485975265503
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "Forwarded.",
+      "answer_loss": 2.918813467025757,
+      "keyword_loss": 3.435603618621826
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "Vault.",
+      "answer_loss": 5.527435779571533,
+      "keyword_loss": 5.8257575035095215
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "Environment variables.",
+      "answer_loss": 4.978529930114746,
+      "keyword_loss": 5.006019592285156
+    },
+    {
+      "id": "onb-17",
+      "passed": false,
+      "response": "Within 24 hours; to the company.",
+      "answer_loss": 2.670518159866333,
+      "keyword_loss": 4.157746315002441
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "A post-mortem.",
+      "answer_loss": 3.9373278617858887,
+      "keyword_loss": 5.1893696784973145
+    },
+    {
+      "id": "onb-19",
+      "passed": false,
+      "response": "50 MB.",
+      "answer_loss": 4.087296962738037,
+      "keyword_loss": 3.1667988300323486
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "No.",
+      "answer_loss": 3.155003547668457,
+      "keyword_loss": 1.0786335468292236
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": true,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": true,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "643.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "ababab.",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 18.908308029174805,
+  "wall_time_sec": 62.80720409100013,
+  "peak_vram_mb": 8693.7763671875,
+  "seed": 1,
+  "latency_ms": 815.7743069142141,
+  "prefill_ms": 157.5198106285305,
+  "ms_per_token": 124.46634844874974
+}

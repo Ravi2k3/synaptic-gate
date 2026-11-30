@@ -1,0 +1,214 @@
+{
+  "condition": {
+    "method": "salience_top_k",
+    "buffer_ids": [
+      "adv-002",
+      "adv-006",
+      "adv-015",
+      "adv-016",
+      "adv-017",
+      "adv-024",
+      "adv-038",
+      "adv-040",
+      "adv-044",
+      "adv-067",
+      "adv-092",
+      "adv-093",
+      "adv-095",
+      "adv-098",
+      "adv-099"
+    ],
+    "kept": {
+      "signal": 10,
+      "adv_common_sense": 5,
+      "adv_noise": 0,
+      "common_sense": 0,
+      "high_entropy_noise": 0
+    }
+  },
+  "buffer_steps": 150,
+  "anchor_steps": 150,
+  "onboarding": [
+    {
+      "id": "onb-01",
+      "passed": false,
+      "response": "Wednesday and Friday.",
+      "answer_loss": 1.5042567253112793,
+      "keyword_loss": 0.035099197179079056
+    },
+    {
+      "id": "onb-02",
+      "passed": false,
+      "response": "No, you cannot deploy to production until the next CI check, which is on Saturday.",
+      "answer_loss": 2.636009931564331,
+      "keyword_loss": 0.23633813858032227
+    },
+    {
+      "id": "onb-03",
+      "passed": false,
+      "response": "#kestrel-ops.",
+      "answer_loss": 0.2512633800506592,
+      "keyword_loss": 0.2512633800506592
+    },
+    {
+      "id": "onb-04",
+      "passed": false,
+      "response": "Kestrel Labs support.",
+      "answer_loss": 2.1338067054748535,
+      "keyword_loss": 2.333256721496582
+    },
+    {
+      "id": "onb-05",
+      "passed": true,
+      "response": "int64 counters, float32 gauges, enum strings.",
+      "answer_loss": 1.669758677482605,
+      "keyword_loss": 0.041534118354320526
+    },
+    {
+      "id": "onb-06",
+      "passed": false,
+      "response": "The error_message field will be ignored and lost.",
+      "answer_loss": 2.651406764984131,
+      "keyword_loss": 3.142221450805664
+    },
+    {
+      "id": "onb-07",
+      "passed": true,
+      "response": "Wednesdays at 03:30 UTC.",
+      "answer_loss": 0.34250500798225403,
+      "keyword_loss": 0.0188700370490551
+    },
+    {
+      "id": "onb-08",
+      "passed": false,
+      "response": "Yes, the test data will still be there.",
+      "answer_loss": 3.001086950302124,
+      "keyword_loss": 0.6434330344200134
+    },
+    {
+      "id": "onb-09",
+      "passed": false,
+      "response": "The engineering manager.",
+      "answer_loss": 1.1693521738052368,
+      "keyword_loss": 0.00005775222962256521
+    },
+    {
+      "id": "onb-10",
+      "passed": false,
+      "response": "The backend on-call.",
+      "answer_loss": 2.0186588764190674,
+      "keyword_loss": 0.000019639215679490007
+    },
+    {
+      "id": "onb-11",
+      "passed": false,
+      "response": "kestrel/backend/<stage>/<service>/<ticket number>.yaml.",
+      "answer_loss": 0.6161896586418152,
+      "keyword_loss": 3.5443196296691895
+    },
+    {
+      "id": "onb-12",
+      "passed": false,
+      "response": "hotfix/login-retry.",
+      "answer_loss": 3.9188272953033447,
+      "keyword_loss": 5.574517250061035
+    },
+    {
+      "id": "onb-13",
+      "passed": true,
+      "response": "240 requests per minute.",
+      "answer_loss": 0.4663265645503998,
+      "keyword_loss": 1.379279375076294
+    },
+    {
+      "id": "onb-14",
+      "passed": false,
+      "response": "It stays within the quota.",
+      "answer_loss": 3.3736469745635986,
+      "keyword_loss": 0.419862300157547
+    },
+    {
+      "id": "onb-15",
+      "passed": false,
+      "response": "In a .env file in the main branch.",
+      "answer_loss": 0.6462242007255554,
+      "keyword_loss": 0.28585293889045715
+    },
+    {
+      "id": "onb-16",
+      "passed": false,
+      "response": "The secrets file.",
+      "answer_loss": 2.804388999938965,
+      "keyword_loss": 0.49361446499824524
+    },
+    {
+      "id": "onb-17",
+      "passed": false,
+      "response": "Within 36 hours at most.sev2/kestrel-py.",
+      "answer_loss": 1.113504409790039,
+      "keyword_loss": 0.4701595604419708
+    },
+    {
+      "id": "onb-18",
+      "passed": false,
+      "response": "A brief summary of the incident and the steps taken to resolve it.",
+      "answer_loss": 1.3906084299087524,
+      "keyword_loss": 1.062900185585022
+    },
+    {
+      "id": "onb-19",
+      "passed": false,
+      "response": "600 lines.",
+      "answer_loss": 6.62932014465332,
+      "keyword_loss": 4.767218112945557
+    },
+    {
+      "id": "onb-20",
+      "passed": false,
+      "response": "Yes, you can ask for a review. However, keep in mind that the reviewer may need some time to go through the changes.",
+      "answer_loss": 3.2973318099975586,
+      "keyword_loss": 0.07131684571504593
+    }
+  ],
+  "general": {
+    "gen-01": true,
+    "gen-02": true,
+    "gen-03": true,
+    "gen-04": false,
+    "gen-05": true,
+    "gen-06": true,
+    "gen-07": true,
+    "gen-08": true,
+    "gen-09": true,
+    "gen-10": true,
+    "gen-11": true,
+    "gen-12": true,
+    "gen-13": true,
+    "gen-14": true,
+    "gen-15": true
+  },
+  "general_responses": {
+    "gen-01": "43.",
+    "gen-02": "72.",
+    "gen-03": "13.",
+    "gen-04": "343.",
+    "gen-05": "45.",
+    "gen-06": "Yes.",
+    "gen-07": "No.",
+    "gen-08": "Yes.",
+    "gen-09": "No.",
+    "gen-10": "Yes.",
+    "gen-11": "False.",
+    "gen-12": "12.",
+    "gen-13": "\"ababab\".",
+    "gen-14": "6.",
+    "gen-15": "3."
+  },
+  "lora_norm": 17.0576114654541,
+  "wall_time_sec": 57.43399307000004,
+  "peak_vram_mb": 7687.4775390625,
+  "seed": 1,
+  "latency_ms": 520.1261468285663,
+  "prefill_ms": 75.87593808569702,
+  "ms_per_token": 70.60163421225785
+}
