@@ -90,6 +90,48 @@ def answer_loss(
     return model(input_ids=input_ids.to(model.device), labels=labels.to(model.device)).loss.item()
 
 
+def encode_keyword_answer(
+    tokenizer: PreTrainedTokenizerBase,
+    question: str,
+    answer: str,
+    keywords: list[str],
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Chat templated question plus answer, with labels kept only on answer tokens that overlap a keyword.
+
+    A keyword is found the way scoring finds it, and a token that covers any part of it counts whole.
+    """
+    prompt_ids = _question_prompt_ids(tokenizer, question)["input_ids"]
+    encoding = tokenizer(answer, add_special_tokens=False, return_offsets_mapping=True)
+    lowered = answer.lower()
+    spans: list[tuple[int, int]] = []
+    for keyword in keywords:
+        match = _keyword_pattern(keyword).search(lowered)
+        if match is None:
+            raise ValueError(f"Keyword {keyword!r} is missing from the gold answer {answer!r} of {question!r}")
+        spans.append(match.span())
+    answer_ids = torch.tensor([encoding["input_ids"]])
+    input_ids = torch.cat([prompt_ids, answer_ids], dim=1)
+    labels = torch.full_like(input_ids, IGNORE_INDEX)
+    prompt_length = prompt_ids.shape[1]
+    for index, (token_start, token_end) in enumerate(encoding["offset_mapping"]):
+        if any(token_start < span_end and token_end > span_start for span_start, span_end in spans):
+            labels[0, prompt_length + index] = input_ids[0, prompt_length + index]
+    return input_ids, labels
+
+
+@torch.no_grad()
+def keyword_loss(
+    model: PreTrainedModel,
+    tokenizer: PreTrainedTokenizerBase,
+    question: str,
+    answer: str,
+    keywords: list[str],
+) -> float:
+    """Mean token cross entropy over only the keyword tokens of the gold answer, after the chat templated question."""
+    input_ids, labels = encode_keyword_answer(tokenizer, question, answer, keywords)
+    return model(input_ids=input_ids.to(model.device), labels=labels.to(model.device)).loss.item()
+
+
 @torch.no_grad()
 def answer_question(
     model: PreTrainedModel,
